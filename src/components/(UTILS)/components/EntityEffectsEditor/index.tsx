@@ -39,7 +39,7 @@ export function EntityEffectsEditor({
 	defaultEffectName,
 }: EntityEffectsEditorProps) {
 	const pathname = usePathname();
-	const effectsInOrder = genericEffects.sort((e1, e2) => e1.order - e2.order);
+	const effectsInOrder = genericEffects.sort((effect) => effect.order);
 	const [activeEditorIndex, setActiveEditorIndex] = useState<number>(0);
 	const activeEditorRef = useRef<HTMLFormElement | null>(null);
 	const [shouldFocusOnLastEditor, setShouldFocusOnLastEditor] = useState(false);
@@ -57,21 +57,26 @@ export function EntityEffectsEditor({
 
 	useEffect(() => {
 		if (activeEditorIndex > effectsInOrder.length - 1)
-			setActiveEditorIndex(effectsInOrder.length - 1);
+			setActiveEditorIndex(Math.max(effectsInOrder.length - 1, 0));
 	}, [effectsInOrder]);
 	useEffect(() => {
 		if (shouldFocusOnLastEditor == false) return;
 		setActiveEditorIndex(effectsInOrder.length);
 		setTimeout(() => {
-			if (activeEditorRef.current)
-				(
-					activeEditorRef.current?.childNodes[2].childNodes[1].childNodes[0]
-						.childNodes[0].childNodes[0].childNodes[1]
-						.childNodes[1] as HTMLTextAreaElement
-				).focus();
-		}, 650);
+			if (!activeEditorRef.current) return;
+			try {
+				const element = activeEditorRef.current?.childNodes[2].childNodes[1]
+					.childNodes[0].childNodes[1].childNodes[0].childNodes[1]
+					.childNodes[1] as HTMLTextAreaElement;
+				if (element) element.focus();
+			} catch (ex) {
+				void ex;
+			}
+		}, 700);
 		setShouldFocusOnLastEditor(false);
 	}, [shouldFocusOnLastEditor]);
+
+	console.log(activeEditorIndex);
 
 	return (
 		<UIBasics.Box backgroundColor="darkGray">
@@ -96,7 +101,18 @@ export function EntityEffectsEditor({
 					<UIBasics.Text
 						textAlign="center"
 						textColor="blue"
-						children={`Effects: ${activeEditorIndex + 1} / ${effectsInOrder.length}`}
+						children={`Effects: `}
+					/>
+					<UIBasics.Text
+						textAlign="center"
+						textColor={
+							genericEffects.length == 0
+								? "gray"
+								: genericEffects.length == 1
+									? "blue"
+									: "red"
+						}
+						children={`${activeEditorIndex + 1} / ${effectsInOrder.length}`}
 					/>
 				</HeaderSubContainer>
 				<HeaderSubContainer>

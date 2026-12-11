@@ -50,6 +50,11 @@ export function CreateEffect({
 		defaultValues: { name: undefined, role: "" },
 	});
 
+	function handleSetOpen(state: boolean) {
+		setOpenState(state);
+		form.reset();
+	}
+
 	async function onSubmit(data: FormData) {
 		const bodyEffect = {
 			name: data.name,
@@ -103,7 +108,7 @@ export function CreateEffect({
 		}
 		toast.success("Linked", { id: toastId });
 		setError("");
-		setOpenState(false);
+		handleSetOpen(false);
 		revalidatePathByClientSide(pathname);
 		revalidateTagByClientSide("/effects");
 		setShouldFocusOnLastEditor(true);
@@ -112,7 +117,7 @@ export function CreateEffect({
 	return (
 		<Dialog.Root
 			open={openState}
-			onOpenChange={setOpenState}>
+			onOpenChange={handleSetOpen}>
 			<Dialog.Trigger asChild>
 				<LinkEffectButton>Create new Effect</LinkEffectButton>
 			</Dialog.Trigger>
