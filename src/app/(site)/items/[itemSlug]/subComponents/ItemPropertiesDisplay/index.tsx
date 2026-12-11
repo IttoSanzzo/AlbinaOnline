@@ -1,5 +1,6 @@
 import { UIBasics } from "@/components/(UIBasics)";
 import { ItemProperties, ItemSlotTypeName } from "@/libs/stp@types";
+import { RarityLevelName } from "@/libs/stp@types/otherTypes/GenericRarityLevel";
 
 interface ItemPropertiesDisplayProps {
 	itemProperties?: ItemProperties;
@@ -43,6 +44,20 @@ export default function ItemPropertiesDisplay({
 							],
 							[
 								<UIBasics.Text
+									textColor="blue"
+									children="🎖️Raridade"
+								/>,
+								<UIBasics.Text
+									textColor="gray"
+									style={{
+										width: "100%",
+									}}
+									textAlign="center"
+									children={RarityLevelName[itemProperties.rarity]}
+								/>,
+							],
+							[
+								<UIBasics.Text
 									textColor="purple"
 									children="🪷Atributo do Item"
 								/>,
@@ -55,9 +70,34 @@ export default function ItemPropertiesDisplay({
 									children={itemProperties.magicAttributes.join(", ")}
 								/>,
 							],
+						],
+					}}
+				/>
+				<UIBasics.Table
+					direction="column"
+					tableData={{
+						tableLanes: [
 							[
 								<UIBasics.Text
-									textColor="purple"
+									textColor="yellow"
+									children="🪙Preço"
+								/>,
+								<UIBasics.Text
+									textColor="gray"
+									style={{
+										width: "100%",
+									}}
+									textAlign="center"
+									children={
+										itemProperties.price > -1
+											? `${itemProperties.price} Lyurs`
+											: "Sem Preço"
+									}
+								/>,
+							],
+							[
+								<UIBasics.Text
+									textColor="yellow"
 									children="⚖️Peso"
 								/>,
 								<UIBasics.Text

@@ -17,6 +17,7 @@ import {
 	MagicAttribute,
 	RoleHierarchy,
 } from "@/libs/stp@types";
+import { GenericRarityLevel } from "@/libs/stp@types/otherTypes/GenericRarityLevel";
 import { getAlbinaApiFullAddress } from "@/utils/AlbinaApi";
 import { enumToSelectOptions } from "@/utils/Data";
 import { authenticatedFetchAsync } from "@/utils/FetchClientTools";
@@ -37,6 +38,8 @@ const schema = z.object({
 	type: zEnumKey(ItemType),
 	subType: zEnumKey(ItemSubType),
 	weight: z.number(),
+	price: z.number(),
+	rarity: zEnumKey(GenericRarityLevel),
 	compatibleSlots: zEnumKeyArray(EquipmentSlotType),
 	magicAttributes: zEnumKeyArray(MagicAttribute),
 	damage: z.string(),
@@ -66,6 +69,12 @@ const compatibleSlotOptions = enumToSelectOptions(EquipmentSlotType).map(
 	}),
 );
 const magicAttributeOptions = enumToSelectOptions(MagicAttribute);
+const rarityLevelOptions = enumToSelectOptions(
+	GenericRarityLevel,
+	[],
+	false,
+	false,
+);
 
 interface EditItemPageContentProps {
 	item: ItemData;
@@ -82,6 +91,8 @@ export function EditItemPageContent({ item }: EditItemPageContentProps) {
 			type: item.type,
 			subType: item.subType,
 			weight: item.properties.weight,
+			price: item.properties.price,
+			rarity: item.properties.rarity,
 			compatibleSlots: item.properties.compatibleSlots,
 			magicAttributes: item.properties.magicAttributes,
 			damage: item.properties.stats?.damage ?? "",
@@ -110,6 +121,8 @@ export function EditItemPageContent({ item }: EditItemPageContentProps) {
 				stats: undefined as unknown,
 				extras: formData.extras,
 				weight: formData.weight,
+				price: formData.price,
+				rarity: GenericRarityLevel[formData.rarity],
 				compatibleSlots: formData.compatibleSlots,
 				magicAttributes: formData.magicAttributes,
 			},
@@ -227,6 +240,25 @@ export function EditItemPageContent({ item }: EditItemPageContentProps) {
 						/>
 					}
 					colum3={
+						<HookedForm.Select<FormInput>
+							fieldName="rarity"
+							options={rarityLevelOptions}
+						/>
+					}
+				/>
+				<UIBasics.MultiColumn.Two
+					withoutPadding
+					colum1={
+						<HookedForm.NumberInput<FormInput>
+							fieldName="price"
+							label="Price (Lyurs)"
+							style={{ fontFamily: "monospace" }}
+							min={-1}
+							max={2147483647}
+							width={"100%"}
+						/>
+					}
+					colum2={
 						<HookedForm.NumberInput<FormInput>
 							fieldName="weight"
 							label="Weight (Grams)"

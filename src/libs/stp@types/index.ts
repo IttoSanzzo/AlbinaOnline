@@ -17,13 +17,8 @@ export {
 	masteryNames,
 	masteryPluralNames,
 } from "./dataTypes/mastery";
-export type { ItemData, ItemProperties, ItemStats } from "./dataTypes/item";
-export {
-	ItemType,
-	ItemSubType,
-	ItemTypeName,
-	ItemTypePluralName,
-} from "./dataTypes/item";
+export type * from "./dataTypes/item";
+export * from "./dataTypes/item";
 export type { RaceData, RaceGenerals, RaceInfo } from "./dataTypes/race";
 export { RaceType, RaceSubType } from "./dataTypes/race";
 export type {

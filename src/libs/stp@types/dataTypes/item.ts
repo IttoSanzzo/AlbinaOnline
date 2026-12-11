@@ -6,6 +6,7 @@ import {
 	Guid,
 	MagicAttribute,
 } from "../index";
+import { GenericRarityLevel } from "../otherTypes/GenericRarityLevel";
 
 export enum ItemType {
 	Unknown,
@@ -81,6 +82,8 @@ export type ItemProperties = {
 	magicAttributes: [keyof typeof MagicAttribute];
 	stats?: ItemStats;
 	extras: GenericExtraProperty[];
+	rarity: keyof typeof GenericRarityLevel;
+	price: number;
 };
 
 export type ItemData = {
