@@ -99,6 +99,8 @@ type ObjectArrayInputProps<TFormInput extends FieldValues> = {
 	fieldHeight?: CSSProperties["height"];
 	width?: CSSProperties["width"];
 	isReorderable?: boolean;
+	isExpandable?: boolean;
+	isDiminishable?: boolean;
 } & InputHTMLAttributes<HTMLInputElement>;
 
 export function ObjectArrayInput<TFormInput extends FieldValues>({
@@ -117,6 +119,8 @@ export function ObjectArrayInput<TFormInput extends FieldValues>({
 	fieldMinHeight,
 	fieldHeight,
 	isReorderable = true,
+	isExpandable = true,
+	isDiminishable = true,
 	...rest
 }: ObjectArrayInputProps<TFormInput>) {
 	const lastInputRef = useRef<HTMLInputElement | null>(null);
@@ -226,33 +230,38 @@ export function ObjectArrayInput<TFormInput extends FieldValues>({
 								triggerDebounceAction={triggerDebounceAction}
 								value={value}
 								isReorderable={isReorderable}
+								isDiminishable={isDiminishable}
 							/>
 						))}
 					</SortableContext>
 				</ObjectArraysContainer>
 			</DndContext>
-			<TextArrayNewRowButton
-				type="button"
-				disabled={rest.disabled}
-				className={
-					(field.value as string[]).length == 0
-						? styles.isEmptyArray
-						: undefined
-				}
-				onClick={(event) => {
-					event.preventDefault();
-					setDnDIds((state) => [...state, crypto.randomUUID()]);
-					field.onChange([...field.value, defaultObject]);
-					setTimeout(() => {
-						if (lastInputRef.current) lastInputRef.current.focus();
-					}, 100);
-				}}>
-				<StpIcon
-					name="ArrowLineDown"
-					color="default"
-					style="thin"
-				/>
-			</TextArrayNewRowButton>
+			{isExpandable ? (
+				<TextArrayNewRowButton
+					type="button"
+					disabled={rest.disabled}
+					className={
+						(field.value as string[]).length == 0
+							? styles.isEmptyArray
+							: undefined
+					}
+					onClick={(event) => {
+						event.preventDefault();
+						setDnDIds((state) => [...state, crypto.randomUUID()]);
+						field.onChange([...field.value, defaultObject]);
+						setTimeout(() => {
+							if (lastInputRef.current) lastInputRef.current.focus();
+						}, 100);
+					}}>
+					<StpIcon
+						name="ArrowLineDown"
+						color="default"
+						style="thin"
+					/>
+				</TextArrayNewRowButton>
+			) : (
+				<span style={{ height: 11 }} />
+			)}
 		</ObjectArrayInputContainer>
 	);
 }
@@ -269,6 +278,7 @@ interface ObjectArrayInputFieldProps<TFormInput extends FieldValues> {
 	isReorderable: boolean;
 	dndId: string;
 	setDndIds: Dispatch<SetStateAction<string[]>>;
+	isDiminishable?: boolean;
 }
 function ObjectArrayInputField<TFormData extends FieldValues>({
 	childrenGenerator,
@@ -282,6 +292,7 @@ function ObjectArrayInputField<TFormData extends FieldValues>({
 	isReorderable,
 	dndId,
 	setDndIds,
+	isDiminishable = true,
 }: ObjectArrayInputFieldProps<TFormData>) {
 	const { attributes, listeners, setNodeRef, transform, transition } =
 		useSortable({
@@ -318,25 +329,29 @@ function ObjectArrayInputField<TFormData extends FieldValues>({
 					value: value,
 				})}
 			/>
-			<ObjectArrayInputRemovalButton
-				tabIndex={-1}
-				disabled={disabled}
-				type="button"
-				onClick={(event) => {
-					event.preventDefault();
-					setDndIds((state) => [...state.filter((id) => id != dndId)]);
-					field.onChange([
-						...(field.value as object[]).filter(
-							(_, rmIndex) => index != rmIndex,
-						),
-					]);
-				}}>
-				<StpIcon
-					name="Trash"
-					style="thin"
-					color="red"
-				/>
-			</ObjectArrayInputRemovalButton>
+			{isDiminishable ? (
+				<ObjectArrayInputRemovalButton
+					tabIndex={-1}
+					disabled={disabled}
+					type="button"
+					onClick={(event) => {
+						event.preventDefault();
+						setDndIds((state) => [...state.filter((id) => id != dndId)]);
+						field.onChange([
+							...(field.value as object[]).filter(
+								(_, rmIndex) => index != rmIndex,
+							),
+						]);
+					}}>
+					<StpIcon
+						name="Trash"
+						style="thin"
+						color="red"
+					/>
+				</ObjectArrayInputRemovalButton>
+			) : (
+				<span style={{ width: 16 }} />
+			)}
 		</ObjectArrayInputFieldContainer>
 	);
 }

@@ -37,6 +37,10 @@ type TextArrayInputProps<TFormInput> = {
 	fieldHeight?: CSSProperties["height"];
 	width?: CSSProperties["width"];
 	isReorderable?: boolean;
+	isExpandable?: boolean;
+	isDiminishable?: boolean;
+	isFieldsEditable?: boolean;
+	isFieldsDisabled?: boolean;
 } & InputHTMLAttributes<HTMLInputElement>;
 
 export function TextArrayInput<TFormInput extends FieldValues>({
@@ -45,6 +49,8 @@ export function TextArrayInput<TFormInput extends FieldValues>({
 	label = autoLabelFormatting ? startCase(fieldName) : fieldName,
 	defaultText = "",
 	useTextArea,
+	isFieldsEditable,
+	isFieldsDisabled,
 	...rest
 }: TextArrayInputProps<TFormInput>) {
 	return (
@@ -65,6 +71,8 @@ export function TextArrayInput<TFormInput extends FieldValues>({
 					index={index}
 					useTextArea={useTextArea}
 					ref={lastRef}
+					contentEditable={isFieldsEditable}
+					disabled={isFieldsDisabled}
 				/>
 			)}
 		/>

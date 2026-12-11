@@ -20,6 +20,15 @@ const ReorderEffectsButton = newStyledElement.button(
 	styles.reorderEffectsButton,
 );
 
+function getEffectOrderList(effects: GenericEffect[]) {
+	return effects
+		.sort((effect) => effect.order)
+		.map(
+			(effect, index) =>
+				`${index + 1}: ${effect.role && effect.role != "" ? effect.role : "No Role"} - ${effect.name}`,
+		);
+}
+
 interface ReorderEffectsProps {
 	effects: GenericEffect[];
 	pathname: string;
@@ -36,32 +45,36 @@ export function ReorderEffects({
 	const [error, setError] = useState<string>("");
 
 	const schema = z.object({
-		newOrder: z
-			.array(
-				z
-					.number()
-					.int()
-					.min(0)
-					.max(effects.length - 1),
-			)
-			.length(effects.length)
-			.refine(
-				(arr) => new Set(arr).size === arr.length,
-				"Order numbers must be unique",
-			),
+		effects: z.array(z.string()),
 	});
 	type FormData = z.infer<typeof schema>;
 
 	const form = useForm<FormData>({
 		resolver: zodResolver(schema),
-		defaultValues: { newOrder: Array(effects.length).fill(0) },
+		defaultValues: {
+			effects: getEffectOrderList(effects),
+		},
+		mode: "all",
 	});
 
+	function onSetOpenState(state: boolean) {
+		form.reset({ effects: getEffectOrderList(effects) });
+		setOpenState(state);
+	}
+
 	async function onSubmit(data: FormData) {
+		const newOrder: number[] = data.effects.map((line) => {
+			return Number(line.substring(0, line.indexOf(":"))) - 1;
+		});
+		if (!(new Set(newOrder).size === effects.length)) {
+			setError("Order numbers must be unique");
+			return;
+		} else setError("");
+
 		const body = {
 			targetId: targetId,
 			targetType: targetType,
-			newOrder: data.newOrder,
+			newOrder: newOrder,
 		};
 		const toastId = toast.loading("Reordening...");
 		const response = await authenticatedFetchAsync(
@@ -77,15 +90,13 @@ export function ReorderEffects({
 		if (!response.ok) {
 			toast.error("Reorder failed", { id: toastId });
 			setError(
-				`Reorder Failed: ${response.status} ${
-					response.statusText
-				} : ${await response.text()}`,
+				`Reorder Failed: ${response.status} ${response.statusText} : ${await response.text()}`,
 			);
 			return;
 		}
 		toast.success("Reordened", { id: toastId });
 		setError("");
-		setOpenState(false);
+		onSetOpenState(false);
 		revalidatePathByClientSide(pathname);
 		revalidateTagByClientSide("/effects");
 	}
@@ -93,29 +104,26 @@ export function ReorderEffects({
 	return (
 		<Dialog.Root
 			open={openState}
-			onOpenChange={setOpenState}>
+			onOpenChange={onSetOpenState}>
 			<Dialog.Trigger asChild>
 				<ReorderEffectsButton>Reorder Effects</ReorderEffectsButton>
 			</Dialog.Trigger>
 			<Dialog.Overlay style={{ zIndex: 10 }}>
 				<Dialog.Content>
 					<Dialog.Title>Reorder Effects</Dialog.Title>
-					<Dialog.Description></Dialog.Description>
+					<Dialog.Description />
 					<HookedForm.Form
 						form={form}
 						onSubmit={onSubmit}>
-						{effects.map((effect, index) => (
-							<HookedForm.NumberInput
-								key={effect.id}
-								label={`${effect.order} : ${effect.role ?? "NO_ROLE"} - ${
-									effect.name
-								}`}
-								fieldName={`newOrder.${index}`}
-								autoFocus={index == 0}
-								min={0}
-								max={effects.length - 1}
-							/>
-						))}
+						<HookedForm.TextArrayInput<FormData>
+							fieldName={"effects"}
+							contentEditable={false}
+							disabled
+							isFieldsDisabled
+							isFieldsEditable
+							isExpandable={false}
+							isDiminishable={false}
+						/>
 						<HookedForm.SubmitButton label="Reorder" />
 						<HookedForm.SimpleMessage
 							color="red"
