@@ -104,6 +104,7 @@ export function GalleryCore({
 				imageIndexState={[activeImageIndex, setActiveImageIndex]}
 				reloadGalleryData={reloadGalleryData}
 				moveImageCarousel={moveImageCarousel}
+				isEditable={isEditable}
 			/>
 		</>
 	);

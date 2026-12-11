@@ -23,6 +23,7 @@ interface GalleryImageModalProps {
 	openState: [boolean, Dispatch<SetStateAction<boolean>>];
 	reloadGalleryData?: () => Promise<boolean>;
 	moveImageCarousel?: (index: number) => void;
+	isEditable?: boolean;
 }
 export function GalleryImageModal({
 	url,
@@ -31,6 +32,7 @@ export function GalleryImageModal({
 	openState,
 	reloadGalleryData,
 	moveImageCarousel,
+	isEditable = false,
 }: GalleryImageModalProps) {
 	if (galleryData.images.length == 0 || openState[0] == false) return null;
 	const activeImageData = galleryData.images[imageIndexState[0]];
@@ -149,7 +151,7 @@ export function GalleryImageModal({
 									style="regular"
 								/>
 							</LateralButton>
-							{reloadGalleryData && (
+							{reloadGalleryData && isEditable && (
 								<LateralButton onClick={async () => deleteImage()}>
 									<StpIcon
 										name="Trash"
