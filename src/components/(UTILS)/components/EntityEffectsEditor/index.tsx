@@ -76,8 +76,6 @@ export function EntityEffectsEditor({
 		setShouldFocusOnLastEditor(false);
 	}, [shouldFocusOnLastEditor]);
 
-	console.log(activeEditorIndex);
-
 	return (
 		<UIBasics.Box backgroundColor="darkGray">
 			<UIBasics.Header
@@ -112,7 +110,11 @@ export function EntityEffectsEditor({
 									? "blue"
 									: "red"
 						}
-						children={`${activeEditorIndex + 1} / ${effectsInOrder.length}`}
+						children={
+							effectsInOrder.length == 0
+								? "0"
+								: `${activeEditorIndex + 1}${effectsInOrder.length > 1 ? ` / ${effectsInOrder.length}` : ""}`
+						}
 					/>
 				</HeaderSubContainer>
 				<HeaderSubContainer>
