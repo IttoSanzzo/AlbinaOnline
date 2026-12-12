@@ -1,7 +1,7 @@
 import { GenericEffect } from "@/libs/stp@types";
 import { newStyledElement } from "@setsu-tp/styled-components";
 import styles from "./styles.module.css";
-import z from "zod";
+import z, { effect } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { HookedForm, SelectOption, zEnumKey } from "@/libs/stp@forms";
@@ -19,6 +19,7 @@ import { capitalize } from "@/utils/StringUtils";
 import { ChangeEffectRole } from "./subComponents/ChangeEffectRole";
 import { CopyEffectIdsButton } from "./CopyEffectIdsButton";
 import { RefObject } from "react";
+import { RelatedEffectLinkedEntities } from "./subComponents/RelatedEffectLinkedEntities";
 
 const schema = z.object({
 	name: z.string().min(1, "Must be at leat 1 character long"),
@@ -131,6 +132,10 @@ export function GenericEffectEditor({
 					/>
 				</div>
 				<div style={{ display: "flex", flexDirection: "row", gap: 10 }}>
+					<RelatedEffectLinkedEntities
+						effectId={genericEffect.id}
+						currentLinkId={genericEffect.effectLinkId}
+					/>
 					<UnlinkEffectButton
 						safetyText={genericEffect.name ?? "IM SURE"}
 						linkId={genericEffect.effectLinkId}

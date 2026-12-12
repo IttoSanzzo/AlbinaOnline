@@ -26,6 +26,15 @@ export type GenericEffect = {
 	order: number;
 	contents: GenericEffectContent[];
 };
+export type GenericEffectLink = {
+	id: Guid;
+	targetId: Guid;
+	effectId: Guid;
+	targetType: string;
+	effect: GenericEffect;
+	role: string;
+	order: number;
+};
 
 export type Parameters = {
 	vitality: number;

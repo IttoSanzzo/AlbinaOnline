@@ -2,12 +2,14 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
 	/* config options here */
+	agentRules: false,
 	turbopack: {
 		root: __dirname,
 	},
 	experimental: {
 		staticGenerationMaxConcurrency: 30,
 		webpackBuildWorker: true,
+		agentUpgrade: false,
 	},
 	images: {
 		dangerouslyAllowSVG: true,
