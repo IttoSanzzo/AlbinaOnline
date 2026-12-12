@@ -1,7 +1,7 @@
 import { GenericEffect } from "@/libs/stp@types";
 import { newStyledElement } from "@setsu-tp/styled-components";
 import styles from "./styles.module.css";
-import z, { effect } from "zod";
+import z from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { HookedForm, SelectOption, zEnumKey } from "@/libs/stp@forms";
@@ -28,7 +28,7 @@ const schema = z.object({
 		z.object({
 			type: z.string(),
 			value: z.string(),
-			color: z.string(zEnumKey(StandartTextColor)).nullable(),
+			color: zEnumKey(StandartTextColor).nullable(),
 			tableData: z.any().nullable(),
 		}),
 	),

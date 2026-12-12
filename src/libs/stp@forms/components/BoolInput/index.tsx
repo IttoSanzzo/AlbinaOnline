@@ -23,7 +23,8 @@ export type BoolInputProps<TFormInput> = {
 	trueBackgroundColor?: keyof typeof StandartBackgroundColor;
 	falseMessage?: string;
 	falseBackgroundColor?: keyof typeof StandartBackgroundColor;
-} & ButtonHTMLAttributes<HTMLButtonElement>;
+	onChange?: (value: boolean) => void;
+} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onChange">;
 
 export function BoolInput<TFormInput extends FieldValues>({
 	fieldName,
@@ -79,8 +80,9 @@ export function BoolInput<TFormInput extends FieldValues>({
 				style={inputStyle}
 				onClick={(event) => {
 					event.preventDefault();
-					field.onChange(!field.value);
-					if (onChange) onChange(event);
+					const newValue = !field.value;
+					field.onChange(newValue);
+					onChange?.(newValue);
 					triggerDebounceAction();
 				}}
 				{...rest}>

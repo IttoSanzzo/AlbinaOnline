@@ -14,12 +14,12 @@ import toast from "react-hot-toast";
 import { CharToastMessage } from "../../../CharacterEditableDataDisplays";
 
 const schema = z.object({
-	currentHp: z.coerce.number(),
-	temporaryHp: z.coerce.number(),
-	currentEp: z.coerce.number(),
-	temporaryEp: z.coerce.number(),
-	currentMp: z.coerce.number(),
-	temporaryMp: z.coerce.number(),
+	currentHp: z.number(),
+	temporaryHp: z.number(),
+	currentEp: z.number(),
+	temporaryEp: z.number(),
+	currentMp: z.number(),
+	temporaryMp: z.number(),
 });
 type FormData = z.infer<typeof schema>;
 

@@ -14,18 +14,18 @@ import toast from "react-hot-toast";
 import { CharToastMessage } from "..";
 
 const schema = z.object({
-	impetum: z.coerce.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
-	khranitel: z.coerce.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
-	vitaeregio: z.coerce.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
-	migaku: z.coerce.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
-	affaiblir: z.coerce.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
-	aufbringen: z.coerce.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
-	gaizao: z.coerce.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
-	idaitera: z.coerce.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
-	gollemhag: z.coerce.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
-	verstand: z.coerce.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
-	sajak: z.coerce.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
-	anagnosi: z.coerce.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
+	impetum: z.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
+	khranitel: z.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
+	vitaeregio: z.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
+	migaku: z.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
+	affaiblir: z.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
+	aufbringen: z.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
+	gaizao: z.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
+	idaitera: z.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
+	gollemhag: z.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
+	verstand: z.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
+	sajak: z.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
+	anagnosi: z.number().min(-1, "Mínimo de -1").max(10, "Máximo de 10"),
 });
 type FormData = z.infer<typeof schema>;
 

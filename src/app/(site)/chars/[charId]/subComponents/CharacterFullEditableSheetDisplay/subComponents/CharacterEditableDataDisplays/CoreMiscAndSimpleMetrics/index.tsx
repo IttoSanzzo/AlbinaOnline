@@ -13,17 +13,17 @@ import toast from "react-hot-toast";
 import { CharToastMessage } from "..";
 
 const schemaCore = z.object({
-	walkSpeed: z.coerce.number().min(0, "Mínimo de 0"),
-	combatSpeed: z.coerce.number().min(0, "Mínimo de 0"),
-	swimSpeed: z.coerce.number().min(-1, "Mínimo de -1"),
-	flySpeed: z.coerce.number().min(-1, "Mínimo de -1"),
-	climbSpeed: z.coerce.number().min(-1, "Mínimo de -1"),
-	burrowSpeed: z.coerce.number().min(-1, "Mínimo de -1"),
-	armorClass: z.coerce.number().min(0, "Mínimo de 0"),
-	initiative: z.coerce.number().min(0, "Mínimo de 0"),
+	walkSpeed: z.number().min(0, "Mínimo de 0"),
+	combatSpeed: z.number().min(0, "Mínimo de 0"),
+	swimSpeed: z.number().min(-1, "Mínimo de -1"),
+	flySpeed: z.number().min(-1, "Mínimo de -1"),
+	climbSpeed: z.number().min(-1, "Mínimo de -1"),
+	burrowSpeed: z.number().min(-1, "Mínimo de -1"),
+	armorClass: z.number().min(0, "Mínimo de 0"),
+	initiative: z.number().min(0, "Mínimo de 0"),
 });
 const schemaMisc = z.object({
-	carryCapacity: z.coerce.number().min(0, "Mínimo de 0"),
+	carryCapacity: z.number().min(0, "Mínimo de 0"),
 });
 type FormDataCore = z.infer<typeof schemaCore>;
 type FormDataMisc = z.infer<typeof schemaMisc>;

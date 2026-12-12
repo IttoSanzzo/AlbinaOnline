@@ -12,7 +12,7 @@ import toast from "react-hot-toast";
 import { CharToastMessage } from "../../..";
 
 const schema = z.object({
-	lyur: z.coerce.number().min(0, "Mínimo de 0"),
+	lyur: z.number().min(0, "Mínimo de 0"),
 });
 type FormData = z.infer<typeof schema>;
 

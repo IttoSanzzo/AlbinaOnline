@@ -16,14 +16,11 @@ import { CharToastMessage } from "..";
 import { getAlbinaApiFullAddress } from "@/utils/AlbinaApi";
 
 const schema = z.object({
-	vitality: z.coerce.number().min(0, "Mínimo de 0").max(50, "Máximo de 50"),
-	vigor: z.coerce.number().min(0, "Mínimo de 0").max(50, "Máximo de 50"),
-	mana: z.coerce.number().min(0, "Mínimo de 0").max(50, "Máximo de 50"),
-	physicalMight: z.coerce
-		.number()
-		.min(0, "Mínimo de 0")
-		.max(50, "Máximo de 50"),
-	arcanePower: z.coerce.number().min(0, "Mínimo de 0").max(50, "Máximo de 50"),
+	vitality: z.number().min(0, "Mínimo de 0").max(50, "Máximo de 50"),
+	vigor: z.number().min(0, "Mínimo de 0").max(50, "Máximo de 50"),
+	mana: z.number().min(0, "Mínimo de 0").max(50, "Máximo de 50"),
+	physicalMight: z.number().min(0, "Mínimo de 0").max(50, "Máximo de 50"),
+	arcanePower: z.number().min(0, "Mínimo de 0").max(50, "Máximo de 50"),
 });
 type FormData = z.infer<typeof schema>;
 

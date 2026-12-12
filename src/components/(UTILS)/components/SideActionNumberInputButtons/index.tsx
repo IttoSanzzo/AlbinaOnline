@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 
 function numberWithBounds(min?: number, max?: number) {
-	let value = z.coerce.number();
+	let value = z.number();
 	if (min !== undefined) value = value.min(min, `Mínimo de ${min}`);
 	if (max !== undefined) value = value.max(max, `Máximo de ${max}`);
 	return value;

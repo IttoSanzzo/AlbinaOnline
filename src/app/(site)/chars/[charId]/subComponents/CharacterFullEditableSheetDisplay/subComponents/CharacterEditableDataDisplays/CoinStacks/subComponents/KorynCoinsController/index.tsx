@@ -12,17 +12,17 @@ import { CharToastMessage } from "../../..";
 import toast from "react-hot-toast";
 
 const schema = z.object({
-	copperSmall: z.coerce.number().min(0, "Mínimo de 0"),
-	copperLarge: z.coerce.number().min(0, "Mínimo de 0"),
-	silverSmall: z.coerce.number().min(0, "Mínimo de 0"),
-	silverLarge: z.coerce.number().min(0, "Mínimo de 0"),
-	goldSmall: z.coerce.number().min(0, "Mínimo de 0"),
-	goldLarge: z.coerce.number().min(0, "Mínimo de 0"),
-	platinum: z.coerce.number().min(0, "Mínimo de 0"),
-	iridium: z.coerce.number().min(0, "Mínimo de 0"),
-	obsidian: z.coerce.number().min(0, "Mínimo de 0"),
-	emerald: z.coerce.number().min(0, "Mínimo de 0"),
-	diamond: z.coerce.number().min(0, "Mínimo de 0"),
+	copperSmall: z.number().min(0, "Mínimo de 0"),
+	copperLarge: z.number().min(0, "Mínimo de 0"),
+	silverSmall: z.number().min(0, "Mínimo de 0"),
+	silverLarge: z.number().min(0, "Mínimo de 0"),
+	goldSmall: z.number().min(0, "Mínimo de 0"),
+	goldLarge: z.number().min(0, "Mínimo de 0"),
+	platinum: z.number().min(0, "Mínimo de 0"),
+	iridium: z.number().min(0, "Mínimo de 0"),
+	obsidian: z.number().min(0, "Mínimo de 0"),
+	emerald: z.number().min(0, "Mínimo de 0"),
+	diamond: z.number().min(0, "Mínimo de 0"),
 });
 type FormData = z.infer<typeof schema>;
 

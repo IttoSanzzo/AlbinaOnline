@@ -11,12 +11,12 @@ import toast from "react-hot-toast";
 import { CharToastMessage } from "..";
 
 const schema = z.object({
-	normalActions: z.coerce.number().min(0, "Mínimo de 0"),
-	bonusActions: z.coerce.number().min(0, "Mínimo de 0"),
-	reactions: z.coerce.number().min(0, "Mínimo de 0"),
-	cunningActions: z.coerce.number().min(0, "Mínimo de 0"),
-	magicActions: z.coerce.number().min(0, "Mínimo de 0"),
-	specialActions: z.coerce.number().min(0, "Mínimo de 0"),
+	normalActions: z.number().min(0, "Mínimo de 0"),
+	bonusActions: z.number().min(0, "Mínimo de 0"),
+	reactions: z.number().min(0, "Mínimo de 0"),
+	cunningActions: z.number().min(0, "Mínimo de 0"),
+	magicActions: z.number().min(0, "Mínimo de 0"),
+	specialActions: z.number().min(0, "Mínimo de 0"),
 });
 type FormData = z.infer<typeof schema>;
 

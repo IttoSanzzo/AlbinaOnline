@@ -24,7 +24,7 @@ const schema = z
 			ctx.addIssue({
 				code: z.ZodIssueCode.too_big,
 				maximum: effectiveMax,
-				type: "number",
+				origin: "number",
 				inclusive: true,
 				message: "baseCurrent must be equal to or less than effectiveMax",
 			});

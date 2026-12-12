@@ -61,12 +61,15 @@ const TextArrayNewRowButton = newStyledElement.button(
 	styles.textArrayNewRowButton,
 );
 
-interface ChildGeneratorProps<TFormInput extends FieldValues> {
+interface ChildGeneratorProps<
+	TFormInput extends FieldValues,
+	TFieldName extends Path<TFormInput>,
+> {
 	triggerDebounceAction: () => void;
 	lastRef: RefObject<HTMLInputElement | null> | undefined;
 	style: CSSProperties | undefined;
 	index: number;
-	field: ControllerRenderProps<TFormInput, keyof TFormInput & Path<TFormInput>>;
+	field: ControllerRenderProps<TFormInput, TFieldName>;
 	value: LintIgnoredAny;
 }
 
@@ -76,7 +79,9 @@ type ObjectArrayInputProps<TFormInput extends FieldValues> = {
 	autoLabelFormatting?: boolean;
 	defaultObject: object;
 	defaultValue?: string[];
-	childrenGenerator: (props: ChildGeneratorProps<TFormInput>) => ReactNode;
+	childrenGenerator: (
+		props: ChildGeneratorProps<TFormInput, Path<TFormInput>>,
+	) => ReactNode;
 	labelBackground?: keyof typeof StandartBackgroundColor;
 	fontSize?:
 		| "xxs"
@@ -133,9 +138,10 @@ export function ObjectArrayInput<TFormInput extends FieldValues>({
 		},
 		triggerDebounceAction,
 	} = useHookedForm<TFormInput>();
-	const { field, fieldState } = useController({
+
+	const { field, fieldState } = useController<TFormInput, Path<TFormInput>>({
 		name: fieldName,
-		control: control,
+		control: control as LintIgnoredAny,
 		defaultValue:
 			(defaultValue as FieldPathValue<TFormInput, Path<TFormInput>>) ??
 			([] as FieldPathValue<TFormInput, Path<TFormInput>>),
@@ -266,9 +272,14 @@ export function ObjectArrayInput<TFormInput extends FieldValues>({
 	);
 }
 
-interface ObjectArrayInputFieldProps<TFormInput extends FieldValues> {
-	childrenGenerator: (props: ChildGeneratorProps<TFormInput>) => ReactNode;
-	field: ControllerRenderProps<TFormInput, keyof TFormInput & Path<TFormInput>>;
+interface ObjectArrayInputFieldProps<
+	TFormInput extends FieldValues,
+	TFieldName extends Path<TFormInput>,
+> {
+	childrenGenerator: (
+		props: ChildGeneratorProps<TFormInput, TFieldName>,
+	) => ReactNode;
+	field: ControllerRenderProps<TFormInput, TFieldName>;
 	index: number;
 	inputStyle: CSSProperties;
 	value: string;
@@ -280,7 +291,11 @@ interface ObjectArrayInputFieldProps<TFormInput extends FieldValues> {
 	setDndIds: Dispatch<SetStateAction<string[]>>;
 	isDiminishable?: boolean;
 }
-function ObjectArrayInputField<TFormData extends FieldValues>({
+
+function ObjectArrayInputField<
+	TFormInput extends FieldValues,
+	TFieldName extends Path<TFormInput>,
+>({
 	childrenGenerator,
 	field,
 	index,
@@ -293,7 +308,7 @@ function ObjectArrayInputField<TFormData extends FieldValues>({
 	dndId,
 	setDndIds,
 	isDiminishable = true,
-}: ObjectArrayInputFieldProps<TFormData>) {
+}: ObjectArrayInputFieldProps<TFormInput, TFieldName>) {
 	const { attributes, listeners, setNodeRef, transform, transition } =
 		useSortable({
 			id: dndId,

@@ -11,9 +11,9 @@ import { UIBasics } from "@/components/(UIBasics)";
 const TextAreasContainer = newStyledElement.div(styles.textAreasContainer);
 
 const schema = z.object({
-	age: z.coerce.number().min(0, "Mínimo de 0 anos"),
-	stature: z.coerce.number().min(0, "Mínimo de 0 centímetros"),
-	weight: z.coerce.number().min(0, "Mínimo de 0 Kgs"),
+	age: z.number().min(0, "Mínimo de 0 anos"),
+	stature: z.number().min(0, "Mínimo de 0 centímetros"),
+	weight: z.number().min(0, "Mínimo de 0 Kgs"),
 	appearanceDescription: z.string().max(1000, "Máximo de 1000 caracteres"),
 	personalityTraces: z.string().max(1000, "Máximo de 1000 caracteres"),
 	ideals: z.string().max(1000, "Máximo de 1000 caracteres"),

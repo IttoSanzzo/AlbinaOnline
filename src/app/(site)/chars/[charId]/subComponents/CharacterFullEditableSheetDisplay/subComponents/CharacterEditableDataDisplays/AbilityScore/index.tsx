@@ -19,13 +19,13 @@ import { getAlbinaApiFullAddress } from "@/utils/AlbinaApi";
 import styles from "./styles.module.css";
 
 const schema = z.object({
-	strength: z.coerce.number().min(0, "Mínimo de 0").max(40, "Máximo de 40"),
-	agility: z.coerce.number().min(0, "Mínimo de 0").max(40, "Máximo de 40"),
-	technique: z.coerce.number().min(0, "Mínimo de 0").max(40, "Máximo de 40"),
-	constitution: z.coerce.number().min(0, "Mínimo de 0").max(40, "Máximo de 40"),
-	intelligence: z.coerce.number().min(0, "Mínimo de 0").max(40, "Máximo de 40"),
-	wisdom: z.coerce.number().min(0, "Mínimo de 0").max(40, "Máximo de 40"),
-	charisma: z.coerce.number().min(0, "Mínimo de 0").max(40, "Máximo de 40"),
+	strength: z.number().min(0, "Mínimo de 0").max(40, "Máximo de 40"),
+	agility: z.number().min(0, "Mínimo de 0").max(40, "Máximo de 40"),
+	technique: z.number().min(0, "Mínimo de 0").max(40, "Máximo de 40"),
+	constitution: z.number().min(0, "Mínimo de 0").max(40, "Máximo de 40"),
+	intelligence: z.number().min(0, "Mínimo de 0").max(40, "Máximo de 40"),
+	wisdom: z.number().min(0, "Mínimo de 0").max(40, "Máximo de 40"),
+	charisma: z.number().min(0, "Mínimo de 0").max(40, "Máximo de 40"),
 });
 type FormData = z.infer<typeof schema>;
 

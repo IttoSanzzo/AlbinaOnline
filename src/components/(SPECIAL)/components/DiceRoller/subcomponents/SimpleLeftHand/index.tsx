@@ -20,10 +20,10 @@ const SimpleLeftHandContainer = newStyledElement.div(
 const ResetButton = newStyledElement.div(styles.resetButton);
 
 const schema = z.object({
-	iterations: z.coerce.number().min(1, "Mínimo de 1").max(100, "Máximo de 100"),
-	count: z.coerce.number().min(1, "Mínimo de 1").max(100, "Máximo de 100"),
-	advantage: z.coerce.number().min(-99, "Mínimo de 99").max(99, "Máximo de 99"),
-	modifier: z.coerce
+	iterations: z.number().min(1, "Mínimo de 1").max(100, "Máximo de 100"),
+	count: z.number().min(1, "Mínimo de 1").max(100, "Máximo de 100"),
+	advantage: z.number().min(-99, "Mínimo de 99").max(99, "Máximo de 99"),
+	modifier: z
 		.number()
 		.min(-100000, "Mínimo de -100000")
 		.max(100000, "Máximo de 100000"),

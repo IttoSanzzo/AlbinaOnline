@@ -10,10 +10,7 @@ import { CharToastMessage } from "../../../../../CharacterEditableDataDisplays";
 import { useEffect } from "react";
 
 const schema = z.object({
-	level: z.coerce
-		.number()
-		.min(-1, "Nível mínimo é -1")
-		.max(20, "Nível máximo é 20"),
+	level: z.number().min(-1, "Nível mínimo é -1").max(20, "Nível máximo é 20"),
 });
 type FormData = z.infer<typeof schema>;
 

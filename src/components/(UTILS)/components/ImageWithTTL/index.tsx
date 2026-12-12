@@ -16,7 +16,7 @@ export function ImageWithTTL({
 		const finalSrc = imageSrcTTL(src, ttlMs);
 		return (
 			<Image
-				key={`${key}-${finalSrc}`}
+				key={`${String(key)}-${finalSrc}`}
 				src={finalSrc}
 				{...rest}
 			/>
