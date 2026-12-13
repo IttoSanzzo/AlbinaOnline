@@ -1,7 +1,7 @@
 import { newStyledElement } from "@setsu-tp/styled-components";
 import styles from "./styles.module.css";
-import { ImageWithTTL } from "@/components/(UTILS)/components/ImageWithTTL";
 import { ImageModal } from "../ImageModal";
+import { StpMedia } from "../../../StpMedia";
 
 const PageIconContainer = newStyledElement.div(styles.pageIconContainer);
 
@@ -21,7 +21,7 @@ export function PageIcon({
 				url={iconSrc}
 				withTTL
 			/>
-			<ImageWithTTL
+			<StpMedia
 				src={iconSrc}
 				alt="Page's icon"
 				width={512}

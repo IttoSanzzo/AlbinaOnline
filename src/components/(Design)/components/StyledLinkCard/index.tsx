@@ -9,8 +9,8 @@ import styles from "./styles.module.css";
 import { LinkPreview } from "@/components/(SPECIAL)";
 import { Tilt } from "../Tilt";
 import { TiltOptions } from "vanilla-tilt";
-import { ImageWithTTL } from "@/components/(UTILS)/components/ImageWithTTL";
 import { EditMiniLink } from "@/components/(UTILS)/components/EditMiniLink";
+import { StpMedia } from "../StpMedia";
 
 const StyledLinkCardContainer = newStyledElement.div(
 	styles.styledLinkCardContainer,
@@ -105,7 +105,7 @@ export function StyledLinkCard({
 						href={href}
 						prefetch={prefetch}>
 						<ArtworkContainer style={artworkContainerStyle}>
-							<ImageWithTTL
+							<StpMedia
 								src={artworkUrl}
 								alt="Card Image"
 								width={size * 2 - 2}
@@ -145,7 +145,7 @@ export function StyledLinkCard({
 					href={href}
 					prefetch={prefetch}>
 					<ArtworkContainer style={artworkContainerStyle}>
-						<ImageWithTTL
+						<StpMedia
 							src={artworkUrl}
 							alt="Card Image"
 							width={size * 2 - 2}

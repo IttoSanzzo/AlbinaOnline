@@ -4,7 +4,7 @@ import AlbinaLogo from "@/../public/Mock/AlbinaLogo.png";
 import React from "react";
 import { newStyledElement } from "@setsu-tp/styled-components";
 import styles from "./styles.module.css";
-import { ImageWithTTL } from "@/components/(UTILS)/components/ImageWithTTL";
+import { StpMedia } from "../StpMedia";
 
 const StyledFalseLinkContainer = newStyledElement.div(
 	styles.styledFalseLinkContainer,
@@ -37,7 +37,7 @@ export function StyledFalseLink({
 				}}
 				{...rest}>
 				{!withoutIcon && (
-					<ImageWithTTL
+					<StpMedia
 						src={finalIcon}
 						width={21}
 						height={21}

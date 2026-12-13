@@ -7,7 +7,7 @@ import styles from "./styles.module.css";
 import { authenticatedFetchAsync } from "@/utils/FetchClientTools";
 import { StpIcon } from "@/libs/stp@icons";
 import { useEffect, useRef, useState } from "react";
-import { ImageWithTTL } from "@/components/(UTILS)/components/ImageWithTTL";
+import { StpMedia } from "../../../StpMedia";
 
 const LateralButtonsContainer = newStyledElement.div(
 	styles.lateralButtonsContainer,
@@ -46,7 +46,7 @@ export function ImageModal({ url, withTTL = false }: ImageModalProps) {
 		window.URL.revokeObjectURL(url);
 	}
 
-	const ImageElement = withTTL ? ImageWithTTL : Image;
+	const ImageElement = withTTL ? StpMedia : Image;
 
 	return (
 		<div

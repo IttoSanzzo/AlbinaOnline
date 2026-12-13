@@ -3,10 +3,10 @@ import AlbinaLogo from "@/../public/Mock/AlbinaLogo.png";
 import { newStyledElement } from "@setsu-tp/styled-components";
 import styles from "./styles.module.css";
 import { LinkPreview } from "@/components/(SPECIAL)";
-import { ImageWithTTL } from "@/components/(UTILS)/components/ImageWithTTL";
 import { AnchorHTMLAttributes, CSSProperties } from "react";
 import clsx from "clsx";
 import { EditMiniLink } from "@/components/(UTILS)/components/EditMiniLink";
+import { StpMedia } from "../StpMedia";
 
 export const StyledLinkContainer = newStyledElement.div(
 	styles.styledLinkContainer,
@@ -71,7 +71,7 @@ export function StyledLink({
 				href={href}
 				target={target}
 				{...rest}>
-				<ImageWithTTL
+				<StpMedia
 					src={finalIcon}
 					width={21}
 					height={21}

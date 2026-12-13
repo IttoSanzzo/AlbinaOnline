@@ -3,8 +3,8 @@ import styles from "./styles.module.css";
 import AlbinaLogo from "@/../public/Mock/AlbinaLogo.png";
 import { newStyledElement } from "@setsu-tp/styled-components";
 import { StpIcon, StpIconProps } from "@/libs/stp@icons";
-import { ImageWithTTL } from "@/components/(UTILS)/components/ImageWithTTL";
 import { CSSProperties, ReactNode } from "react";
+import { StpMedia } from "../StpMedia";
 
 const StyledLinkWithButtonContainer = newStyledElement.div(
 	styles.styledLinkContainer,
@@ -55,7 +55,7 @@ export function StyledLinkWithButton({
 				href={href}
 				style={linkStyle}
 				{...rest}>
-				<ImageWithTTL
+				<StpMedia
 					src={finalIcon}
 					width={21}
 					height={21}

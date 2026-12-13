@@ -7,8 +7,8 @@ import {
 	ChangeIconButtonHandle,
 } from "./subComponents/ChangeIconButton";
 import { useRef, useState } from "react";
-import { ImageWithTTL } from "@/components/(UTILS)/components/ImageWithTTL";
 import { ImageModal } from "../ImageModal";
+import { StpMedia } from "../../../StpMedia";
 
 const EditablePageIconContainer = newStyledElement.div(
 	styles.pageIconContainer,
@@ -42,7 +42,7 @@ export function EditablePageIcon({
 				url={iconSrc}
 				withTTL
 			/>
-			<ImageWithTTL
+			<StpMedia
 				src={icon}
 				alt="Page's icon"
 				width={512}

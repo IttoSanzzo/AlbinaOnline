@@ -7,8 +7,8 @@ import {
 	ChangeBannerButtonHandle,
 } from "./subComponents/ChangeBannerButton";
 import { useRef, useState } from "react";
-import { ImageWithTTL } from "@/components/(UTILS)/components/ImageWithTTL";
 import { ImageModal } from "../ImageModal";
+import { StpMedia } from "../../../StpMedia";
 
 const EditablePageBannerContainer = newStyledElement.div(
 	styles.pageBannerContainer,
@@ -61,7 +61,7 @@ export function EditablePageBanner({
 				url={bannerSrc}
 				withTTL
 			/>
-			<ImageWithTTL
+			<StpMedia
 				src={banner}
 				alt="Page's banner"
 				sizes="100vw"

@@ -2,7 +2,7 @@ import styles from "./styles.module.css";
 import AlbinaLogo from "@/../public/Mock/AlbinaLogo.png";
 import { newStyledElement } from "@setsu-tp/styled-components";
 import React from "react";
-import { ImageWithTTL } from "@/components/(UTILS)/components/ImageWithTTL";
+import { StpMedia } from "../StpMedia";
 
 const StyledLinklikeButtonContainer = newStyledElement.div(
 	styles.styledLinklikeButtonContainer,
@@ -26,7 +26,7 @@ export function StyledLinklikeButton({
 		<StyledLinklikeButtonContainer
 			className={textMode ? styles.styledLinklikeButtonInTextMode : undefined}>
 			<button {...rest}>
-				<ImageWithTTL
+				<StpMedia
 					src={finalIcon}
 					width={21}
 					height={21}
