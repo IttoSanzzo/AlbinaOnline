@@ -1,7 +1,7 @@
 .modalContent {
-	width: 80vw;
-	height: 80vh;
-	max-width: unset;
+	width: 80vw !important;
+	height: 80vh !important;
+	max-width: unset !important;
 	overflow: visible !important;
 
 	& > img {
@@ -43,8 +43,6 @@
 	}
 }
 
-.lateralButton {
-}
 @media (max-width: 500px) {
 	.lateralButtonsContainer {
 		right: -35px;

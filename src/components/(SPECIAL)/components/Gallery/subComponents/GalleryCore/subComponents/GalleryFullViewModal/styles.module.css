@@ -1,8 +1,8 @@
 .modalContent {
-	width: 90vw;
-	height: 90vh;
-	max-width: unset;
+	width: 90vw !important;
+	height: 90vh !important;
+	max-width: unset !important;
 	overflow: hidden !important;
-	outline: 5px solid transparent;
-	transition: 0.25s linear outline;
+	outline: 5px solid transparent !important;
+	transition: 0.25s linear outline !important;
 }
