@@ -3,29 +3,20 @@ import { VideoHTMLAttributes } from "react";
 
 export type MediaType = "image" | "video";
 
-export type MediaResource = {
+export type MediaTypeCacheEntry = {
 	src: string;
+	mediaType: MediaType;
 	expiresAt: number | null;
-	mediaType: MediaType | null;
 };
-
-export type MediaCacheEntry = {
-	src: string;
-	ttlMs: number;
-	expiresAt: number | null;
-	mediaType?: MediaType;
-};
-
-export type MediaCacheResult = MediaResource;
 
 export type StpMediaOptions = {
+	mediaType?: MediaType;
 	retry?: boolean;
 	maxAttempts?: number;
 	retryDelayMs?: number;
 	ttlMs?: number;
 	loadingPlaceholder?: string | false;
 	fallbackImage?: string | false;
-	assumeImageOnHeadFailure?: boolean;
 };
 
 export type StpMediaCallbacks = {
@@ -64,13 +55,7 @@ export type AttemptState = {
 	src: string;
 	ttlMs: number;
 	attempt: number;
-	status: "loading" | "started" | "loaded" | "retrying" | "failed";
-};
-
-export type ResourceState = {
-	src: string;
-	ttlMs: number;
-	resource: MediaResource;
+	status: "loading" | "started" | "checking" | "loaded" | "retrying" | "failed";
 };
 
 export type StpMediaVideoProps = VideoHTMLAttributes<HTMLVideoElement> & {

@@ -7,7 +7,7 @@ import { newStyledElement } from "@setsu-tp/styled-components";
 import { useEffect, useState } from "react";
 import { getAlbinaApiFullAddress } from "@/utils/AlbinaApi";
 import { StyledLink } from "@/components/(Design)";
-import { BasicMedia } from "@/components/(Design)/components/BasicMedia";
+import { StpMedia } from "@/components/(Design)/components/StpMedia";
 
 const GridMapCardContainer = newStyledElement.div(styles.gridMapCardContainer);
 const ImageContainer = newStyledElement.div(styles.imageContainer);
@@ -42,7 +42,7 @@ export function GridMapCard({ gridMap }: GridMapCardProps) {
 					: `Tags:\n${gridMap.tags.join(",\n")}`
 			}>
 			<ImageContainer>
-				<BasicMedia
+				<StpMedia
 					src={gridMap.imageUrl}
 					alt={gridMap.name}
 					width={240}

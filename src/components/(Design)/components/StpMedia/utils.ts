@@ -1,10 +1,10 @@
 import {
 	CACHE_STORAGE_PREFIX,
 	DEFAULT_TTL_MS,
-	mediaResourceCache,
-	mediaResourceRequests,
+	mediaTypeCache,
+	mediaTypeRequests,
 } from "./defaults";
-import { MediaCacheEntry, MediaResource, MediaType } from "./types";
+import { MediaType, MediaTypeCacheEntry } from "./types";
 
 export function normalizeTTL(ttlMs: number): number {
 	if (ttlMs === Infinity) return Infinity;
@@ -12,45 +12,28 @@ export function normalizeTTL(ttlMs: number): number {
 	return Math.max(0, ttlMs);
 }
 
-export function getTTLKey(ttlMs: number): number {
-	return ttlMs === Infinity ? -1 : ttlMs;
+export function getStorageKey(src: string): string {
+	return `${CACHE_STORAGE_PREFIX}${src}`;
 }
 
-export function getCacheKey(src: string, ttlMs: number): string {
-	return JSON.stringify([src, getTTLKey(ttlMs)]);
-}
-
-export function getStorageKey(cacheKey: string): string {
-	return `${CACHE_STORAGE_PREFIX}${cacheKey}`;
-}
-
-export function isExpired(entry: MediaCacheEntry): boolean {
+export function isExpired(entry: MediaTypeCacheEntry): boolean {
 	return entry.expiresAt !== null && entry.expiresAt <= Date.now();
 }
 
-export function readMediaCache(
-	cacheKey: string,
-	src: string,
-	ttlMs: number,
-): MediaCacheEntry | null {
-	if (ttlMs === 0) return null;
-
-	let entry = mediaResourceCache.get(cacheKey) ?? null;
+export function getCachedMediaType(src: string): MediaType | null {
+	let entry = mediaTypeCache.get(src) ?? null;
 
 	if (!entry) {
 		try {
-			const raw = localStorage.getItem(getStorageKey(cacheKey));
+			const raw = localStorage.getItem(getStorageKey(src));
 
 			if (raw) {
-				const parsed = JSON.parse(raw) as MediaCacheEntry;
+				const parsed = JSON.parse(raw) as MediaTypeCacheEntry;
 
 				if (
 					parsed.src === src &&
-					parsed.ttlMs === getTTLKey(ttlMs) &&
-					(parsed.expiresAt === null || typeof parsed.expiresAt === "number") &&
-					(!parsed.mediaType ||
-						parsed.mediaType === "image" ||
-						parsed.mediaType === "video")
+					(parsed.mediaType === "image" || parsed.mediaType === "video") &&
+					(parsed.expiresAt === null || typeof parsed.expiresAt === "number")
 				) {
 					entry = parsed;
 				}
@@ -63,37 +46,90 @@ export function readMediaCache(
 	if (!entry) return null;
 
 	if (isExpired(entry)) {
-		deleteMediaCache(cacheKey);
+		deleteCachedMediaType(src);
 		return null;
 	}
 
-	mediaResourceCache.set(cacheKey, entry);
+	mediaTypeCache.set(src, entry);
 
-	return entry;
+	return entry.mediaType;
 }
 
-export function writeMediaCache(
-	cacheKey: string,
-	entry: MediaCacheEntry,
+export function cacheMediaType(
+	src: string,
+	mediaType: MediaType,
+	overwrite = false,
 ): void {
-	if (entry.ttlMs === 0) return;
+	if (!overwrite && getCachedMediaType(src)) return;
 
-	mediaResourceCache.set(cacheKey, entry);
+	const entry: MediaTypeCacheEntry = {
+		src,
+		mediaType,
+		expiresAt: Date.now() + DEFAULT_TTL_MS,
+	};
+
+	mediaTypeCache.set(src, entry);
 
 	try {
-		localStorage.setItem(getStorageKey(cacheKey), JSON.stringify(entry));
+		localStorage.setItem(getStorageKey(src), JSON.stringify(entry));
 	} catch {
 		// Continue using the in-memory cache if persistence fails.
 	}
 }
 
-export function deleteMediaCache(cacheKey: string): void {
-	mediaResourceCache.delete(cacheKey);
+export function deleteCachedMediaType(src: string): void {
+	mediaTypeCache.delete(src);
 
 	try {
-		localStorage.removeItem(getStorageKey(cacheKey));
+		localStorage.removeItem(getStorageKey(src));
 	} catch {
 		// Ignore storage failures.
+	}
+}
+
+export async function fetchMediaType(src: string): Promise<MediaType> {
+	const response = await fetch(src, {
+		method: "HEAD",
+		cache: "default",
+	});
+
+	if (!response.ok)
+		throw new Error(`Unable to determine media type: ${response.status}`);
+
+	const contentType = response.headers.get("content-type")?.toLowerCase();
+
+	if (contentType?.startsWith("video/")) return "video";
+	if (contentType?.startsWith("image/")) return "image";
+
+	throw new Error("Unsupported media type");
+}
+
+export async function resolveMediaType(src: string): Promise<MediaType | null> {
+	const cachedType = getCachedMediaType(src);
+
+	if (cachedType) return cachedType;
+
+	let request = mediaTypeRequests.get(src);
+
+	if (!request) {
+		request = fetchMediaType(src)
+			.then((mediaType) => {
+				cacheMediaType(src, mediaType, true);
+				return mediaType;
+			})
+			.finally(() => {
+				if (mediaTypeRequests.get(src) === request) {
+					mediaTypeRequests.delete(src);
+				}
+			});
+
+		mediaTypeRequests.set(src, request);
+	}
+
+	try {
+		return await request;
+	} catch {
+		return null;
 	}
 }
 
@@ -118,91 +154,6 @@ export function setQueryParameter(
 	if (value !== null) parameters.push(`${name}=${encodeURIComponent(value)}`);
 
 	return `${pathname}${parameters.length ? `?${parameters.join("&")}` : ""}${hash}`;
-}
-
-function getVersionedSrc(src: string, expiresAt: number | null): string {
-	return setQueryParameter(
-		src,
-		"nextTTL",
-		expiresAt === null ? null : String(expiresAt),
-	);
-}
-
-export async function fetchMediaType(src: string): Promise<MediaType> {
-	const response = await fetch(src, {
-		method: "HEAD",
-		cache: "default",
-	});
-
-	if (!response.ok)
-		throw new Error(`Unable to determine media type: ${response.status}`);
-
-	const contentType = response.headers.get("content-type")?.toLowerCase();
-
-	if (contentType?.startsWith("video/")) return "video";
-	if (contentType?.startsWith("image/")) return "image";
-
-	throw new Error("Unsupported media type");
-}
-
-export async function getMediaResource(
-	src: string,
-	ttlMs: number,
-): Promise<MediaResource> {
-	const cacheKey = getCacheKey(src, ttlMs);
-	const cachedEntry = readMediaCache(cacheKey, src, ttlMs);
-
-	if (cachedEntry?.mediaType) {
-		return {
-			src: getVersionedSrc(src, cachedEntry.expiresAt),
-			expiresAt: cachedEntry.expiresAt,
-			mediaType: cachedEntry.mediaType,
-		};
-	}
-
-	let request = mediaResourceRequests.get(src);
-
-	if (!request) {
-		request = fetchMediaType(src);
-		mediaResourceRequests.set(src, request);
-
-		try {
-			await request;
-		} catch {
-			// The request remains shared until the finally block below.
-		} finally {
-			if (mediaResourceRequests.get(src) === request)
-				mediaResourceRequests.delete(src);
-		}
-	}
-
-	try {
-		const mediaType = await request;
-		const expiresAt = ttlMs === Infinity ? null : Date.now() + ttlMs;
-
-		const entry: MediaCacheEntry = {
-			src,
-			ttlMs: getTTLKey(ttlMs),
-			expiresAt,
-			mediaType,
-		};
-
-		writeMediaCache(cacheKey, entry);
-
-		return {
-			src: getVersionedSrc(src, expiresAt),
-			expiresAt,
-			mediaType,
-		};
-	} catch {
-		const expiresAt = ttlMs === Infinity ? null : Date.now() + ttlMs;
-
-		return {
-			src: getVersionedSrc(src, expiresAt),
-			expiresAt,
-			mediaType: null,
-		};
-	}
 }
 
 export function addRetryParameter(src: string, attempt: number): string {

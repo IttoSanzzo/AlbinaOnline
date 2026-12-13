@@ -8,7 +8,6 @@ import {
 	VttBoardLayer,
 } from "../../../Contexts/VttBoardLayerContext";
 import { useVttContext } from "../../../Contexts/VttContextProvider";
-import { BasicMedia } from "@/components/(Design)/components/BasicMedia";
 import { useRadialMenuActions } from "@/components/(SPECIAL)/components/RadialMenu/Context";
 
 import { Guid } from "@/libs/stp@types";
@@ -24,6 +23,7 @@ import { openVttGridMapRadialMenu } from "./VttGridMapElement.RadialMenu";
 import { getGridMapSnap } from "./VttGridMapElement.utils";
 import { usePointerInteractionEvents } from "@/libs/stp@hooks/hooks/usePointerInteractionEvents";
 import clsx from "clsx";
+import { StpMedia } from "@/components/(Design)/components/StpMedia";
 
 const VttGridMapElementContainer = newStyledElement.div(
 	styles.vttGridMapElementContainer,
@@ -206,7 +206,7 @@ export function VttGridMapElement({ vttGridMap }: VttGridMapElementProps) {
 					pointerInteraction.onPointerCancel(event);
 				}}
 				onContextMenu={(event) => event.preventDefault()}>
-				<BasicMedia
+				<StpMedia
 					src={gridMap.imageUrl}
 					alt={gridMap.name}
 					className={styles.media}

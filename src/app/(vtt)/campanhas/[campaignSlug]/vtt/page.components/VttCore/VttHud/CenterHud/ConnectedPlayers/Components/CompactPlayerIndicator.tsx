@@ -3,7 +3,6 @@ import styles from "./CompactPlayerIndicator.module.css";
 import { CampaignMember, CharacterCoreMetrics, Guid } from "@/libs/stp@types";
 import { useVttVoiceStore } from "../../../../../Contexts/VttVoiceContextProvider";
 import { useVttTokenStore } from "../../../../../Stores/VttTokenStore";
-import { BasicMedia } from "@/components/(Design)/components/BasicMedia";
 import { getAlbinaApiFullAddress } from "@/utils/AlbinaApi";
 import { VttTokenImageRenderer } from "../../../../VttBoard/TokenBoardLayer/VttTokenImageRenderer";
 import { useVttContext } from "../../../../../Contexts/VttContextProvider";
@@ -17,6 +16,7 @@ import clsx from "clsx";
 import { VttToken } from "../../../../../Types/Classes/VttToken";
 import { useEffect, useState } from "react";
 import { authenticatedFetchAsync } from "@/utils/FetchClientTools";
+import { StpMedia } from "@/components/(Design)/components/StpMedia";
 
 const CompactPlayerIndicatorContainer = newStyledElement.div(
 	styles.compactPlayerIndicatorContainer,
@@ -65,7 +65,7 @@ export function CompactPlayerIndicator({
 						objectFit={"Contain"}
 					/>
 				) : (
-					<BasicMedia
+					<StpMedia
 						src={member.user.iconUrl}
 						alt={`${member.user.nickname}'s Icon`}
 						fill

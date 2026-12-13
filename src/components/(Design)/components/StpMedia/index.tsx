@@ -1,7 +1,13 @@
 "use client";
 
 import Image, { ImageProps } from "next/image";
-import { CSSProperties, VideoHTMLAttributes, useEffect, useState } from "react";
+import {
+	CSSProperties,
+	VideoHTMLAttributes,
+	useEffect,
+	useRef,
+	useState,
+} from "react";
 import {
 	DEFAULT_FALLBACK_IMAGE,
 	DEFAULT_LOADING_IMAGE,
@@ -9,15 +15,22 @@ import {
 } from "./defaults";
 import {
 	AttemptState,
-	ResourceState,
+	MediaType,
 	StpMediaCoreProps,
 	StpMediaProps,
 	StpMediaVideoProps,
 } from "./types";
-import { addRetryParameter, getMediaResource, normalizeTTL } from "./utils";
+import {
+	addRetryParameter,
+	cacheMediaType,
+	getCachedMediaType,
+	normalizeTTL,
+	resolveMediaType,
+} from "./utils";
 
 export function StpMedia({
 	src,
+	mediaType,
 	onLoad,
 	onError,
 	onLoadedMetadata,
@@ -38,6 +51,7 @@ export function StpMedia({
 		<StpMediaCore
 			{...(props as StpMediaCoreProps)}
 			src={src}
+			mediaType={mediaType}
 			onLoad={onLoad}
 			onError={onError}
 			onLoadedMetadata={onLoadedMetadata}
@@ -47,6 +61,7 @@ export function StpMedia({
 
 function StpMediaCore({
 	src,
+	mediaType: defaultMediaType,
 	onLoad,
 	onLoadedMetadata,
 	onError,
@@ -56,14 +71,14 @@ function StpMediaCore({
 	ttlMs = DEFAULT_TTL_MS,
 	loadingPlaceholder = DEFAULT_LOADING_IMAGE,
 	fallbackImage = DEFAULT_FALLBACK_IMAGE,
-	assumeImageOnHeadFailure = true,
 	...props
 }: StpMediaCoreProps) {
 	const normalizedTTL = normalizeTTL(ttlMs);
 
-	const [resourceState, setResourceState] = useState<ResourceState | null>(
-		null,
-	);
+	const [resolvedType, setResolvedType] = useState<{
+		src: string;
+		type: MediaType;
+	} | null>(null);
 
 	const [attemptState, setAttemptState] = useState<AttemptState>({
 		src,
@@ -72,10 +87,11 @@ function StpMediaCore({
 		status: "loading",
 	});
 
-	const currentResource =
-		resourceState?.src === src && resourceState.ttlMs === normalizedTTL
-			? resourceState.resource
-			: null;
+	const checkingAttemptRef = useRef<string | null>(null);
+
+	const currentMediaType =
+		defaultMediaType ??
+		(resolvedType?.src === src ? resolvedType.type : "image");
 
 	const currentAttemptState =
 		attemptState.src === src && attemptState.ttlMs === normalizedTTL
@@ -89,15 +105,9 @@ function StpMediaCore({
 
 	const { attempt, status } = currentAttemptState;
 
-	const mediaType = currentResource
-		? (currentResource.mediaType ?? (assumeImageOnHeadFailure ? "image" : null))
-		: null;
-
 	const imageProps = props as ImageProps;
 
-	const currentSrc = currentResource
-		? addRetryParameter(currentResource.src, attempt)
-		: "";
+	const currentSrc = addRetryParameter(src, attempt);
 
 	const showLoadingPlaceholder =
 		!!loadingPlaceholder && status !== "loaded" && status !== "failed";
@@ -112,24 +122,19 @@ function StpMediaCore({
 			}
 		: {};
 
-	// Resolve the resource and its media type.
+	// Check the cached media type without delaying the initial image render.
 	useEffect(() => {
-		let cancelled = false;
+		if (defaultMediaType) return;
 
-		getMediaResource(src, normalizedTTL).then((resource) => {
-			if (cancelled) return;
+		const cachedType = getCachedMediaType(src);
 
-			setResourceState({
+		if (cachedType) {
+			setResolvedType({
 				src,
-				ttlMs: normalizedTTL,
-				resource,
+				type: cachedType,
 			});
-		});
-
-		return () => {
-			cancelled = true;
-		};
-	}, [src, normalizedTTL]);
+		}
+	}, [src, defaultMediaType]);
 
 	// Reset attempts when the resource changes.
 	useEffect(() => {
@@ -139,6 +144,8 @@ function StpMediaCore({
 			attempt: 1,
 			status: "loading",
 		});
+
+		checkingAttemptRef.current = null;
 	}, [src, normalizedTTL]);
 
 	// Retry timer.
@@ -166,9 +173,36 @@ function StpMediaCore({
 		return () => clearTimeout(timer);
 	}, [src, normalizedTTL, attempt, status, retryDelayMs]);
 
+	const retryOrFail = () => {
+		setAttemptState((current) => {
+			if (
+				current.src !== src ||
+				current.ttlMs !== normalizedTTL ||
+				current.attempt !== attempt
+			)
+				return current;
+
+			if (!retry || attempt >= Math.max(1, maxAttempts)) {
+				return {
+					...current,
+					status: "failed",
+				};
+			}
+
+			return {
+				...current,
+				status: "retrying",
+			};
+		});
+	};
+
 	const handleLoad = (
 		event: React.SyntheticEvent<HTMLImageElement | HTMLVideoElement>,
 	) => {
+		if (!defaultMediaType && currentMediaType === "image") {
+			cacheMediaType(src, "image");
+		}
+
 		setAttemptState((current) => {
 			if (
 				current.src !== src ||
@@ -186,9 +220,26 @@ function StpMediaCore({
 		onLoad?.(event);
 	};
 
-	const handleError = (
+	const handleError = async (
 		event: React.SyntheticEvent<HTMLImageElement | HTMLVideoElement>,
 	) => {
+		onError?.(event);
+
+		if (status === "failed" || status === "retrying" || status === "checking")
+			return;
+
+		// An explicit type, or a known video, does not need type detection.
+		if (defaultMediaType || currentMediaType === "video") {
+			retryOrFail();
+			return;
+		}
+
+		const attemptKey = `${src}:${normalizedTTL}:${attempt}`;
+
+		if (checkingAttemptRef.current === attemptKey) return;
+
+		checkingAttemptRef.current = attemptKey;
+
 		setAttemptState((current) => {
 			if (
 				current.src !== src ||
@@ -198,20 +249,42 @@ function StpMediaCore({
 			)
 				return current;
 
-			if (!retry || attempt >= Math.max(1, maxAttempts)) {
-				return {
-					...current,
-					status: "failed",
-				};
-			}
-
 			return {
 				...current,
-				status: "retrying",
+				status: "checking",
 			};
 		});
 
-		onError?.(event);
+		const detectedType = await resolveMediaType(src);
+
+		if (checkingAttemptRef.current !== attemptKey) return;
+
+		checkingAttemptRef.current = null;
+
+		if (detectedType === "video") {
+			setResolvedType({
+				src,
+				type: "video",
+			});
+
+			setAttemptState({
+				src,
+				ttlMs: normalizedTTL,
+				attempt: 1,
+				status: "loading",
+			});
+
+			return;
+		}
+
+		if (detectedType === "image") {
+			setResolvedType({
+				src,
+				type: "image",
+			});
+		}
+
+		retryOrFail();
 	};
 
 	const renderImage = (
@@ -231,17 +304,12 @@ function StpMediaCore({
 		/>
 	);
 
-	if (mediaType === null) {
-		if (loadingPlaceholder) return renderImage(loadingPlaceholder);
-		return null;
-	}
-
 	if (status === "failed") {
 		if (fallbackImage) return renderImage(fallbackImage);
 		return null;
 	}
 
-	if (mediaType === "video") {
+	if (currentMediaType === "video") {
 		const {
 			fill,
 			loader,
@@ -266,7 +334,7 @@ function StpMediaCore({
 				style={{
 					...(restVideoProps as VideoHTMLAttributes<HTMLVideoElement>).style,
 					...placeholderStyle,
-					opacity: status === "retrying" ? 0 : 1,
+					opacity: status === "retrying" || status === "checking" ? 0 : 1,
 					transition: "opacity 120ms ease",
 				}}
 				onLoadStart={() => {
@@ -295,7 +363,7 @@ function StpMediaCore({
 		currentSrc,
 		{
 			...placeholderStyle,
-			opacity: status === "retrying" ? 0 : 1,
+			opacity: status === "retrying" || status === "checking" ? 0 : 1,
 			transition: "opacity 120ms ease",
 		},
 		true,

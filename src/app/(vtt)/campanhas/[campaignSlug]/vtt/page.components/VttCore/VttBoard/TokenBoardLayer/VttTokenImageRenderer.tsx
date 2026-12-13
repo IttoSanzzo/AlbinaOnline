@@ -1,4 +1,3 @@
-import { BasicMedia } from "@/components/(Design)/components/BasicMedia";
 import styles from "./VttTokenImageRenderer.module.css";
 import { Guid } from "@/libs/stp@types";
 import { CSSProperties, useEffect, useState } from "react";
@@ -8,6 +7,7 @@ import {
 	VttTokenAppearanceImageFit,
 	VttTokenType,
 } from "../../../Types/Classes/VttToken";
+import { StpMedia } from "@/components/(Design)/components/StpMedia";
 
 const timestamps = new Map<Guid, number>();
 
@@ -41,7 +41,7 @@ export function VttTokenImageRenderer({
 	}, [subscribe, vttTokenId]);
 
 	return (
-		<BasicMedia
+		<StpMedia
 			src={`${getAlbinaApiFullAddress(`/tokens/${vttTokenId}/artwork`)}?tmp=${timestamp}`}
 			alt={"?"}
 			className={
@@ -68,7 +68,7 @@ export function VttTokenCreationTabEntryImageRenderer({
 	objectFit = "Cover",
 }: VttTokenCreationTabEntryImageRendererProps) {
 	return (
-		<BasicMedia
+		<StpMedia
 			src={getUrl(type, targetId)}
 			alt={"?"}
 			className={styles.vttTokenTabImageRenderer}

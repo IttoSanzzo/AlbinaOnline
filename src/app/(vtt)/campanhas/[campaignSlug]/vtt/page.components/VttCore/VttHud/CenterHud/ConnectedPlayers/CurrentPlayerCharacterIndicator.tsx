@@ -8,7 +8,6 @@ import { VttToken } from "../../../../Types/Classes/VttToken";
 import { useVttVoiceStore } from "../../../../Contexts/VttVoiceContextProvider";
 import clsx from "clsx";
 import { VttTokenImageRenderer } from "../../../VttBoard/TokenBoardLayer/VttTokenImageRenderer";
-import { BasicMedia } from "@/components/(Design)/components/BasicMedia";
 import { CSSProperties, useEffect, useState } from "react";
 import { authenticatedFetchAsync } from "@/utils/FetchClientTools";
 import { getAlbinaApiFullAddress } from "@/utils/AlbinaApi";
@@ -16,6 +15,7 @@ import {
 	setVttElementDataAttributes,
 	VttElementDataAttribute,
 } from "../../../../Utils/ElementDataAttributeUtils";
+import { StpMedia } from "@/components/(Design)/components/StpMedia";
 
 const CurrentPlayerCharacterIndicatorContainer = newStyledElement.div(
 	styles.currentPlayerCharacterIndicatorContainer,
@@ -81,7 +81,7 @@ function ImageRenderer({ member, token }: ImageRendererProps) {
 					objectFit={"Contain"}
 				/>
 			) : (
-				<BasicMedia
+				<StpMedia
 					src={member.user.iconUrl}
 					alt={`${member.user.nickname}'s Icon`}
 					fill

@@ -3,13 +3,13 @@ import styles from "./GridMapLayerTab.module.css";
 import { useVttGridMapStore } from "../../../Stores/VttGridMapStore";
 import { Guid } from "@/libs/stp@types";
 import { useVttThrottledViewportContext } from "../../../Contexts/VttThrottledViewportContext";
-import { BasicMedia } from "@/components/(Design)/components/BasicMedia";
 import { setVttElementHoverInteraction } from "../../../Utils/ElementDataAttributeUtils";
 import { HookedForm } from "@/libs/stp@forms";
 import { useForm } from "react-hook-form";
 import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
+import { StpMedia } from "@/components/(Design)/components/StpMedia";
 
 const GridMapLayerTabContainer = newStyledElement.div(
 	styles.gridMapLayerTabContainer,
@@ -100,7 +100,7 @@ function VttGridMapTabEntry({ vttGridMapId, filter }: VttGridMapTabEntryProps) {
 			{...setVttElementHoverInteraction("Pointer")}
 			onClick={() => animateCamera({ position: vttGridMap.coordinates })}>
 			<VttGridMapTabEntryImageContainer>
-				<BasicMedia
+				<StpMedia
 					src={vttGridMap.gridMap.imageUrl}
 					alt={"????"}
 					className={styles.media}
