@@ -310,29 +310,34 @@ function StpMediaCore({
 	}
 
 	if (currentMediaType === "video") {
-		const {
-			fill,
-			loader,
-			quality,
-			priority,
-			placeholder,
-			blurDataURL,
-			unoptimized,
-			overrideSrc,
-			sizes,
-			width,
-			height,
-			...restVideoProps
-		} = imageProps;
+		const { fill, ...restImageProps } = imageProps;
+
+		const restVideoProps = Object.fromEntries(
+			Object.entries(restImageProps).filter(
+				([key]) =>
+					![
+						"loader",
+						"quality",
+						"priority",
+						"placeholder",
+						"blurDataURL",
+						"unoptimized",
+						"overrideSrc",
+						"sizes",
+						"width",
+						"height",
+					].includes(key),
+			),
+		) as VideoHTMLAttributes<HTMLVideoElement>;
 
 		return (
 			<StpMediaVideo
 				key={`${currentSrc}-${attempt}`}
 				src={currentSrc}
-				{...(restVideoProps as VideoHTMLAttributes<HTMLVideoElement>)}
+				{...restVideoProps}
 				fill={fill}
 				style={{
-					...(restVideoProps as VideoHTMLAttributes<HTMLVideoElement>).style,
+					...restVideoProps.style,
 					...placeholderStyle,
 					opacity: status === "retrying" || status === "checking" ? 0 : 1,
 					transition: "opacity 120ms ease",

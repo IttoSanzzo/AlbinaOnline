@@ -3,8 +3,8 @@ import { LocationDataWithExpandedLinks } from "@/libs/stp@types";
 import { newStyledElement } from "@setsu-tp/styled-components";
 import { getAlbinaApiFullAddress } from "@/utils/AlbinaApi";
 import { LocationMapIcon } from "./LocationNavigationMap.components/LocationMapIcon";
-import { ImageWithTTL } from "@/components/(UTILS)/components/ImageWithTTL";
 import { CentralizeOnLoad } from "@/components/(UTILS)/components/CentralizeOnLoad";
+import { StpMedia } from "@/components/(Design)/components/StpMedia";
 
 const LocationNavigationMapContainer = newStyledElement.div(
 	styles.locationNavigationMapContainer,
@@ -37,7 +37,7 @@ export async function LocationNavigationMap({
 			<CentralizeOnLoad />
 			<CoreContainer>
 				<MapImage>
-					<ImageWithTTL
+					<StpMedia
 						ttlMs={1000 * 60 * 30}
 						src={getAlbinaApiFullAddress(
 							`/images/atlas/${locationData.slug}/location-map`,

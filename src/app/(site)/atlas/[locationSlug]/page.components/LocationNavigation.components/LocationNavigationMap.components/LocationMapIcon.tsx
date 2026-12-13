@@ -3,7 +3,7 @@ import styles from "./LocationMapIcon.module.css";
 import Link from "next/link";
 import { LocationLinkExpanded } from "@/libs/stp@types/dataTypes/locationLink";
 import { Guid } from "@/libs/stp@types";
-import { ImageWithTTL } from "@/components/(UTILS)/components/ImageWithTTL";
+import { StpMedia } from "@/components/(Design)/components/StpMedia";
 
 const LocationMapIconContainer = newStyledElement.div(
 	styles.locationMapIconContainer,
@@ -42,7 +42,7 @@ export function LocationMapIcon({
 							opacity: link.displayData!.opacity / 100,
 						}}>
 						<Link href={`/atlas/${link.childLocation.slug}`}>
-							<ImageWithTTL
+							<StpMedia
 								ttlMs={1000 * 60 * 60 * 60}
 								src={link.icon}
 								alt=""
