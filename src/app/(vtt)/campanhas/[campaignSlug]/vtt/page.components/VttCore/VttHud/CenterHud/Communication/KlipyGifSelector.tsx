@@ -20,7 +20,7 @@ import { UIBasics } from "@/components/(UIBasics)";
 const KlipyGifSelectorContainer = newStyledElement.div(
 	styles.klipyGifSelectorContainer,
 );
-const OpenGifSelectorButton = newStyledElement.div(
+const OpenGifSelectorButton = newStyledElement.button(
 	styles.openGifSelectorButton,
 );
 const FormHeaderContainer = newStyledElement.div(styles.formHeaderContainer);

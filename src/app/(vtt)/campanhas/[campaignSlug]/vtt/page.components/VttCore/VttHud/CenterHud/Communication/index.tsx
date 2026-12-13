@@ -230,7 +230,7 @@ function Chat({ showChat }: ChatProps) {
 			unsubscribe2();
 			unsubscribe3();
 		};
-	}, [setChatMessages, subscribe, send, play, isChatFocused]);
+	}, [setChatMessages, subscribe, send, play, isChatHovered, isChatFocused]);
 	useEffect(() => {
 		const history = historyRef.current;
 		if (!history) return;
@@ -325,7 +325,8 @@ function Chat({ showChat }: ChatProps) {
 				setIsChatFocused(true);
 			}}
 			onBlurCapture={(event) => {
-				if (!event.currentTarget.contains(event.relatedTarget as Node))
+				const nextTarget = event.relatedTarget;
+				if (!nextTarget || !event.currentTarget.contains(nextTarget as Node))
 					setIsChatFocused(false);
 			}}
 			onDragEnter={(e) => {

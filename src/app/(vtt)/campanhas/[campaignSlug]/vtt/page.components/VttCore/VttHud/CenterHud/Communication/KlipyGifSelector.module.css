@@ -16,11 +16,13 @@
 	transition:
 		0.25s linear background-color,
 		0.25s linear color;
+	border: none;
 
 	&:hover,
 	&:focus-within {
 		background-color: var(--cl-gray-600);
 		color: var(--cl-gray-400);
+		outline: none;
 	}
 }
 
