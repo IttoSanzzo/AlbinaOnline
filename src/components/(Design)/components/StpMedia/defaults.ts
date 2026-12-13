@@ -1,12 +1,9 @@
-import { MediaCacheEntry, MediaCacheResult } from "./types";
+import { MediaCacheEntry, MediaType } from "./types";
 
 export const DEFAULT_TTL_MS = 5 * 60 * 1000;
 export const CACHE_STORAGE_PREFIX = "stp-media:";
 export const mediaResourceCache = new Map<string, MediaCacheEntry>();
-export const mediaResourceRequests = new Map<
-	string,
-	Promise<MediaCacheResult>
->();
+export const mediaResourceRequests = new Map<string, Promise<MediaType>>();
 
 export const DEFAULT_LOADING_IMAGE = `data:image/svg+xml,${encodeURIComponent(`
 	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">

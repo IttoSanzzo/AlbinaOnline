@@ -35,30 +35,30 @@ export function readMediaCache(
 ): MediaCacheEntry | null {
 	if (ttlMs === 0) return null;
 
-	let entry: MediaCacheEntry | null = null;
+	let entry = mediaResourceCache.get(cacheKey) ?? null;
 
-	try {
-		const raw = localStorage.getItem(getStorageKey(cacheKey));
+	if (!entry) {
+		try {
+			const raw = localStorage.getItem(getStorageKey(cacheKey));
 
-		if (raw) {
-			const parsed = JSON.parse(raw) as MediaCacheEntry;
+			if (raw) {
+				const parsed = JSON.parse(raw) as MediaCacheEntry;
 
-			if (
-				parsed.src === src &&
-				parsed.ttlMs === getTTLKey(ttlMs) &&
-				(parsed.expiresAt === null || typeof parsed.expiresAt === "number") &&
-				(!parsed.mediaType ||
-					parsed.mediaType === "image" ||
-					parsed.mediaType === "video")
-			) {
-				entry = parsed;
+				if (
+					parsed.src === src &&
+					parsed.ttlMs === getTTLKey(ttlMs) &&
+					(parsed.expiresAt === null || typeof parsed.expiresAt === "number") &&
+					(!parsed.mediaType ||
+						parsed.mediaType === "image" ||
+						parsed.mediaType === "video")
+				) {
+					entry = parsed;
+				}
 			}
+		} catch {
+			// localStorage may be unavailable or contain invalid data.
 		}
-	} catch {
-		// localStorage may be unavailable or contain invalid data.
 	}
-
-	entry ??= mediaResourceCache.get(cacheKey) ?? null;
 
 	if (!entry) return null;
 
@@ -131,7 +131,7 @@ function getVersionedSrc(src: string, expiresAt: number | null): string {
 export async function fetchMediaType(src: string): Promise<MediaType> {
 	const response = await fetch(src, {
 		method: "HEAD",
-		cache: "no-store",
+		cache: "default",
 	});
 
 	if (!response.ok)
@@ -150,63 +150,58 @@ export async function getMediaResource(
 	ttlMs: number,
 ): Promise<MediaResource> {
 	const cacheKey = getCacheKey(src, ttlMs);
+	const cachedEntry = readMediaCache(cacheKey, src, ttlMs);
 
-	let entry = readMediaCache(cacheKey, src, ttlMs);
-
-	if (entry?.mediaType) {
+	if (cachedEntry?.mediaType) {
 		return {
-			src: getVersionedSrc(src, entry.expiresAt),
-			expiresAt: entry.expiresAt,
-			mediaType: entry.mediaType,
+			src: getVersionedSrc(src, cachedEntry.expiresAt),
+			expiresAt: cachedEntry.expiresAt,
+			mediaType: cachedEntry.mediaType,
 		};
 	}
 
-	const existingRequest = mediaResourceRequests.get(cacheKey);
+	let request = mediaResourceRequests.get(src);
 
-	if (existingRequest) return existingRequest;
+	if (!request) {
+		request = fetchMediaType(src);
+		mediaResourceRequests.set(src, request);
 
-	if (!entry) {
-		entry = {
+		try {
+			await request;
+		} catch {
+			// The request remains shared until the finally block below.
+		} finally {
+			if (mediaResourceRequests.get(src) === request)
+				mediaResourceRequests.delete(src);
+		}
+	}
+
+	try {
+		const mediaType = await request;
+		const expiresAt = ttlMs === Infinity ? null : Date.now() + ttlMs;
+
+		const entry: MediaCacheEntry = {
 			src,
 			ttlMs: getTTLKey(ttlMs),
-			expiresAt: ttlMs === Infinity ? null : Date.now() + ttlMs,
+			expiresAt,
+			mediaType,
 		};
 
 		writeMediaCache(cacheKey, entry);
-	}
 
-	const request = (async (): Promise<MediaResource> => {
-		try {
-			const mediaType = await fetchMediaType(src);
+		return {
+			src: getVersionedSrc(src, expiresAt),
+			expiresAt,
+			mediaType,
+		};
+	} catch {
+		const expiresAt = ttlMs === Infinity ? null : Date.now() + ttlMs;
 
-			entry = {
-				...entry!,
-				mediaType,
-			};
-
-			writeMediaCache(cacheKey, entry);
-
-			return {
-				src: getVersionedSrc(src, entry.expiresAt),
-				expiresAt: entry.expiresAt,
-				mediaType,
-			};
-		} catch {
-			return {
-				src: getVersionedSrc(src, entry!.expiresAt),
-				expiresAt: entry!.expiresAt,
-				mediaType: null,
-			};
-		}
-	})();
-
-	mediaResourceRequests.set(cacheKey, request);
-
-	try {
-		return await request;
-	} finally {
-		if (mediaResourceRequests.get(cacheKey) === request)
-			mediaResourceRequests.delete(cacheKey);
+		return {
+			src: getVersionedSrc(src, expiresAt),
+			expiresAt,
+			mediaType: null,
+		};
 	}
 }
 

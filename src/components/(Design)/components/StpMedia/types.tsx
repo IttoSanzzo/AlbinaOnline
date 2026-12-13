@@ -1,4 +1,4 @@
-import Image, { ImageProps } from "next/image";
+import { ImageProps } from "next/image";
 import { VideoHTMLAttributes } from "react";
 
 export type MediaType = "image" | "video";
@@ -63,7 +63,6 @@ export type StpMediaCoreProps = StpMediaOptions &
 export type AttemptState = {
 	src: string;
 	ttlMs: number;
-	refreshId: number;
 	attempt: number;
 	status: "loading" | "started" | "loaded" | "retrying" | "failed";
 };

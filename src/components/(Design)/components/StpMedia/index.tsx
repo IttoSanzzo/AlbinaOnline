@@ -60,14 +60,14 @@ function StpMediaCore({
 	...props
 }: StpMediaCoreProps) {
 	const normalizedTTL = normalizeTTL(ttlMs);
+
 	const [resourceState, setResourceState] = useState<ResourceState | null>(
 		null,
 	);
-	const [refreshId, setRefreshId] = useState(0);
+
 	const [attemptState, setAttemptState] = useState<AttemptState>({
 		src,
 		ttlMs: normalizedTTL,
-		refreshId: 0,
 		attempt: 1,
 		status: "loading",
 	});
@@ -78,14 +78,11 @@ function StpMediaCore({
 			: null;
 
 	const currentAttemptState =
-		attemptState.src === src &&
-		attemptState.ttlMs === normalizedTTL &&
-		attemptState.refreshId === refreshId
+		attemptState.src === src && attemptState.ttlMs === normalizedTTL
 			? attemptState
 			: {
 					src,
 					ttlMs: normalizedTTL,
-					refreshId,
 					attempt: 1,
 					status: "loading" as const,
 				};
@@ -103,9 +100,7 @@ function StpMediaCore({
 		: "";
 
 	const showLoadingPlaceholder =
-		!!loadingPlaceholder &&
-		(!currentResource ||
-			(currentResource.mediaType === null && !assumeImageOnHeadFailure));
+		!!loadingPlaceholder && status !== "loaded" && status !== "failed";
 
 	const placeholderStyle: CSSProperties = showLoadingPlaceholder
 		? {
@@ -121,8 +116,6 @@ function StpMediaCore({
 	useEffect(() => {
 		let cancelled = false;
 
-		setResourceState(null);
-
 		getMediaResource(src, normalizedTTL).then((resource) => {
 			if (cancelled) return;
 
@@ -136,37 +129,17 @@ function StpMediaCore({
 		return () => {
 			cancelled = true;
 		};
-	}, [src, normalizedTTL, refreshId]);
-
-	/* // Refresh the resource when its TTL expires.
-	// useEffect(() => {
-		// 	if (
-			// 		!currentResource ||
-			// 		normalizedTTL === 0 ||
-			// 		currentResource.expiresAt === null
-			// 	)
-			// 		return;
-			
-			// 	const delay = Math.max(0, currentResource.expiresAt - Date.now());
-			
-			// 	const timer = setTimeout(() => {
-				// 		setResourceState(null);
-				// 		setRefreshId((current) => current + 1);
-				// 	}, delay);
-				
-				// 	return () => clearTimeout(timer);
-				// }, [currentResource, normalizedTTL]); */
+	}, [src, normalizedTTL]);
 
 	// Reset attempts when the resource changes.
 	useEffect(() => {
 		setAttemptState({
 			src,
 			ttlMs: normalizedTTL,
-			refreshId,
 			attempt: 1,
 			status: "loading",
 		});
-	}, [src, normalizedTTL, refreshId]);
+	}, [src, normalizedTTL]);
 
 	// Retry timer.
 	useEffect(() => {
@@ -177,7 +150,6 @@ function StpMediaCore({
 				if (
 					current.src !== src ||
 					current.ttlMs !== normalizedTTL ||
-					current.refreshId !== refreshId ||
 					current.attempt !== attempt ||
 					current.status !== "retrying"
 				)
@@ -192,7 +164,7 @@ function StpMediaCore({
 		}, retryDelayMs * attempt);
 
 		return () => clearTimeout(timer);
-	}, [src, normalizedTTL, refreshId, attempt, status, retryDelayMs]);
+	}, [src, normalizedTTL, attempt, status, retryDelayMs]);
 
 	const handleLoad = (
 		event: React.SyntheticEvent<HTMLImageElement | HTMLVideoElement>,
@@ -201,7 +173,6 @@ function StpMediaCore({
 			if (
 				current.src !== src ||
 				current.ttlMs !== normalizedTTL ||
-				current.refreshId !== refreshId ||
 				current.attempt !== attempt
 			)
 				return current;
@@ -222,7 +193,6 @@ function StpMediaCore({
 			if (
 				current.src !== src ||
 				current.ttlMs !== normalizedTTL ||
-				current.refreshId !== refreshId ||
 				current.attempt !== attempt ||
 				current.status === "failed"
 			)
@@ -304,7 +274,6 @@ function StpMediaCore({
 						if (
 							current.src !== src ||
 							current.ttlMs !== normalizedTTL ||
-							current.refreshId !== refreshId ||
 							current.attempt !== attempt
 						)
 							return current;
@@ -338,6 +307,11 @@ function StpMediaImage({ src, style, ...props }: ImageProps) {
 		<Image
 			{...props}
 			src={src}
+			unoptimized={
+				typeof src === "string" && src.startsWith("data:")
+					? true
+					: props.unoptimized
+			}
 			style={style}
 		/>
 	);
