@@ -24,10 +24,12 @@ export function PageIcon({
 			<StpMedia
 				src={iconSrc}
 				alt="Page's icon"
-				width={512}
-				height={512}
+				width={120}
+				height={120}
 				quality={100}
 				preload
+				loading={"eager"}
+				fetchPriority={"high"}
 				style={
 					borderColor
 						? {

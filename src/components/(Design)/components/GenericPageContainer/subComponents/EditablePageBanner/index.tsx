@@ -68,6 +68,8 @@ export function EditablePageBanner({
 				fill={true}
 				quality={90}
 				preload
+				loading={"eager"}
+				fetchPriority={"high"}
 			/>
 			{route && route !== "" && (
 				<ChangeBannerButton

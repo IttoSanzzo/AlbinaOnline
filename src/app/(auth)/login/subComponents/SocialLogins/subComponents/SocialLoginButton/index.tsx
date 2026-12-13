@@ -2,11 +2,11 @@
 
 import { newStyledElement } from "@setsu-tp/styled-components";
 import styles from "./styles.module.css";
-import Image from "next/image";
 import { getAlbinaApiFullAddress } from "@/utils/AlbinaApi";
 import toast from "react-hot-toast";
 import { authenticatedFetchAsync } from "@/utils/FetchClientTools";
 import { redirect } from "next/navigation";
+import { StpMedia } from "@/components/(Design)/components/StpMedia";
 
 const SocialLoginButtonContainer = newStyledElement.button(
 	styles.socialLoginButtonContainer,
@@ -61,7 +61,7 @@ export function SocialLoginButton({
 			onClick={async () => {
 				await connectUsingSocialLogin(provider, label, redirectTo);
 			}}>
-			<Image
+			<StpMedia
 				src={icon}
 				alt={`${label}'s icon`}
 				width={50}

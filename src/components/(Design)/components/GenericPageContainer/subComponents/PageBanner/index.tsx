@@ -22,6 +22,8 @@ export function PageBanner({ bannerSrc }: PageBannerProps) {
 				fill={true}
 				quality={90}
 				preload
+				loading={"eager"}
+				fetchPriority={"high"}
 			/>
 		</PageBannerContainer>
 	);
