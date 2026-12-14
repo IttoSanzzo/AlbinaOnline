@@ -17,7 +17,7 @@ type FormData = z.infer<typeof schema>;
 interface NotesEditionCoreProps {
 	characterId: Guid;
 	entityId: Guid;
-	targetType: "skills" | "spells" | "traits" | "masteries";
+	targetType: "skills" | "spells" | "traits" | "masteries" | "items";
 	defaultValue?: string;
 	setOpenState: React.Dispatch<React.SetStateAction<boolean>>;
 }

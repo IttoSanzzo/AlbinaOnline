@@ -96,6 +96,7 @@ export function ItemSelectionCore({
 				item: item,
 				amount: 1,
 				type: "Character",
+				notes: "",
 			};
 			const compareFunction = (
 				cs1: CharacterItemStackExpanded,

@@ -7,6 +7,7 @@ export type CharacterItemStack = {
 	type: "Character";
 	amount: number;
 	itemId: Guid;
+	notes: string;
 };
 export type CharacterItemStackExpanded = {
 	item: ItemData;

@@ -2,6 +2,7 @@ import { StyledLink } from "@/components/(Design)";
 import { UIBasics } from "@/components/(UIBasics)";
 import { CharacterItemStackExpanded, Guid } from "@/libs/stp@types";
 import React from "react";
+import { formCharacterItemStackSubTable } from "../../../../CharacterFullEditableSheetDisplay/subComponents/CharacterEditableDataDisplays/ItemStacks";
 
 function calcTotalWeight(characterItems: CharacterItemStackExpanded[]) {
 	return (
@@ -141,6 +142,7 @@ export function CharacterItemStacksDisplay({
 					withHeaderRow
 					tableData={{
 						tableLanes: formTable(characterItems),
+						subLanes: formCharacterItemStackSubTable(characterItems),
 					}}
 				/>
 			</UIBasics.Box>

@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { ReactNode, useContext } from "react";
 import { CharacterIdContext } from "../../CharacterEditableSheetContextProviders";
 import {
 	CharacterEquipments,
@@ -16,6 +16,7 @@ import { EquipmentsContext } from "../../CharacterEditableSheetContextProviders/
 import { UIBasics } from "@/components/(UIBasics)";
 import toast from "react-hot-toast";
 import { CharToastMessage } from "..";
+import { EditNotesButton } from "./subComponents/EditNotesButton";
 
 async function handleItemRemoval(
 	characterId: Guid,
@@ -148,8 +149,13 @@ function formTable(
 						setCharacterItems,
 						setCharacterEquipments,
 					)
-				}
-			/>,
+				}>
+				<EditNotesButton
+					characterId={characterItem.characterId}
+					itemId={characterItem.itemId}
+					notes={characterItem.notes}
+				/>
+			</StyledLinkWithButton>,
 			<ItemAmountController
 				amount={characterItem.amount}
 				itemId={characterItem.item.id}
@@ -164,6 +170,41 @@ function formTable(
 				}`}
 			/>,
 		]),
+	];
+}
+
+export function formCharacterItemStackSubTable(
+	items: CharacterItemStackExpanded[],
+): (ReactNode | undefined)[] {
+	if (items.length == 0) return [undefined, undefined];
+	return [
+		undefined,
+		...items.map((item) => {
+			if (item.notes.length == 0) return undefined;
+			return (
+				<UIBasics.Toggle
+					floatingReverseButton
+					withoutPadding
+					contentMargin="none"
+					buttonStyle={{
+						top: "-28px",
+					}}
+					memoryId={`${item.characterId}-items-${item.itemId}-notes`}
+					key={item.id}>
+					<p
+						style={{
+							border: "5px solid var(--cl-gray-800)",
+							borderRight: 0,
+							borderTop: 0,
+							padding: "var(--sp-1) var(--sp-3)",
+							display: "block",
+							whiteSpace: "pre-wrap",
+						}}>
+						{item.notes}
+					</p>
+				</UIBasics.Toggle>
+			);
+		}),
 	];
 }
 
@@ -209,6 +250,7 @@ export function _CharacterItemStacksDisplay() {
 							setCharacterItems,
 							setCharacterEquipments,
 						),
+						subLanes: formCharacterItemStackSubTable(characterItems),
 					}}
 				/>
 			</UIBasics.Box>
