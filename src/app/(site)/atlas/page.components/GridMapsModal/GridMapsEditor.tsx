@@ -3,8 +3,18 @@
 import styles from "./GridMapsEditor.module.css";
 import { Guid, SearchEntry } from "@/libs/stp@types";
 import { newStyledElement } from "@setsu-tp/styled-components";
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
-import { DEFAULT_MOCK_GRID_COLORS, GridMapGridViewer } from "./MockGrid";
+import {
+	Dispatch,
+	SetStateAction,
+	useCallback,
+	useEffect,
+	useState,
+} from "react";
+import {
+	DEFAULT_MOCK_GRID_COLORS,
+	GridMapGridViewer,
+	GridMapSizing,
+} from "./MockGrid";
 import { GridMap } from "@/libs/stp@types/dataTypes/gridMap";
 import { getAlbinaApiFullAddress } from "@/utils/AlbinaApi";
 import { LoadingCircle } from "@/components/(Design)/components/LoadingCircle";
@@ -50,6 +60,7 @@ export function GridMapsEditor({
 			gridMapState[1](await response.json());
 		})();
 	}, [gridMapId, gridMapState[1]]);
+
 	if (gridMapState[0] == null) return <LoadingCircle centralizeVertical={10} />;
 
 	return (
@@ -73,6 +84,8 @@ const DeleteButton = newStyledElement.button(styles.deleteButton);
 const GridControlsContainer = newStyledElement.div(
 	styles.gridControlsContainer,
 );
+const GridControlsLine = newStyledElement.div(styles.gridControlsLine);
+const ApplyButton = newStyledElement.button(styles.applyButton);
 
 const schema = z.object({
 	name: z.string().min(3, "Min Length 3").max(30, "Max Length 30"),
@@ -96,17 +109,31 @@ function EditorCore({
 	setEditingGridMapId,
 	isInVtt,
 }: EditorCoreProps) {
-	const [deletionOpenState, setDeletionOpenState] = useState<boolean>(false);
-	const showGridState = useState<boolean>(true);
-	const [sizesAreExact, setSizesAreExact] = useState({
-		x: 0,
-		y: 0,
-	});
+	const showSizingToolState = useLocalStorageState<boolean>(
+		"gridmap-editor-sizing-tool",
+		true,
+	);
+	const showGridState = useLocalStorageState<boolean>(
+		"gridmap-editor-show-grid",
+		true,
+	);
 	const [gridColors, setGridColors] = useLocalStorageState(
 		"grid-map-viewer-colors",
 		DEFAULT_MOCK_GRID_COLORS,
 	);
+	const [deletionOpenState, setDeletionOpenState] = useState<boolean>(false);
+	const [sizesAreExact, setSizesAreExact] = useState({
+		x: 0,
+		y: 0,
+	});
+	const [applySizing, setApplySizing] = useState<(() => void) | null>(null);
 
+	const handleApplyHandlerReady = useCallback(
+		(handler: (() => void) | null) => {
+			setApplySizing((current) => (current === handler ? current : handler));
+		},
+		[],
+	);
 	const form = useForm<FormData>({
 		resolver: zodResolver(schema),
 		mode: "all",
@@ -180,6 +207,24 @@ function EditorCore({
 	function debouncedAction(data: FormData) {
 		setGridMap(getNewGridMap(data));
 	}
+	const setSizing = useCallback(
+		(newSizing: GridMapSizing) => {
+			form.setValues(newSizing, {
+				shouldDirty: true,
+				shouldTouch: true,
+				shouldValidate: true,
+			});
+
+			setGridMap((state) => {
+				if (state == null) return null;
+				return {
+					...state,
+					...(newSizing as Partial<GridMap>),
+				};
+			});
+		},
+		[form, setGridMap],
+	);
 
 	return (
 		<GridMapsEditorContainer className={isInVtt ? styles.isInVtt : undefined}>
@@ -191,6 +236,9 @@ function EditorCore({
 				setSizesAreExact={setSizesAreExact}
 				primaryColor={gridColors.primary}
 				secondaryColor={gridColors.secondary}
+				useSizingTool={showSizingToolState[0]}
+				setSizing={setSizing}
+				onApplyHandlerReady={handleApplyHandlerReady}
 			/>
 			<EditorCoreRightContainer>
 				<HookedForm.Form
@@ -328,32 +376,48 @@ function EditorCore({
 				<HookedForm.Space height={2} />
 
 				<GridControlsContainer>
-					<StateSwitch
-						className={styles.gridSwitch}
-						label={"Show Grid"}
-						state={showGridState}
-					/>
-					<input
-						type="color"
-						value={gridColors.primary}
-						onChange={(event) =>
-							setGridColors((current) => ({
-								...current,
-								primary: event.target.value,
-							}))
-						}
-					/>
+					<GridControlsLine>
+						<StateSwitch
+							className={styles.gridSwitch}
+							label={"Sizing Tool"}
+							state={showSizingToolState}
+						/>
+						<ApplyButton
+							disabled={!showSizingToolState[0] || !applySizing}
+							onClick={() => {
+								applySizing?.();
+							}}>
+							Apply Sizing
+						</ApplyButton>
+					</GridControlsLine>
+					<GridControlsLine>
+						<StateSwitch
+							className={styles.gridSwitch}
+							label={"Show Grid"}
+							state={showGridState}
+						/>
+						<input
+							type="color"
+							value={gridColors.primary}
+							onChange={(event) =>
+								setGridColors((current) => ({
+									...current,
+									primary: event.target.value,
+								}))
+							}
+						/>
 
-					<input
-						type="color"
-						value={gridColors.secondary}
-						onChange={(event) =>
-							setGridColors((current) => ({
-								...current,
-								secondary: event.target.value,
-							}))
-						}
-					/>
+						<input
+							type="color"
+							value={gridColors.secondary}
+							onChange={(event) =>
+								setGridColors((current) => ({
+									...current,
+									secondary: event.target.value,
+								}))
+							}
+						/>
+					</GridControlsLine>
 				</GridControlsContainer>
 			</EditorCoreRightContainer>
 		</GridMapsEditorContainer>
