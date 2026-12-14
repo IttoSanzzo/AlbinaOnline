@@ -8,7 +8,7 @@ import { newStyledElement } from "@setsu-tp/styled-components";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const EditThisPageLinkContainer = newStyledElement.div(
+const EditThisPageLinkContainer = newStyledElement.span(
 	styles.editThisPageLinkContainer,
 );
 
@@ -34,6 +34,7 @@ export function EditThisPageLink() {
 		return (
 			<EditThisPageLinkContainer>
 				<Link
+					className={styles.link}
 					href={pathName.substring(0, pathName.length - 5)}
 					prefetch={false}>
 					<StpIcon
@@ -54,6 +55,7 @@ export function EditThisPageLink() {
 	return (
 		<EditThisPageLinkContainer>
 			<Link
+				className={styles.link}
 				href={`${pathName}/edit`}
 				prefetch={false}>
 				<StpIcon
