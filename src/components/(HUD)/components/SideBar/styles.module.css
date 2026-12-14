@@ -54,12 +54,10 @@
 	top: 50%;
 	transform: translateY(-50%);
 	width: 7vw;
+	max-width: var(--sp-64);
 	border-top-right-radius: var(--rd-3xl);
 	border-bottom-right-radius: var(--rd-full);
 
-	&:hover {
-		width: 25vw;
-	}
 	:root[data-active-sidebar="true"] & {
 		display: none;
 	}
