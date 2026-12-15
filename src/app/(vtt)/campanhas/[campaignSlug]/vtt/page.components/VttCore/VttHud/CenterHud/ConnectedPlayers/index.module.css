@@ -10,7 +10,8 @@
 	max-width: 270px;
 }
 
-@container center-hud-container (max-width: calc(var(--hotbar-width) + var(--hotbar-side-gap) * 4 + var(--players-indicators-minimum-width) * 2)) {
+/* @container center-hud-container (max-width: calc(var(--hotbar-width) + var(--hotbar-side-gap) * 4 + var(--players-indicators-minimum-width) * 2)) { */
+@container center-hud-container (max-width: 1082px) {
 	.connectedPlayersContainer {
 		bottom: 70px;
 		width: min(var(--players-indicators-minimum-width), calc(100cqi - 20px));
