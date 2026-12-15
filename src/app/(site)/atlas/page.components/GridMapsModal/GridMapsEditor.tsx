@@ -246,6 +246,7 @@ function EditorCore({
 				setSizing={setSizing}
 				onApplyHandlerReady={handleApplyHandlerReady}
 				applySizingUponAnyAction={applySizingUpponAnyChangeState[0]}
+				initialSizing={gridMap}
 			/>
 			<EditorCoreRightContainer>
 				<HookedForm.Form

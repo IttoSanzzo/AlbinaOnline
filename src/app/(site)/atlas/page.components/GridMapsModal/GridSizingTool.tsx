@@ -34,9 +34,6 @@ const DEFAULT_SEGMENTS = 5;
 function positiveModulo(value: number, divisor: number): number {
 	return ((value % divisor) + divisor) % divisor;
 }
-// function calculateAxisOffset(position: number, cellSize: number): number {
-// 	return (positiveModulo(position, cellSize) / cellSize) * 100;
-// }
 function calculateAxisOffset(position: number, cellSize: number): number {
 	const offset = (positiveModulo(position, cellSize) / cellSize) * 100;
 	return positiveModulo(Math.round(offset / 10) * 10, 100);
@@ -66,10 +63,12 @@ function calculateGridMapSizing(
 		throw new Error("Invalid GridMap sizing dimensions.");
 
 	function calculateAxisSize(imageLength: number, cellSize: number): number {
-		const fullCells = Math.floor(imageLength / cellSize);
+		const cellCount = imageLength / cellSize;
+		const fullCells = Math.floor(cellCount + 1e-10);
 		const remainingSize = imageLength - fullCells * cellSize;
 
-		const partialCell = Math.floor((remainingSize / cellSize) * 10) * 10;
+		const partialCell =
+			Math.floor((remainingSize / cellSize) * 10 + 1e-10) * 10;
 
 		return fullCells * 100 + partialCell;
 	}
@@ -82,23 +81,71 @@ function calculateGridMapSizing(
 	};
 }
 
-interface SizingToolProps {
-	imageSize: ImageSize;
-	imageRenderBounds: ImageRenderBounds;
-	setSizing: (data: GridMapSizing) => void;
-	containerRef: RefObject<HTMLDivElement | null>;
-	onApplyHandlerReady?: (handler: ApplySizingHandler | null) => void;
-	applyUponAnyAction?: boolean;
+function getMaxLineSize(
+	type: "horizontal" | "vertical",
+	anchorPosition: CoordinatePair,
+	imageSize: ImageSize,
+): number {
+	const anchorCoordinate =
+		type === "horizontal" ? anchorPosition.x : anchorPosition.y;
+	const imageLength =
+		type === "horizontal" ? imageSize.width : imageSize.height;
+	return Math.max(0, Math.min(1000, imageLength - anchorCoordinate));
 }
-export function SizingTool({
-	imageSize,
-	imageRenderBounds,
-	containerRef,
-	setSizing,
-	onApplyHandlerReady,
-	applyUponAnyAction = false,
-}: SizingToolProps) {
-	const [sizingToolData, setSizingToolData] = useState<SizingToolData>({
+
+function synchronizeLineSizes(
+	state: SizingToolData,
+	cellSize: number,
+	scaleX: number,
+	scaleY: number,
+	imageSize: ImageSize,
+): SizingToolData {
+	if (
+		scaleX <= 0 ||
+		scaleY <= 0 ||
+		!Number.isFinite(scaleX) ||
+		!Number.isFinite(scaleY) ||
+		state.horizontal.segments <= 0 ||
+		state.vertical.segments <= 0
+	)
+		return state;
+
+	const maxHorizontalCellSize =
+		(getMaxLineSize("horizontal", state.anchorPosition, imageSize) * scaleX) /
+		state.horizontal.segments;
+
+	const maxVerticalCellSize =
+		(getMaxLineSize("vertical", state.anchorPosition, imageSize) * scaleY) /
+		state.vertical.segments;
+
+	const synchronizedCellSize = Math.max(
+		0,
+		Math.min(cellSize, maxHorizontalCellSize, maxVerticalCellSize),
+	);
+
+	return {
+		...state,
+		horizontal: {
+			...state.horizontal,
+			size: (synchronizedCellSize * state.horizontal.segments) / scaleX,
+		},
+		vertical: {
+			...state.vertical,
+			size: (synchronizedCellSize * state.vertical.segments) / scaleY,
+		},
+	};
+}
+
+function createInitialSizingToolData(
+	initialSizing: GridMapSizing | undefined,
+	imageSize: ImageSize,
+	imageRenderBounds: ImageRenderBounds,
+): SizingToolData {
+	console.log(initialSizing);
+	console.log(imageSize);
+	console.log(imageRenderBounds);
+
+	const defaultData: SizingToolData = {
 		anchorPosition: {
 			x: 0,
 			y: 0,
@@ -111,7 +158,79 @@ export function SizingTool({
 			segments: DEFAULT_SEGMENTS,
 			size: 200,
 		},
-	});
+	};
+
+	if (!initialSizing) return defaultData;
+
+	const initialWidth = initialSizing.width ?? 0;
+	const initialHeight = initialSizing.height ?? 0;
+	const initialOffsetX = initialSizing.offsetX ?? 0;
+	const initialOffsetY = initialSizing.offsetY ?? 0;
+
+	if (
+		imageSize.width <= 0 ||
+		imageSize.height <= 0 ||
+		imageRenderBounds.width <= 0 ||
+		imageRenderBounds.height <= 0 ||
+		!Number.isFinite(initialWidth) ||
+		!Number.isFinite(initialHeight) ||
+		!Number.isFinite(initialOffsetX) ||
+		!Number.isFinite(initialOffsetY) ||
+		initialWidth <= 0 ||
+		initialHeight <= 0
+	)
+		return defaultData;
+
+	const horizontalCellSize = imageSize.width / (initialWidth / 100);
+	const verticalCellSize = imageSize.height / (initialHeight / 100);
+
+	if (
+		!Number.isFinite(horizontalCellSize) ||
+		!Number.isFinite(verticalCellSize) ||
+		horizontalCellSize <= 0 ||
+		verticalCellSize <= 0
+	)
+		return defaultData;
+
+	const anchorPosition = {
+		x: (initialOffsetX / 100) * horizontalCellSize,
+		y: (initialOffsetY / 100) * verticalCellSize,
+	};
+
+	return {
+		anchorPosition,
+		horizontal: {
+			segments: DEFAULT_SEGMENTS,
+			size: horizontalCellSize * DEFAULT_SEGMENTS,
+		},
+		vertical: {
+			segments: DEFAULT_SEGMENTS,
+			size: verticalCellSize * DEFAULT_SEGMENTS,
+		},
+	};
+}
+
+interface SizingToolProps {
+	imageSize: ImageSize;
+	imageRenderBounds: ImageRenderBounds;
+	setSizing: (data: GridMapSizing) => void;
+	containerRef: RefObject<HTMLDivElement | null>;
+	initialSizing?: GridMapSizing;
+	onApplyHandlerReady?: (handler: ApplySizingHandler | null) => void;
+	applyUponAnyAction?: boolean;
+}
+export function SizingTool({
+	imageSize,
+	imageRenderBounds,
+	containerRef,
+	setSizing,
+	initialSizing,
+	onApplyHandlerReady,
+	applyUponAnyAction = false,
+}: SizingToolProps) {
+	const [sizingToolData, setSizingToolData] = useState<SizingToolData>(() =>
+		createInitialSizingToolData(initialSizing, imageSize, imageRenderBounds),
+	);
 
 	const containerBounds = containerRef.current?.getBoundingClientRect();
 	const scaleX = imageRenderBounds.width / imageSize.width;
@@ -172,61 +291,6 @@ export function SizingTool({
 			/>
 		</SizingToolAnchor>
 	);
-}
-
-function getMaxLineSize(
-	type: "horizontal" | "vertical",
-	anchorPosition: CoordinatePair,
-	imageSize: ImageSize,
-): number {
-	const anchorCoordinate =
-		type === "horizontal" ? anchorPosition.x : anchorPosition.y;
-	const imageLength =
-		type === "horizontal" ? imageSize.width : imageSize.height;
-	return Math.max(0, Math.min(1000, imageLength - anchorCoordinate));
-}
-
-function synchronizeLineSizes(
-	state: SizingToolData,
-	cellSize: number,
-	scaleX: number,
-	scaleY: number,
-	imageSize: ImageSize,
-): SizingToolData {
-	if (
-		scaleX <= 0 ||
-		scaleY <= 0 ||
-		!Number.isFinite(scaleX) ||
-		!Number.isFinite(scaleY) ||
-		state.horizontal.segments <= 0 ||
-		state.vertical.segments <= 0
-	)
-		return state;
-
-	const maxHorizontalCellSize =
-		(getMaxLineSize("horizontal", state.anchorPosition, imageSize) * scaleX) /
-		state.horizontal.segments;
-
-	const maxVerticalCellSize =
-		(getMaxLineSize("vertical", state.anchorPosition, imageSize) * scaleY) /
-		state.vertical.segments;
-
-	const synchronizedCellSize = Math.max(
-		0,
-		Math.min(cellSize, maxHorizontalCellSize, maxVerticalCellSize),
-	);
-
-	return {
-		...state,
-		horizontal: {
-			...state.horizontal,
-			size: (synchronizedCellSize * state.horizontal.segments) / scaleX,
-		},
-		vertical: {
-			...state.vertical,
-			size: (synchronizedCellSize * state.vertical.segments) / scaleY,
-		},
-	};
 }
 
 const SizingToolCoreContainer = newStyledElement.span(
