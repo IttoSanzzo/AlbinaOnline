@@ -15,7 +15,7 @@ import { useVttContext } from "./VttContextProvider";
 
 const MIN_ZOOM = 0.3;
 const MAX_ZOOM = 5;
-const DEFAULT_ZOOM = 1;
+export const DEFAULT_ZOOM = 1;
 const GRID_CELL_SIZE = 100;
 export const PIXELS_PER_CENTIMETER = 1;
 
@@ -144,7 +144,7 @@ interface VttViewportContextProviderProps {
 	children: ReactNode;
 }
 
-function clampZoom(zoom: number): number {
+export function clampZoom(zoom: number): number {
 	return Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoom));
 }
 

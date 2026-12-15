@@ -36,6 +36,8 @@ const DEFAULT_INTERACTION: VttInteraction = {
 	edgeScrollOverride: null,
 };
 
+const EDGE_SCROLL_STORAGE_KEY = "vtt-edge-scroll-enabled";
+
 const VttInteractionContext =
 	createContext<StoreApi<VttInteractionContextState> | null>(null);
 
@@ -87,12 +89,17 @@ function createVttInteractionStore() {
 			if (
 				current.type === DEFAULT_INTERACTION.type &&
 				current.allowMiddlePan === DEFAULT_INTERACTION.allowMiddlePan &&
-				current.allowEdgeScroll === DEFAULT_INTERACTION.allowEdgeScroll &&
+				current.allowEdgeScroll === current.allowEdgeScroll &&
 				current.edgeScrollOverride === DEFAULT_INTERACTION.edgeScrollOverride
 			)
 				return;
 
-			set({ interaction: DEFAULT_INTERACTION });
+			set({
+				interaction: {
+					...DEFAULT_INTERACTION,
+					allowEdgeScroll: current.allowEdgeScroll,
+				},
+			});
 		},
 	}));
 }
@@ -102,6 +109,38 @@ export function VttInteractionContextProvider({
 }: VttInteractionContextProviderProps) {
 	const activeSceneId = useVttContext((state) => state.activeSceneId);
 	const [store] = useState(createVttInteractionStore);
+
+	useEffect(() => {
+		try {
+			const storedValue = localStorage.getItem(EDGE_SCROLL_STORAGE_KEY);
+			if (storedValue === "true" || storedValue === "false") {
+				store.setState((state) => ({
+					interaction: {
+						...state.interaction,
+						allowEdgeScroll: storedValue === "true",
+					},
+				}));
+			}
+		} catch (ex) {
+			void ex;
+		}
+		const unsubscribe = store.subscribe((state, previousState) => {
+			if (
+				state.interaction.allowEdgeScroll ===
+				previousState.interaction.allowEdgeScroll
+			)
+				return;
+			try {
+				localStorage.setItem(
+					EDGE_SCROLL_STORAGE_KEY,
+					String(state.interaction.allowEdgeScroll),
+				);
+			} catch (ex) {
+				void ex;
+			}
+		});
+		return unsubscribe;
+	}, [store]);
 
 	useEffect(() => {
 		store.getState().clearInteraction();

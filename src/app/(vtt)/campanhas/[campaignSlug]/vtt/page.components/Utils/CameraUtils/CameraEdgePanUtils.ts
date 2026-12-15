@@ -18,12 +18,8 @@ export function useEdgeCameraPan() {
 		(state) => state.isCameraAnimating,
 	);
 	const camera = useVttViewportStore((state) => state.camera);
-	const viewport = useVttViewportStore((state) => state.viewport);
 
-	const mousePosition = useRef({
-		x: viewport.width / 2,
-		y: viewport.height / 2,
-	});
+	const mousePosition = useRef<{ x: number; y: number } | null>(null);
 
 	const zoomRef = useRef(camera.zoom);
 	zoomRef.current = camera.zoom;
@@ -41,7 +37,8 @@ export function useEdgeCameraPan() {
 		};
 
 		const handleEdgePan = () => {
-			if (isCameraAnimating) return;
+			if (isCameraAnimating || !mousePosition.current) return;
+
 			const { x, y } = mousePosition.current;
 
 			const viewportWidth = window.innerWidth;
@@ -87,6 +84,7 @@ export function useEdgeCameraPan() {
 		return () => {
 			window.removeEventListener("mousemove", handleMouseMove);
 			window.clearInterval(interval);
+			mousePosition.current = null;
 		};
 	}, [
 		interaction.allowEdgeScroll,
