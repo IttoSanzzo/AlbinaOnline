@@ -339,7 +339,10 @@ function StpMediaCore({
 				style={{
 					...restVideoProps.style,
 					...placeholderStyle,
-					opacity: status === "retrying" || status === "checking" ? 0 : 1,
+					opacity:
+						status === "retrying" || status === "checking"
+							? 0
+							: restVideoProps.style?.opacity,
 					transition: "opacity 120ms ease",
 				}}
 				onLoadStart={() => {
