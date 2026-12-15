@@ -80,7 +80,7 @@
 }
 
 .applyButton {
-	background-color: var(--cl-gray-700);
+	background-color: var(--cl-blue-600);
 	border: 1px solid var(--cl-gray-600);
 	color: var(--cl-gray-200);
 	border-radius: var(--rd-md);
@@ -94,7 +94,7 @@
 	outline: none;
 	&:hover {
 		outline: none;
-		background-color: var(--cl-gray-600);
+		background-color: var(--cl-blue-400);
 		border: 1px solid var(--cl-gray-500);
 		color: var(--cl-gray-100);
 	}

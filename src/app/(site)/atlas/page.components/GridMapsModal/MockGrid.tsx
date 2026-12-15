@@ -56,6 +56,7 @@ interface GridMapGridViewerProps {
 	useSizingTool?: boolean;
 	setSizing?: (data: GridMapSizing) => void;
 	onApplyHandlerReady?: (handler: (() => void) | null) => void;
+	applySizingUponAnyAction?: boolean;
 }
 export function GridMapGridViewer({
 	gridMap,
@@ -66,6 +67,7 @@ export function GridMapGridViewer({
 	useSizingTool = false,
 	setSizing,
 	onApplyHandlerReady,
+	applySizingUponAnyAction = false,
 }: GridMapGridViewerProps) {
 	const [imageSize, setImageSize] = useState<ImageSize>({
 		width: 0,
@@ -158,6 +160,7 @@ export function GridMapGridViewer({
 						imageRenderBounds={imageRenderBounds}
 						containerRef={containerRef}
 						onApplyHandlerReady={onApplyHandlerReady}
+						applyUponAnyAction={applySizingUponAnyAction}
 					/>,
 					document.body,
 				)}

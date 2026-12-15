@@ -67,6 +67,7 @@
 .segmentHair {
 	position: absolute;
 	background-color: var(--cl-gray-100);
+	pointer-events: none;
 
 	&.horizontal {
 		right: -1;
@@ -84,6 +85,7 @@
 .segmentEndHair {
 	position: absolute;
 	background-color: var(--cl-gray-100);
+	pointer-events: none;
 
 	&.horizontal {
 		right: 15;
@@ -114,6 +116,12 @@
 	cursor: pointer;
 	border: 1px solid var(--cl-gray-700);
 	outline: 1px solid var(--cl-gray-500);
+	transition: 0.25s linear opacity;
+
+	&:disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
 }
 
 .removeSegmentButton {
@@ -158,13 +166,13 @@
 	user-select: none;
 
 	&.horizontal {
-		right: -10px;
+		right: -11px;
 		top: 50%;
 		transform: translateY(-50%);
 	}
 
 	&.vertical {
-		bottom: -10px;
+		bottom: -11px;
 		left: 50%;
 		transform: translateX(-50%);
 	}

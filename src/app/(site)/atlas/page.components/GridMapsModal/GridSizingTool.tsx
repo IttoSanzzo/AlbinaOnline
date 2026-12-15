@@ -26,38 +26,59 @@ interface SizingToolData {
 	horizontal: SizingToolLineData;
 	vertical: SizingToolLineData;
 }
+type ApplySizingHandler = () => void;
+
+const MAX_SEGMENTS = 100;
+const DEFAULT_SEGMENTS = 5;
 
 function positiveModulo(value: number, divisor: number): number {
 	return ((value % divisor) + divisor) % divisor;
 }
+// function calculateAxisOffset(position: number, cellSize: number): number {
+// 	return (positiveModulo(position, cellSize) / cellSize) * 100;
+// }
+function calculateAxisOffset(position: number, cellSize: number): number {
+	const offset = (positiveModulo(position, cellSize) / cellSize) * 100;
+	return positiveModulo(Math.round(offset / 10) * 10, 100);
+}
+
 function calculateGridMapSizing(
 	sizingToolData: SizingToolData,
 	imageSize: ImageSize,
 ): GridMapSizing {
-	const horizontalCellSize =
-		sizingToolData.horizontal.size / sizingToolData.horizontal.segments;
-	const verticalCellSize =
-		sizingToolData.vertical.size / sizingToolData.vertical.segments;
+	const { horizontal, vertical, anchorPosition } = sizingToolData;
+
+	const horizontalCellSize = horizontal.size / horizontal.segments;
+	const verticalCellSize = vertical.size / vertical.segments;
 
 	if (
+		imageSize.width <= 0 ||
+		imageSize.height <= 0 ||
+		!Number.isFinite(imageSize.width) ||
+		!Number.isFinite(imageSize.height) ||
 		horizontalCellSize <= 0 ||
 		verticalCellSize <= 0 ||
 		!Number.isFinite(horizontalCellSize) ||
-		!Number.isFinite(verticalCellSize)
+		!Number.isFinite(verticalCellSize) ||
+		!Number.isFinite(anchorPosition.x) ||
+		!Number.isFinite(anchorPosition.y)
 	)
 		throw new Error("Invalid GridMap sizing dimensions.");
 
+	function calculateAxisSize(imageLength: number, cellSize: number): number {
+		const fullCells = Math.floor(imageLength / cellSize);
+		const remainingSize = imageLength - fullCells * cellSize;
+
+		const partialCell = Math.floor((remainingSize / cellSize) * 10) * 10;
+
+		return fullCells * 100 + partialCell;
+	}
+
 	return {
-		width: (imageSize.width / horizontalCellSize) * 100,
-		height: (imageSize.height / verticalCellSize) * 100,
-		offsetX:
-			(positiveModulo(sizingToolData.anchorPosition.x, horizontalCellSize) /
-				horizontalCellSize) *
-			100,
-		offsetY:
-			(positiveModulo(sizingToolData.anchorPosition.y, verticalCellSize) /
-				verticalCellSize) *
-			100,
+		width: calculateAxisSize(imageSize.width, horizontalCellSize),
+		height: calculateAxisSize(imageSize.height, verticalCellSize),
+		offsetX: calculateAxisOffset(anchorPosition.x, horizontalCellSize),
+		offsetY: calculateAxisOffset(anchorPosition.y, verticalCellSize),
 	};
 }
 
@@ -66,7 +87,8 @@ interface SizingToolProps {
 	imageRenderBounds: ImageRenderBounds;
 	setSizing: (data: GridMapSizing) => void;
 	containerRef: RefObject<HTMLDivElement | null>;
-	onApplyHandlerReady?: (handler: (() => void) | null) => void;
+	onApplyHandlerReady?: (handler: ApplySizingHandler | null) => void;
+	applyUponAnyAction?: boolean;
 }
 export function SizingTool({
 	imageSize,
@@ -74,19 +96,20 @@ export function SizingTool({
 	containerRef,
 	setSizing,
 	onApplyHandlerReady,
+	applyUponAnyAction = false,
 }: SizingToolProps) {
 	const [sizingToolData, setSizingToolData] = useState<SizingToolData>({
 		anchorPosition: {
-			x: Math.floor(imageSize.width / 2),
-			y: Math.floor(imageSize.height / 2),
+			x: 0,
+			y: 0,
 		},
 		horizontal: {
-			segments: 2,
-			size: 40,
+			segments: DEFAULT_SEGMENTS,
+			size: 200,
 		},
 		vertical: {
-			segments: 2,
-			size: 40,
+			segments: DEFAULT_SEGMENTS,
+			size: 200,
 		},
 	});
 
@@ -107,6 +130,10 @@ export function SizingTool({
 
 		return () => onApplyHandlerReady?.(null);
 	}, [onApplyHandlerReady, handleSizeApply]);
+
+	useEffect(() => {
+		if (applyUponAnyAction) handleSizeApply();
+	}, [applyUponAnyAction, handleSizeApply, sizingToolData]);
 
 	return (
 		<SizingToolAnchor
@@ -158,9 +185,48 @@ function getMaxLineSize(
 		type === "horizontal" ? imageSize.width : imageSize.height;
 	return Math.max(0, Math.min(1000, imageLength - anchorCoordinate));
 }
-function clampLineSize(size: number, maxSize: number): number {
-	const minSize = Math.min(10, maxSize);
-	return Math.max(minSize, Math.min(maxSize, size));
+
+function synchronizeLineSizes(
+	state: SizingToolData,
+	cellSize: number,
+	scaleX: number,
+	scaleY: number,
+	imageSize: ImageSize,
+): SizingToolData {
+	if (
+		scaleX <= 0 ||
+		scaleY <= 0 ||
+		!Number.isFinite(scaleX) ||
+		!Number.isFinite(scaleY) ||
+		state.horizontal.segments <= 0 ||
+		state.vertical.segments <= 0
+	)
+		return state;
+
+	const maxHorizontalCellSize =
+		(getMaxLineSize("horizontal", state.anchorPosition, imageSize) * scaleX) /
+		state.horizontal.segments;
+
+	const maxVerticalCellSize =
+		(getMaxLineSize("vertical", state.anchorPosition, imageSize) * scaleY) /
+		state.vertical.segments;
+
+	const synchronizedCellSize = Math.max(
+		0,
+		Math.min(cellSize, maxHorizontalCellSize, maxVerticalCellSize),
+	);
+
+	return {
+		...state,
+		horizontal: {
+			...state.horizontal,
+			size: (synchronizedCellSize * state.horizontal.segments) / scaleX,
+		},
+		vertical: {
+			...state.vertical,
+			size: (synchronizedCellSize * state.vertical.segments) / scaleY,
+		},
+	};
 }
 
 const SizingToolCoreContainer = newStyledElement.span(
@@ -197,6 +263,14 @@ function SizingToolCore({
 			const scaleX = imageRenderBounds.width / imageSize.width;
 			const scaleY = imageRenderBounds.height / imageSize.height;
 
+			if (
+				scaleX <= 0 ||
+				scaleY <= 0 ||
+				!Number.isFinite(scaleX) ||
+				!Number.isFinite(scaleY)
+			)
+				return;
+
 			const pointerX =
 				(event.clientX - containerBounds.left - imageRenderBounds.left) /
 				scaleX;
@@ -211,24 +285,21 @@ function SizingToolCore({
 					y: Math.max(0, Math.min(imageSize.height, y)),
 				};
 
-				return {
+				const nextState = {
 					...state,
 					anchorPosition: nextAnchorPosition,
-					horizontal: {
-						...state.horizontal,
-						size: clampLineSize(
-							state.horizontal.size,
-							getMaxLineSize("horizontal", nextAnchorPosition, imageSize),
-						),
-					},
-					vertical: {
-						...state.vertical,
-						size: clampLineSize(
-							state.vertical.size,
-							getMaxLineSize("vertical", nextAnchorPosition, imageSize),
-						),
-					},
 				};
+
+				const currentCellSize =
+					(state.horizontal.size * scaleX) / state.horizontal.segments;
+
+				return synchronizeLineSizes(
+					nextState,
+					currentCellSize,
+					scaleX,
+					scaleY,
+					imageSize,
+				);
 			});
 		}
 
@@ -263,10 +334,19 @@ function SizingToolCore({
 				const container = containerRef.current;
 				if (!container) return;
 
-				event.preventDefault();
-				const containerBounds = container.getBoundingClientRect();
 				const scaleX = imageRenderBounds.width / imageSize.width;
 				const scaleY = imageRenderBounds.height / imageSize.height;
+
+				if (
+					scaleX <= 0 ||
+					scaleY <= 0 ||
+					!Number.isFinite(scaleX) ||
+					!Number.isFinite(scaleY)
+				)
+					return;
+
+				event.preventDefault();
+				const containerBounds = container.getBoundingClientRect();
 				const pointerX =
 					(event.clientX - containerBounds.left - imageRenderBounds.left) /
 					scaleX;
@@ -317,6 +397,38 @@ function SizingToolLine({
 	containerRef,
 	setSizingToolData,
 }: SizingToolLineProps) {
+	const scaleX = imageRenderBounds.width / imageSize.width;
+	const scaleY = imageRenderBounds.height / imageSize.height;
+
+	function changeSegments(change: number) {
+		setSizingToolData((state) => {
+			const nextSegments = Math.max(
+				1,
+				Math.min(MAX_SEGMENTS, state[type].segments + change),
+			);
+
+			if (nextSegments === state[type].segments) return state;
+
+			const currentCellSize =
+				(state[type].size * (type === "horizontal" ? scaleX : scaleY)) /
+				state[type].segments;
+
+			return synchronizeLineSizes(
+				{
+					...state,
+					[type]: {
+						...state[type],
+						segments: nextSegments,
+					},
+				},
+				currentCellSize,
+				scaleX,
+				scaleY,
+				imageSize,
+			);
+		});
+	}
+
 	return (
 		<SizingToolLineContainer
 			className={styles[type]}
@@ -341,15 +453,7 @@ function SizingToolLine({
 						{lineData.segments > 1 && index == 0 && (
 							<RemoveSegmentButton
 								className={styles[type]}
-								onClick={() => {
-									setSizingToolData((state) => ({
-										...state,
-										[type]: {
-											...state[type],
-											segments: Math.max(state[type].segments - 1, 1),
-										},
-									}));
-								}}>
+								onClick={() => changeSegments(-1)}>
 								<StpIcon
 									name={type == "horizontal" ? "ArrowFatLeft" : "ArrowFatUp"}
 									color={"darkerGray"}
@@ -357,18 +461,11 @@ function SizingToolLine({
 							</RemoveSegmentButton>
 						)}
 
-						{lineData.segments < 5 && index == 0 && (
+						{index == 0 && (
 							<AddSegmentButton
 								className={styles[type]}
-								onClick={() => {
-									setSizingToolData((state) => ({
-										...state,
-										[type]: {
-											...state[type],
-											segments: Math.min(state[type].segments + 1, 5),
-										},
-									}));
-								}}>
+								disabled={lineData.segments >= MAX_SEGMENTS}
+								onClick={() => changeSegments(1)}>
 								<StpIcon
 									name={type == "horizontal" ? "ArrowFatRight" : "ArrowFatDown"}
 									color={"darkerGray"}
@@ -379,7 +476,6 @@ function SizingToolLine({
 						{index == lineData.segments - 1 && (
 							<LineResizer
 								type={type}
-								lineData={lineData}
 								imageSize={imageSize}
 								imageRenderBounds={imageRenderBounds}
 								anchorPosition={anchorPosition}
@@ -398,24 +494,22 @@ const LineResizerContainer = newStyledElement.span(styles.lineResizerContainer);
 
 interface LineResizerProps {
 	type: "horizontal" | "vertical";
-	lineData: SizingToolLineData;
 	imageSize: ImageSize;
 	imageRenderBounds: ImageRenderBounds;
 	anchorPosition: CoordinatePair;
 	containerRef: RefObject<HTMLDivElement | null>;
 	setSizingToolData: Dispatch<SetStateAction<SizingToolData>>;
 }
+
 function LineResizer({
 	type,
-	lineData,
 	imageSize,
 	imageRenderBounds,
 	anchorPosition,
+	containerRef,
 	setSizingToolData,
 }: LineResizerProps) {
 	const dragStart = useRef<{
-		pointerPosition: number;
-		size: number;
 		scale: number;
 		pointerId: number;
 	} | null>(null);
@@ -425,18 +519,51 @@ function LineResizer({
 			const drag = dragStart.current;
 			if (!drag || event.pointerId !== drag.pointerId) return;
 
+			const container = containerRef.current;
+			if (!container) return;
+
+			const containerBounds = container.getBoundingClientRect();
 			const pointerPosition =
 				type === "horizontal" ? event.clientX : event.clientY;
-			const size =
-				drag.size + (pointerPosition - drag.pointerPosition) / drag.scale;
-			const maxSize = getMaxLineSize(type, anchorPosition, imageSize);
-			setSizingToolData((state) => ({
-				...state,
-				[type]: {
-					...state[type],
-					size: clampLineSize(size, maxSize),
-				},
-			}));
+			const containerStart =
+				type === "horizontal" ? containerBounds.left : containerBounds.top;
+			const imageRenderStart =
+				type === "horizontal" ? imageRenderBounds.left : imageRenderBounds.top;
+			const anchorCoordinate =
+				type === "horizontal" ? anchorPosition.x : anchorPosition.y;
+			const pointerImagePosition =
+				(pointerPosition +
+					(type === "horizontal" ? 2 : 0) -
+					containerStart -
+					imageRenderStart) /
+				drag.scale;
+			const requestedSize = pointerImagePosition - anchorCoordinate;
+
+			const scaleX = imageRenderBounds.width / imageSize.width;
+			const scaleY = imageRenderBounds.height / imageSize.height;
+
+			if (
+				scaleX <= 0 ||
+				scaleY <= 0 ||
+				!Number.isFinite(scaleX) ||
+				!Number.isFinite(scaleY)
+			)
+				return;
+
+			setSizingToolData((state) => {
+				const currentLine = state[type];
+				const requestedCellSize =
+					(requestedSize * (type === "horizontal" ? scaleX : scaleY)) /
+					currentLine.segments;
+
+				return synchronizeLineSizes(
+					state,
+					Math.max(0, requestedCellSize),
+					scaleX,
+					scaleY,
+					imageSize,
+				);
+			});
 		}
 
 		function handlePointerUp(event: PointerEvent) {
@@ -452,7 +579,14 @@ function LineResizer({
 			document.removeEventListener("pointerup", handlePointerUp);
 			document.removeEventListener("pointercancel", handlePointerUp);
 		};
-	}, [type, imageSize, anchorPosition, setSizingToolData]);
+	}, [
+		type,
+		imageSize,
+		imageRenderBounds,
+		anchorPosition,
+		containerRef,
+		setSizingToolData,
+	]);
 
 	return (
 		<LineResizerContainer
@@ -465,15 +599,12 @@ function LineResizer({
 						? imageRenderBounds.width / imageSize.width
 						: imageRenderBounds.height / imageSize.height;
 
-				if (scale <= 0) return;
+				if (scale <= 0 || !Number.isFinite(scale)) return;
 
 				event.preventDefault();
 				event.stopPropagation();
 
 				dragStart.current = {
-					pointerPosition:
-						type === "horizontal" ? event.clientX : event.clientY,
-					size: lineData.size,
 					scale,
 					pointerId: event.pointerId,
 				};

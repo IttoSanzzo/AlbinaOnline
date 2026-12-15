@@ -96,7 +96,6 @@ const schema = z.object({
 	tags: z.string(),
 	locationId: z.string().nullable(),
 });
-
 type FormData = z.infer<typeof schema>;
 
 interface EditorCoreProps {
@@ -112,6 +111,10 @@ function EditorCore({
 	const showSizingToolState = useLocalStorageState<boolean>(
 		"gridmap-editor-sizing-tool",
 		true,
+	);
+	const applySizingUpponAnyChangeState = useLocalStorageState<boolean>(
+		"gridmap-editor-applySizingUpponAnyChangeState",
+		false,
 	);
 	const showGridState = useLocalStorageState<boolean>(
 		"gridmap-editor-show-grid",
@@ -130,10 +133,13 @@ function EditorCore({
 
 	const handleApplyHandlerReady = useCallback(
 		(handler: (() => void) | null) => {
-			setApplySizing((current) => (current === handler ? current : handler));
+			setApplySizing((current: (() => void) | null) =>
+				current === handler ? current : handler,
+			);
 		},
 		[],
 	);
+
 	const form = useForm<FormData>({
 		resolver: zodResolver(schema),
 		mode: "all",
@@ -239,6 +245,7 @@ function EditorCore({
 				useSizingTool={showSizingToolState[0]}
 				setSizing={setSizing}
 				onApplyHandlerReady={handleApplyHandlerReady}
+				applySizingUponAnyAction={applySizingUpponAnyChangeState[0]}
 			/>
 			<EditorCoreRightContainer>
 				<HookedForm.Form
@@ -382,13 +389,20 @@ function EditorCore({
 							label={"Sizing Tool"}
 							state={showSizingToolState}
 						/>
-						<ApplyButton
-							disabled={!showSizingToolState[0] || !applySizing}
-							onClick={() => {
-								applySizing?.();
-							}}>
-							Apply Sizing
-						</ApplyButton>
+						<StateSwitch
+							className={styles.gridSwitch}
+							label={"Always Apply"}
+							state={applySizingUpponAnyChangeState}
+						/>
+						{!applySizingUpponAnyChangeState[0] && (
+							<ApplyButton
+								disabled={!showSizingToolState[0] || !applySizing}
+								onClick={() => {
+									if (applySizing) applySizing();
+								}}>
+								Apply Sizing
+							</ApplyButton>
+						)}
 					</GridControlsLine>
 					<GridControlsLine>
 						<StateSwitch
