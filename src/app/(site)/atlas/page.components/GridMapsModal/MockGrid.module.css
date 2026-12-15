@@ -8,9 +8,6 @@
 
 	& > img {
 		object-fit: contain;
-		user-select: none;
-		-webkit-user-select: none;
-		-webkit-user-drag: none;
 		pointer-events: none;
 	}
 }
