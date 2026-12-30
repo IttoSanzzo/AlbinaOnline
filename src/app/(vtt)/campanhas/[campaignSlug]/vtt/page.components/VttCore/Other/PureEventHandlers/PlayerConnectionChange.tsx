@@ -38,7 +38,9 @@ export function PlayerConnectionChange() {
 				position: "top-center",
 				icon: (
 					<Image
-						src={getAlbinaApiFullAddress(`/favicon/users/id/${joinedUserId}`)}
+						src={getAlbinaApiFullAddress(
+							`/data/users/by-id/${joinedUserId}/icon`,
+						)}
 						alt=""
 						width={30}
 						height={30}
@@ -63,7 +65,9 @@ export function PlayerConnectionChange() {
 				position: "top-center",
 				icon: (
 					<Image
-						src={getAlbinaApiFullAddress(`/favicon/users/id/${leftUserId}`)}
+						src={getAlbinaApiFullAddress(
+							`/data/users/by-id/${leftUserId}/icon`,
+						)}
 						alt=""
 						width={30}
 						height={30}

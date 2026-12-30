@@ -14,9 +14,9 @@ export async function generateMetadata({
 	return assembleMetadata({
 		title: "Ajustes",
 		description: `Página de ajustas da campanha`,
-		icon: getAlbinaApiFullAddress("/favicon/default/configuration"),
+		icon: getAlbinaApiFullAddress("/default/configuration/icon"),
 		ogImage: {
-			url: getAlbinaApiFullAddress("/banner/default/configuration"),
+			url: getAlbinaApiFullAddress("/default/configuration/banner"),
 		},
 		route: `/campanhas/${campaignSlug}/ajustes`,
 	});
@@ -43,17 +43,17 @@ export default async function CampaignEditPage({
 					{
 						href: "/campanhas",
 						name: "Campanhas",
-						icon: getAlbinaApiFullAddress(`/favicon/campaigns`),
+						icon: getAlbinaApiFullAddress(`/data/campaigns/icon`),
 					},
 					{
 						href: `/campanhas/${data.slug}`,
 						name: data.name,
-						icon: getAlbinaApiFullAddress(`/favicon/campaigns/${data.slug}`),
+						icon: getAlbinaApiFullAddress(`/data/campaigns/${data.slug}/icon`),
 					},
 					{
 						href: `/campanhas/${data.slug}/ajustes`,
 						name: "Ajustes",
-						icon: getAlbinaApiFullAddress(`/favicon/default/configuration`),
+						icon: getAlbinaApiFullAddress(`/default/configuration/icon`),
 					},
 				]}
 			/>

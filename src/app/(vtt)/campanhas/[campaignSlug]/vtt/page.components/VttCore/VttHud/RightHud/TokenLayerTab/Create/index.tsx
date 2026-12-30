@@ -213,9 +213,9 @@ function TokenCreationEntry({
 							case "Character":
 								return `/chars/${vttTokenCreationOption.targetId}`;
 							case "Creature":
-								return `/bestiario/from-id/${vttTokenCreationOption.targetId}`;
+								return `/bestiario/by-id/${vttTokenCreationOption.targetId}`;
 							case "Item":
-								return `/items/from-id/${vttTokenCreationOption.targetId}`;
+								return `/items/by-id/${vttTokenCreationOption.targetId}`;
 							default:
 								return undefined;
 						}

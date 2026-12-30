@@ -162,7 +162,7 @@ export function EditSpellPageContent({ spell }: EditSpellPageContentProps) {
 		{
 			href: "/spells",
 			name: "Spells",
-			icon: getAlbinaApiFullAddress(`/favicon/spells`),
+			icon: getAlbinaApiFullAddress(`/data/spells/icon`),
 		},
 		{
 			href: `/spells/${spell.slug}`,
@@ -180,12 +180,10 @@ export function EditSpellPageContent({ spell }: EditSpellPageContentProps) {
 		<GenericPageContainer
 			title=""
 			isEditable={true}
-			banner={spell.bannerUrl}
 			icon={spell.iconUrl}
-			iconChangeRoute={getAlbinaApiFullAddress(`/favicon/spells/${spell.slug}`)}
-			bannerChangeRoute={getAlbinaApiFullAddress(
-				`/banner/spells/${spell.slug}`,
-			)}
+			banner={spell.bannerUrl}
+			iconChangeRoute={spell.iconUrl}
+			bannerChangeRoute={spell.bannerUrl}
 			metadataTag={`spell-${spell.slug}`}
 			cacheTags={["/spells"]}
 			cachePaths={["/spells"]}>

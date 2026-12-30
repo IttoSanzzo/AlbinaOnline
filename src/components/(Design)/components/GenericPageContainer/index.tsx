@@ -34,8 +34,8 @@ interface GenericPageContainerProps {
 export function GenericPageContainer({
 	children,
 	title,
-	banner = getAlbinaApiFullAddress("/banner/core-page"),
-	icon = getAlbinaApiFullAddress("/favicon/core-page"),
+	icon = getAlbinaApiFullAddress("/data/home/icon"),
+	banner = getAlbinaApiFullAddress("/data/home/banner"),
 	borderColor,
 	borderOpacity = 40,
 	isEditable = false,

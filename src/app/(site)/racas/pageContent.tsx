@@ -26,8 +26,8 @@ export default async function RacesPageContent() {
 	return (
 		<GenericPageContainer
 			title="Raças"
-			icon={getAlbinaApiFullAddress("/favicon/core-page/races")}
-			banner={getAlbinaApiFullAddress("/banner/core-page/races")}>
+			icon={getAlbinaApiFullAddress("/data/races/icon")}
+			banner={getAlbinaApiFullAddress("/data/races/banner")}>
 			<SetAnchorNavigation anchors={anchorNavigationData} />
 
 			<RaceTypeDisplay

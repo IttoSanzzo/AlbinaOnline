@@ -40,18 +40,18 @@ export default function PageContent({ spells }: PageContentProps) {
 				);
 
 	const DomainInfos = [
-		["Affaiblir", "affaiblir"],
-		["Anagnosi", "anagnosi"],
-		["Aufbringen", "aufbringen"],
-		["Gaizao", "gaizao"],
-		["Gollemhag", "gollemhag"],
-		["Idaitera", "idaitera"],
-		["Impetum", "impetum"],
-		["Khranitel", "khranitel"],
-		["Migaku", "migaku"],
-		["Sajak", "sajak"],
-		["Verstand", "verstand"],
-		["Vitaeregio", "vitaeregio"],
+		"Affaiblir",
+		"Anagnosi",
+		"Aufbringen",
+		"Gaizao",
+		"Gollemhag",
+		"Idaitera",
+		"Impetum",
+		"Khranitel",
+		"Migaku",
+		"Sajak",
+		"Verstand",
+		"Vitaeregio",
 	];
 
 	return (
@@ -66,12 +66,14 @@ export default function PageContent({ spells }: PageContentProps) {
 				/>
 				<UIBasics.List.Grid
 					backgroundColor="darkGray"
-					children={DomainInfos.map((DomainInfo) => (
+					children={DomainInfos.map((domainInfo) => (
 						<StyledLink
-							key={DomainInfo[0]}
-							href={`/spells/${DomainInfo[1]}`}
-							title={DomainInfo[0]}
-							icon={getAlbinaApiFullAddress(`/favicon/spells/${DomainInfo[1]}`)}
+							key={domainInfo}
+							href={`/spells/${domainInfo.toLowerCase()}`}
+							title={domainInfo}
+							icon={getAlbinaApiFullAddress(
+								`/data/spells/${domainInfo.toLowerCase()}/icon`,
+							)}
 						/>
 					))}
 				/>

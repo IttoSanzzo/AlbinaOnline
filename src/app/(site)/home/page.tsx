@@ -4,90 +4,87 @@ import { GenericPageContainer, StyledLinkCard } from "@/components/(Design)";
 import { getAlbinaApiFullAddress } from "@/utils/AlbinaApi";
 import { UIBasics } from "@/components/(UIBasics)";
 
-// const HomeContainer = newStyledElement.div(styles.homeContainer);
-
 export const metadata: Metadata = assembleMetadata({
 	title: "Home",
 });
 
 export default function HomePage() {
-	// return <HomeContainer></HomeContainer>;
 	return (
 		<GenericPageContainer
 			title="Albina Online | Home"
-			icon={getAlbinaApiFullAddress("/favicon/home")}
-			banner={getAlbinaApiFullAddress("/banner/home")}>
+			icon={getAlbinaApiFullAddress("/data/home/icon")}
+			banner={getAlbinaApiFullAddress("/data/home/banner")}>
 			<UIBasics.List.Grid
 				direction="row"
 				backgroundColor="darkGray">
 				<StyledLinkCard
-					artworkUrl={getAlbinaApiFullAddress("/favicon/core-page/chars")}
+					artworkUrl={getAlbinaApiFullAddress("/data/chars/icon")}
 					href="/chars"
 					title="Chars"
 					titleAlwaysOpen
 				/>
 				<StyledLinkCard
-					artworkUrl={getAlbinaApiFullAddress("/favicon/core-page/items")}
+					artworkUrl={getAlbinaApiFullAddress("/data/items/icon")}
 					href="/items"
 					title="Items"
 					titleAlwaysOpen
 				/>
 				<StyledLinkCard
-					artworkUrl={getAlbinaApiFullAddress("/favicon/core-page/masteries")}
+					artworkUrl={getAlbinaApiFullAddress("/data/masteries/icon")}
 					href="/maestrias"
 					title="Maestrias"
 					titleAlwaysOpen
 				/>
 				<StyledLinkCard
-					artworkUrl={getAlbinaApiFullAddress("/favicon/core-page/skills")}
+					artworkUrl={getAlbinaApiFullAddress("/data/skills/icon")}
 					href="/skills"
 					title="Skills"
 					titleAlwaysOpen
 				/>
 				<StyledLinkCard
-					artworkUrl={getAlbinaApiFullAddress("/favicon/core-page/spells")}
+					artworkUrl={getAlbinaApiFullAddress("/data/spells/icon")}
 					href="/spells"
 					title="Spells"
 					titleAlwaysOpen
 				/>
 				<StyledLinkCard
-					artworkUrl={getAlbinaApiFullAddress("/favicon/core-page/traits")}
+					artworkUrl={getAlbinaApiFullAddress("/data/traits/icon")}
 					href="/tracos"
 					title="Traços"
 					titleAlwaysOpen
 				/>
 				<StyledLinkCard
-					artworkUrl={getAlbinaApiFullAddress("/favicon/core-page/races")}
+					artworkUrl={getAlbinaApiFullAddress("/data/races/icon")}
 					href="/racas"
 					title="Raças"
 					titleAlwaysOpen
 				/>
 				<StyledLinkCard
-					artworkUrl={getAlbinaApiFullAddress("/favicon/core-page/bestiary")}
+					artworkUrl={getAlbinaApiFullAddress("/data/bestiary/icon")}
 					href="/bestiario"
 					title="Bestiário"
 					titleAlwaysOpen
 				/>
 				<StyledLinkCard
-					artworkUrl={getAlbinaApiFullAddress("/favicon/core-page/atlas")}
+					artworkUrl={getAlbinaApiFullAddress("/data/atlas/icon")}
 					href="/atlas"
 					title="Atlas"
 					titleAlwaysOpen
 				/>
 				<StyledLinkCard
-					artworkUrl={getAlbinaApiFullAddress("/favicon/core-page/users")}
+					artworkUrl={getAlbinaApiFullAddress("/data/users/icon")}
 					href="/users"
 					title="Usuários"
 					titleAlwaysOpen
 				/>
 				<StyledLinkCard
-					artworkUrl={getAlbinaApiFullAddress("/favicon/core-page/campaigns")}
+					artworkUrl={getAlbinaApiFullAddress("/data/campaigns/icon")}
 					href="/campanhas"
 					title="Campanhas"
 					titleAlwaysOpen
 				/>
 				<StyledLinkCard
-					artworkUrl={getAlbinaApiFullAddress("/favicon/core-page/codex")}
+					artworkUrl={getAlbinaApiFullAddress("/data/codex/icon")}
 					href="/codex"
 					title="Codex"
 					titleAlwaysOpen

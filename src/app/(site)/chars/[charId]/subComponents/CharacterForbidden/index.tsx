@@ -62,14 +62,14 @@ export function CharacterForbidden({
 					href={`/users/${owner.username}`}
 					title={owner.nickname}
 					artworkUrl={getAlbinaApiFullAddress(
-						`/users/${owner.username}/favicon`,
+						`/data/users/${owner.username}/icon`,
 					)}
 				/>
 			) : (
 				<StyledLinkCard
 					href={`/users`}
 					title={"Users"}
-					artworkUrl={getAlbinaApiFullAddress(`/favicon/users`)}
+					artworkUrl={getAlbinaApiFullAddress("/data/users/icon")}
 				/>
 			)}
 		</CharacterForbiddenContainer>

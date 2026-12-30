@@ -29,8 +29,8 @@ export default async function TraitsPageContent() {
 	return (
 		<GenericPageContainer
 			title="Todas as Traits"
-			icon={getAlbinaApiFullAddress("/favicon/core-page/traits")}
-			banner={getAlbinaApiFullAddress("/banner/core-page/traits")}>
+			icon={getAlbinaApiFullAddress("/data/traits/icon")}
+			banner={getAlbinaApiFullAddress("/data/traits/banner")}>
 			<SetAnchorNavigation anchors={anchorNavigationData} />
 
 			<TraitTypeDisplay

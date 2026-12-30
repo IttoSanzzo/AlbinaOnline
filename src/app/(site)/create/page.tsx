@@ -6,9 +6,9 @@ import { GenericPageContainer } from "@/components/(Design)";
 
 export const metadata: Metadata = assembleMetadata({
 	title: "Create",
-	icon: getAlbinaApiFullAddress("/favicon/create"),
+	icon: getAlbinaApiFullAddress("/data/create/icon"),
 	ogImage: {
-		url: getAlbinaApiFullAddress("/banner/create"),
+		url: getAlbinaApiFullAddress("/data/create/banner"),
 	},
 	route: "/create",
 });
@@ -17,8 +17,8 @@ export default function CreatePageServerShell() {
 	return (
 		<GenericPageContainer
 			title="Create"
-			icon={getAlbinaApiFullAddress("/favicon/create")}
-			banner={getAlbinaApiFullAddress("/banner/create")}>
+			icon={getAlbinaApiFullAddress("/data/create/icon")}
+			banner={getAlbinaApiFullAddress("/data/create/banner")}>
 			<PageContent />
 		</GenericPageContainer>
 	);

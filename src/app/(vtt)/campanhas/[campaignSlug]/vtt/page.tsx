@@ -28,9 +28,9 @@ export async function generateMetadata({
 	return assembleMetadata({
 		title: `VTT | ${data.title}`,
 		description: `VTT da campanha ${data.title}`,
-		icon: getAlbinaApiFullAddress("/favicon/core-page/vtt"),
+		icon: getAlbinaApiFullAddress("/data/vtt/icon"),
 		ogImage: {
-			url: getAlbinaApiFullAddress("/banner/core-page/vtt"),
+			url: getAlbinaApiFullAddress("/data/vtt/banner"),
 		},
 		route: `/campanhas/${campaignSlug}/vtt`,
 		userDefaultTitlePrefix: false,

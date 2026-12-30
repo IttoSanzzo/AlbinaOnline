@@ -31,7 +31,7 @@ function getSmartLink(smartSlice: string, key: number): ReactNode {
 			key={key}
 			title={title}
 			href={href}
-			icon={getAlbinaApiFullAddress(`/favicon${finalIconUrl}`)}
+			icon={getAlbinaApiFullAddress(`/data${finalIconUrl}/icon`)}
 			textMode={true}
 		/>
 	);

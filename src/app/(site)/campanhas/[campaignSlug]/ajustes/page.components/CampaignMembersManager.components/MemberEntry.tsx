@@ -68,7 +68,7 @@ export function MemberEntry({ campaign, member, isCurrent }: MemberEntryProps) {
 						<Image
 							src={
 								member.user.iconUrl ??
-								getAlbinaApiFullAddress(`/favicon/not-found`)
+								getAlbinaApiFullAddress("/default/not-found/icon")
 							}
 							alt=""
 							height={44}

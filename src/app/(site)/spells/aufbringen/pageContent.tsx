@@ -38,8 +38,8 @@ export default async function AufbringenPageContent() {
 	return (
 		<GenericPageContainer
 			title="Domínio Aufbringen"
-			icon={getAlbinaApiFullAddress("/favicon/spells/aufbringen")}
-			banner={getAlbinaApiFullAddress("/banner/spells/aufbringen")}>
+			icon={getAlbinaApiFullAddress("/data/spells/aufbringen/icon")}
+			banner={getAlbinaApiFullAddress("/data/spells/aufbringen/banner")}>
 			<SetAnchorNavigation anchors={anchorNavigationData} />
 
 			<SpellTypeDisplay

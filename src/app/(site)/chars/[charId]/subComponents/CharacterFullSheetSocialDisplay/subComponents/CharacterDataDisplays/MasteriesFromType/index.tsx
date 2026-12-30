@@ -79,7 +79,7 @@ function tableMasteryEntry(
 			title={mastery.mastery.name}
 			href={`/maestrias/${mastery.mastery.slug}`}
 			icon={getAlbinaApiFullAddress(
-				`/favicon/masteries/${mastery.mastery.slug}`,
+				`/data/masteries/${mastery.mastery.slug}/icon`,
 			)}
 		/>,
 		<UIBasics.Text

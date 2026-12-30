@@ -65,7 +65,7 @@ function tableParameterEntry(
 		<StyledLink
 			title={title}
 			href={"/"}
-			icon={getAlbinaApiFullAddress(`/favicon/default/misc/parameters/${key}`)}
+			icon={getAlbinaApiFullAddress(`/default/misc/parameters/${key}/icon`)}
 		/>,
 		<UIBasics.Text
 			textAlign="center"

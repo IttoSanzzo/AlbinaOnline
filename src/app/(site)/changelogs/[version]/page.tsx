@@ -22,9 +22,9 @@ export async function generateMetadata({
 	if (!page)
 		return assembleMetadata({
 			title: `Log ${version}`,
-			icon: getAlbinaApiFullAddress("/favicon/misc/changelog"),
+			icon: getAlbinaApiFullAddress("/data/changelogs/icon"),
 			ogImage: {
-				url: getAlbinaApiFullAddress("/banner/misc/changelog"),
+				url: getAlbinaApiFullAddress("/data/changelogs/banner"),
 			},
 			route: `/changelogs/${version}`,
 		});
@@ -32,11 +32,11 @@ export async function generateMetadata({
 		title: `Log ${getPageName(page)}`,
 		icon:
 			getNotionImage.Icon.PageObject(page) ??
-			getAlbinaApiFullAddress("/favicon/misc/changelog"),
+			getAlbinaApiFullAddress("/data/changelogs/icon"),
 		ogImage: {
 			url:
 				getNotionImage.Cover.PageObject(page) ??
-				getAlbinaApiFullAddress("/banner/misc/changelog"),
+				getAlbinaApiFullAddress("/data/changelogs/banner"),
 		},
 		route: `/changelogs/${version}`,
 	});

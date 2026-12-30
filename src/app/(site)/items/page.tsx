@@ -9,9 +9,9 @@ import { assembleMetadata } from "@/metadata/assembleMetadata";
 
 export const metadata: Metadata = assembleMetadata({
 	title: "Items",
-	icon: getAlbinaApiFullAddress("/favicon/core-page/items"),
+	icon: getAlbinaApiFullAddress("/data/items/icon"),
 	ogImage: {
-		url: getAlbinaApiFullAddress("/banner/core-page/items"),
+		url: getAlbinaApiFullAddress("/data/items/banner"),
 	},
 	route: "/items",
 });
@@ -43,8 +43,8 @@ export default async function ItemsPageServerShell() {
 	return (
 		<GenericPageContainer
 			title="Todos os Items"
-			icon={getAlbinaApiFullAddress("/favicon/core-page/items")}
-			banner={getAlbinaApiFullAddress("/banner/core-page/items")}>
+			icon={getAlbinaApiFullAddress("/data/items/icon")}
+			banner={getAlbinaApiFullAddress("/data/items/banner")}>
 			<SetAnchorNavigation anchors={anchorNavigationData} />
 			<PageContent items={ordenedItems} />
 		</GenericPageContainer>

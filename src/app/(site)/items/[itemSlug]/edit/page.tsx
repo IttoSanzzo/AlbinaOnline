@@ -6,9 +6,9 @@ import { redirect } from "next/navigation";
 
 export const metadata: Metadata = assembleMetadata({
 	title: "Edit Item",
-	icon: getAlbinaApiFullAddress("/favicon/items/slug/edit"),
+	icon: getAlbinaApiFullAddress("/data/misc/edit/icon"),
 	ogImage: {
-		url: getAlbinaApiFullAddress("/banner/core-page/items"),
+		url: getAlbinaApiFullAddress("/data/items/banner"),
 	},
 });
 

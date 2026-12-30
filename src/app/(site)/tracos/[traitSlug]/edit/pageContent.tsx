@@ -115,7 +115,7 @@ export function EditTraitPageContent({ trait }: EditTraitPageContentProps) {
 		{
 			href: "/tracos",
 			name: "Traços",
-			icon: getAlbinaApiFullAddress(`/favicon/traits`),
+			icon: getAlbinaApiFullAddress(`/data/traits/icon`),
 		},
 		{
 			href: `/tracos/${trait.slug}`,
@@ -135,10 +135,8 @@ export function EditTraitPageContent({ trait }: EditTraitPageContentProps) {
 			isEditable={true}
 			banner={trait.bannerUrl}
 			icon={trait.iconUrl}
-			iconChangeRoute={getAlbinaApiFullAddress(`/favicon/traits/${trait.slug}`)}
-			bannerChangeRoute={getAlbinaApiFullAddress(
-				`/banner/traits/${trait.slug}`,
-			)}
+			iconChangeRoute={trait.iconUrl}
+			bannerChangeRoute={trait.bannerUrl}
 			metadataTag={`trait-${trait.slug}`}
 			cacheTags={["/traits"]}
 			cachePaths={["/tracos"]}>

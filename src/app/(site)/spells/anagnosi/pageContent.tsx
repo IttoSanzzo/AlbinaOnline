@@ -38,8 +38,8 @@ export default async function AnagnosiPageContent() {
 	return (
 		<GenericPageContainer
 			title="Domínio Anagnosi"
-			icon={getAlbinaApiFullAddress("/favicon/spells/anagnosi")}
-			banner={getAlbinaApiFullAddress("/banner/spells/anagnosi")}>
+			icon={getAlbinaApiFullAddress("/data/spells/anagnosi/icon")}
+			banner={getAlbinaApiFullAddress("/data/spells/anagnosi/banner")}>
 			<SetAnchorNavigation anchors={anchorNavigationData} />
 
 			<SpellTypeDisplay

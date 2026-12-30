@@ -39,11 +39,9 @@ function TableAbilityScoreEntry(
 		<StyledLink
 			title={title}
 			href={
-				"https://albina.setsu.party/codex/from-id/27bb1b1c-8baa-8040-a46e-ec9674ff6e84?database=codex"
+				"https://albina.setsu.party/codex/by-id/27bb1b1c-8baa-8040-a46e-ec9674ff6e84?database=codex"
 			}
-			icon={getAlbinaApiFullAddress(
-				`/favicon/default/misc/ability-scores/${key}`,
-			)}
+			icon={getAlbinaApiFullAddress(`/default/misc/ability-scores/${key}/icon`)}
 		/>,
 		<HookedForm.NumberInput
 			inline

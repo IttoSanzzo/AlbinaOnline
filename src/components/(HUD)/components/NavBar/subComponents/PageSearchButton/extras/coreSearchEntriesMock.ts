@@ -2,10 +2,10 @@ import { Guid, LintIgnoredAny, SearchEntry } from "@/libs/stp@types";
 import { getAlbinaApiFullAddress } from "@/utils/AlbinaApi";
 
 function getCorePageIcon(route: string) {
-	return getAlbinaApiFullAddress(`/favicon/core-page/${route}`);
+	return getAlbinaApiFullAddress(`/data/${route}/icon`);
 }
 function getCorePageBanner(route: string) {
-	return getAlbinaApiFullAddress(`/banner/core-page/${route}`);
+	return getAlbinaApiFullAddress(`/data/${route}/banner`);
 }
 
 export const coreSearchEntriesMock: SearchEntry[] = [
@@ -16,8 +16,8 @@ export const coreSearchEntriesMock: SearchEntry[] = [
 		entity: "Core" as LintIgnoredAny,
 		type: "Unknown",
 		subType: "Unknown",
-		iconUrl: getAlbinaApiFullAddress(`/favicon/home`),
-		bannerUrl: getAlbinaApiFullAddress(`/banner/home`),
+		iconUrl: getAlbinaApiFullAddress(`/data/home/icon`),
+		bannerUrl: getAlbinaApiFullAddress(`/data/home/banner`),
 	},
 	{
 		id: "00000000-0000-0000-0000-000000000002" as Guid,
@@ -156,7 +156,7 @@ export const coreSearchEntriesMock: SearchEntry[] = [
 		entity: "Core" as LintIgnoredAny,
 		type: "Unknown",
 		subType: "Unknown",
-		iconUrl: getAlbinaApiFullAddress(`/favicon/default/configuration`),
-		bannerUrl: getAlbinaApiFullAddress(`/banner/default/configuration`),
+		iconUrl: getAlbinaApiFullAddress(`/default/configuration/icon`),
+		bannerUrl: getAlbinaApiFullAddress(`/default/configuration/banner`),
 	},
 ];

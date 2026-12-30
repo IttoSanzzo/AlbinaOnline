@@ -1,14 +1,8 @@
 import { Metadata } from "next";
 import { getAlbinaApiFullAddress } from "@/utils/AlbinaApi";
 import { capitalizeAll } from "@/utils/StringUtils";
-import {
-	fetchNotion,
-	getNotionImage,
-	// Notion
-} from "@/libs/stp@notion";
-// import { redirect } from "next/navigation";
+import { fetchNotion, getNotionImage } from "@/libs/stp@notion";
 import { PageObjectResponse } from "@notionhq/client";
-// import PageContent from "./pageContent";
 import { assembleMetadata } from "@/metadata/assembleMetadata";
 
 const getPageName = (page: PageObjectResponse) =>
@@ -27,9 +21,9 @@ export async function generateMetadata({
 	if (!page)
 		return assembleMetadata({
 			title: capitalizeAll(path[path.length - 1]),
-			icon: getAlbinaApiFullAddress("/favicon/misc/codex"),
+			icon: getAlbinaApiFullAddress("/data/codex/icon"),
 			ogImage: {
-				url: getAlbinaApiFullAddress("/banner/misc/codex"),
+				url: getAlbinaApiFullAddress("/data/codex/banner"),
 			},
 			route: `/codex${fullPath}`,
 		});
@@ -37,11 +31,11 @@ export async function generateMetadata({
 		title: getPageName(page),
 		icon:
 			getNotionImage.Icon.PageObject(page) ??
-			getAlbinaApiFullAddress("/favicon/misc/codex"),
+			getAlbinaApiFullAddress("/data/codex/icon"),
 		ogImage: {
 			url:
 				getNotionImage.Cover.PageObject(page) ??
-				getAlbinaApiFullAddress("/banner/misc/codex"),
+				getAlbinaApiFullAddress("/data/codex/banner"),
 		},
 		route: `/codex${fullPath}`,
 	});

@@ -8,8 +8,8 @@ export const metadataMap: Record<string, () => Promise<LintIgnoredAny>> = {
 	"/chars/[charId]": () => import("@/app/(site)/chars/[charId]/page"),
 	"/chars": () => import("@/app/(site)/chars/page"),
 	"/codex/[...path]": () => import("@/app/(site)/codex/[...path]/page"),
-	"/codex/from-id/[pageId]": () =>
-		import("@/app/(site)/codex/from-id/[pageId]/page"),
+	"/codex/by-id/[pageId]": () =>
+		import("@/app/(site)/codex/by-id/[pageId]/page"),
 	"/codex": () => import("@/app/(site)/codex/page"),
 	"/home": () => import("@/app/(site)/home/page"),
 	"/items/[itemSlug]/edit": () =>

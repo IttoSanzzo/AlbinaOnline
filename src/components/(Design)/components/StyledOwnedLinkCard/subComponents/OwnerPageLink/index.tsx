@@ -17,10 +17,10 @@ export default function OwnerPageLink({ ownerId }: OwnerPageLinkProps) {
 	async function handleClick() {
 		try {
 			const response = await fetch(
-				`${getAlbinaApiFullAddress()}/users/id/${ownerId}/username`,
+				getAlbinaApiFullAddress(`/users/by-id/${ownerId}/username`),
 				{
 					cache: "force-cache",
-				}
+				},
 			);
 			if (!response.ok) router.push("/not-found");
 			const data = await response.json();
@@ -33,7 +33,7 @@ export default function OwnerPageLink({ ownerId }: OwnerPageLinkProps) {
 	return (
 		<OwnerPageLinkButton onClick={handleClick}>
 			<Image
-				src={`${getAlbinaApiFullAddress()}/users/id/${ownerId}/favicon`}
+				src={getAlbinaApiFullAddress(`/data/users/by-id/${ownerId}/icon`)}
 				alt="Owner Avatar"
 				width={30}
 				height={30}

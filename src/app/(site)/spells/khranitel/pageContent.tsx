@@ -38,8 +38,8 @@ export default async function KhranitelPageContent() {
 	return (
 		<GenericPageContainer
 			title="Domínio Khranitel"
-			icon={getAlbinaApiFullAddress("/favicon/spells/khranitel")}
-			banner={getAlbinaApiFullAddress("/banner/spells/khranitel")}>
+			icon={getAlbinaApiFullAddress("/data/spells/khranitel/icon")}
+			banner={getAlbinaApiFullAddress("/data/spells/khranitel/banner")}>
 			<SetAnchorNavigation anchors={anchorNavigationData} />
 
 			<SpellTypeDisplay

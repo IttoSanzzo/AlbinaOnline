@@ -29,12 +29,12 @@ export default async function PageContent({
 		{
 			href: "/changelogs",
 			name: "Changelogs",
-			icon: getAlbinaApiFullAddress("/favicon/core-page/changelogs"),
+			icon: getAlbinaApiFullAddress("/data/changelogs/icon"),
 		},
 		{
 			href: `/changelogs/${versionName}`,
 			name: versionName,
-			icon: getAlbinaApiFullAddress("/favicon/core-page/changelogs"),
+			icon: getAlbinaApiFullAddress("/data/changelogs/icon"),
 		},
 	];
 

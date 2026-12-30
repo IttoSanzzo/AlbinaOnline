@@ -405,9 +405,7 @@ function TableAbilityScoreEntry(key: string, title: string, value: number) {
 		<StyledLink
 			title={title}
 			href={"/"}
-			icon={getAlbinaApiFullAddress(
-				`/favicon/default/misc/ability-scores/${key}`,
-			)}
+			icon={getAlbinaApiFullAddress(`/default/misc/ability-scores/${key}/icon`)}
 		/>,
 		<UIBasics.Text
 			display="block"

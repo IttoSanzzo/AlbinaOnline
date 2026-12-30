@@ -174,7 +174,7 @@ export function EditItemPageContent({ item }: EditItemPageContentProps) {
 		{
 			href: "/items",
 			name: "Items",
-			icon: getAlbinaApiFullAddress(`/favicon/items`),
+			icon: getAlbinaApiFullAddress(`/data/items/icon`),
 		},
 		{
 			href: `/items/${item.slug}`,
@@ -194,8 +194,8 @@ export function EditItemPageContent({ item }: EditItemPageContentProps) {
 			isEditable={true}
 			banner={item.bannerUrl}
 			icon={item.iconUrl}
-			iconChangeRoute={getAlbinaApiFullAddress(`/favicon/items/${item.slug}`)}
-			bannerChangeRoute={getAlbinaApiFullAddress(`/banner/items/${item.slug}`)}
+			iconChangeRoute={item.iconUrl}
+			bannerChangeRoute={item.bannerUrl}
 			metadataTag={`item-${item.slug}`}
 			cacheTags={["/items"]}
 			cachePaths={["/items"]}>

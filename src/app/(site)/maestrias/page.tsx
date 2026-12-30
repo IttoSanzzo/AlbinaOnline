@@ -10,9 +10,9 @@ import { assembleMetadata } from "@/metadata/assembleMetadata";
 
 export const metadata: Metadata = assembleMetadata({
 	title: "Maestrias",
-	icon: getAlbinaApiFullAddress("/favicon/core-page/masteries"),
+	icon: getAlbinaApiFullAddress("/data/masteries/icon"),
 	ogImage: {
-		url: getAlbinaApiFullAddress("/banner/core-page/masteries"),
+		url: getAlbinaApiFullAddress("/data/masteries/banner"),
 	},
 	route: "/maestrias",
 });
@@ -42,8 +42,8 @@ export default async function MasteriesPageServerShell() {
 	return (
 		<GenericPageContainer
 			title="Maestrias"
-			icon={getAlbinaApiFullAddress("/favicon/core-page/masteries")}
-			banner={getAlbinaApiFullAddress("/banner/core-page/masteries")}>
+			icon={getAlbinaApiFullAddress("/data/masteries/icon")}
+			banner={getAlbinaApiFullAddress("/data/masteries/banner")}>
 			<UIBasics.Divisor />
 			<SetAnchorNavigation anchors={anchorNavigationData} />
 			<PageContent masteries={masteries} />

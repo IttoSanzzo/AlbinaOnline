@@ -80,7 +80,7 @@ export default function SpellPropertiesDisplay({
 														key={spellDomain}
 														href={`/spells/${spellDomain.toLowerCase()}`}
 														icon={getAlbinaApiFullAddress(
-															`/favicon/spells/${spellDomain.toLowerCase()}`,
+															`/data/spells/${spellDomain.toLowerCase()}/icon`,
 														)}
 														title={spellDomain}
 														textMode

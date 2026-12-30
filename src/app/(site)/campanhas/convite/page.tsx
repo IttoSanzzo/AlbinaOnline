@@ -12,9 +12,9 @@ export async function generateMetadata({
 
 	return assembleMetadata({
 		title: "Convite de Campanha",
-		icon: getAlbinaApiFullAddress("/favicon/campaigns"),
+		icon: getAlbinaApiFullAddress("/data/campaigns/icon"),
 		ogImage: {
-			url: getAlbinaApiFullAddress("/banner/campaigns"),
+			url: getAlbinaApiFullAddress("/data/campaigns/banner"),
 		},
 		route: `/campanhas/convite${token ? `?token=${token}` : ""}`,
 	});

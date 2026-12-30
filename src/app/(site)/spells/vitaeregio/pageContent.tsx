@@ -38,8 +38,8 @@ export default async function VitaeregioPageContent() {
 	return (
 		<GenericPageContainer
 			title="Domínio Vitaeregio"
-			icon={getAlbinaApiFullAddress("/favicon/spells/vitaeregio")}
-			banner={getAlbinaApiFullAddress("/banner/spells/vitaeregio")}>
+			icon={getAlbinaApiFullAddress("/data/spells/vitaeregio/icon")}
+			banner={getAlbinaApiFullAddress("/data/spells/vitaeregio/banner")}>
 			<SetAnchorNavigation anchors={anchorNavigationData} />
 
 			<SpellTypeDisplay

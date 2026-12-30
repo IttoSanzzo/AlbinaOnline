@@ -35,7 +35,7 @@ function FormSpellDomainTablePair(name: string) {
 		<StyledLink
 			title={name}
 			href={`/spells/${lowercaseName}`}
-			icon={`${getAlbinaApiFullAddress()}/favicon/spells/${lowercaseName}`}
+			icon={getAlbinaApiFullAddress(`/data/spells/${lowercaseName}/icon`)}
 		/>,
 		<HookedForm.NumberInput
 			inline
@@ -52,7 +52,7 @@ export function CommonSpellDomainTablePair(name: string, level: number) {
 		<StyledLink
 			title={name}
 			href={`/spells/${lowercaseName}`}
-			icon={`${getAlbinaApiFullAddress()}/favicon/spells/${lowercaseName}`}
+			icon={getAlbinaApiFullAddress(`/data/spells/${lowercaseName}/icon`)}
 		/>,
 		<UIBasics.Text
 			textAlign="center"

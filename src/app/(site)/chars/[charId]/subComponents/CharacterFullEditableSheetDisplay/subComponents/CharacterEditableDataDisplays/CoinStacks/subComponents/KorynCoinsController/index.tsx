@@ -28,10 +28,7 @@ type FormData = z.infer<typeof schema>;
 
 function tableParameterEntry(key: keyof FormData, title: string) {
 	return [
-		<StyledFalseLink
-			title={title}
-			// icon={`${getAlbinaApiAddress()}/favicon/spells/${lowercaseName}`}
-		/>,
+		<StyledFalseLink title={title} />,
 		<HookedForm.NumberInput
 			inline
 			fieldName={key}

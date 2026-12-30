@@ -38,8 +38,8 @@ export default async function MigakuPageContent() {
 	return (
 		<GenericPageContainer
 			title="Domínio Migaku"
-			icon={getAlbinaApiFullAddress("/favicon/spells/migaku")}
-			banner={getAlbinaApiFullAddress("/banner/spells/migaku")}>
+			icon={getAlbinaApiFullAddress("/data/spells/migaku/icon")}
+			banner={getAlbinaApiFullAddress("/data/spells/migaku/banner")}>
 			<SetAnchorNavigation anchors={anchorNavigationData} />
 
 			<SpellTypeDisplay

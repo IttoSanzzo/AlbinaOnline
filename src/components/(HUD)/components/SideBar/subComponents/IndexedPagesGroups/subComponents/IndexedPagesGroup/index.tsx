@@ -45,7 +45,7 @@ export default function IndexedPagesGroup({
 							icon={
 								indexedPage.image != undefined
 									? indexedPage.image
-									: getAlbinaApiFullAddress(`/favicon/${indexedPage.link}`)
+									: getAlbinaApiFullAddress(`/data/${indexedPage.link}/icon`)
 							}
 						/>
 					))}

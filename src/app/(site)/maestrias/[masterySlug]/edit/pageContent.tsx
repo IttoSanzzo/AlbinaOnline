@@ -108,7 +108,7 @@ export function EditMasteryPageContent({
 		{
 			href: "/maestrias",
 			name: "Maestrias",
-			icon: getAlbinaApiFullAddress(`/favicon/masteries`),
+			icon: getAlbinaApiFullAddress(`/data/masteries/icon`),
 		},
 		{
 			href: `/maestrias/${mastery.slug}`,
@@ -128,12 +128,8 @@ export function EditMasteryPageContent({
 			isEditable={true}
 			banner={mastery.bannerUrl}
 			icon={mastery.iconUrl}
-			iconChangeRoute={getAlbinaApiFullAddress(
-				`/favicon/masteries/${mastery.slug}`,
-			)}
-			bannerChangeRoute={getAlbinaApiFullAddress(
-				`/banner/masteries/${mastery.slug}`,
-			)}
+			iconChangeRoute={getAlbinaApiFullAddress(mastery.iconUrl)}
+			bannerChangeRoute={getAlbinaApiFullAddress(mastery.bannerUrl)}
 			metadataTag={`mastery-${mastery.slug}`}
 			cacheTags={["/masteries"]}
 			cachePaths={["/maestrias"]}>

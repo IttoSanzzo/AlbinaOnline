@@ -16,9 +16,9 @@ export async function generateMetadata({
 	return assembleMetadata({
 		title: `Configurações`,
 		description: `Configurações`,
-		icon: getAlbinaApiFullAddress("/favicon/default/configuration"),
+		icon: getAlbinaApiFullAddress("/default/configuration/icon"),
 		ogImage: {
-			url: getAlbinaApiFullAddress("/favicon/default/configuration"),
+			url: getAlbinaApiFullAddress("/default/configuration/banner"),
 		},
 		route: `/users/${username}/configuracoes`,
 	});

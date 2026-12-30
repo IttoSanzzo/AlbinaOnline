@@ -30,7 +30,7 @@ export function MasteryLinkWithDeletion({
 			title={mastery.mastery.name}
 			href={`/maestrias/${mastery.mastery.slug}`}
 			icon={getAlbinaApiFullAddress(
-				`/favicon/masteries/${mastery.mastery.slug}`,
+				`/data/masteries/${mastery.mastery.slug}/icon`,
 			)}
 			buttonIcon={{ name: "Trash", color: "red" }}
 			onClick={async () => {

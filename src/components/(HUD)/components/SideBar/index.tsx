@@ -45,7 +45,7 @@ export async function SideBar() {
 						style={{ color: StandartTextColor.gray }}>
 						<div>
 							<Image
-								src={getAlbinaApiFullAddress("/favicon/misc/changelog")}
+								src={getAlbinaApiFullAddress("/data/misc/changelog/icon")}
 								alt=""
 								width={18}
 								height={18}

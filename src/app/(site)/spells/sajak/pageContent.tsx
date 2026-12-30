@@ -38,8 +38,8 @@ export default async function SajakPageContent() {
 	return (
 		<GenericPageContainer
 			title="Domínio Sajak"
-			icon={getAlbinaApiFullAddress("/favicon/spells/sajak")}
-			banner={getAlbinaApiFullAddress("/banner/spells/sajak")}>
+			icon={getAlbinaApiFullAddress("/data/spells/sajak/icon")}
+			banner={getAlbinaApiFullAddress("/data/spells/sajak/banner")}>
 			<SetAnchorNavigation anchors={anchorNavigationData} />
 
 			<SpellTypeDisplay

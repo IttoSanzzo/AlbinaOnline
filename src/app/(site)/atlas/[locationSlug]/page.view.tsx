@@ -75,7 +75,7 @@ export default async function LocationPageView({
 						title={WorldPlaneName[locationData.worldPlane]}
 						href={`/atlas/${locationData.worldPlane}`}
 						icon={getAlbinaApiFullAddress(
-							`/favicon/atlas/${toSlug(locationData.worldPlane)}`,
+							`/data/atlas/${toSlug(locationData.worldPlane)}/icon`,
 						)}
 					/>
 					{" _ "}

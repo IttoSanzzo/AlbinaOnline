@@ -39,7 +39,7 @@ export default function UserConfigurationUserPageContent({
 		{
 			href: "/users",
 			name: "Users",
-			icon: getAlbinaApiFullAddress("/favicon/users"),
+			icon: getAlbinaApiFullAddress("/data/users/icon"),
 		},
 		{
 			href: `/users/${username}`,
@@ -49,15 +49,15 @@ export default function UserConfigurationUserPageContent({
 		{
 			href: "#",
 			name: "Configurações",
-			icon: getAlbinaApiFullAddress("/favicon/default/configuration"),
+			icon: getAlbinaApiFullAddress("/default/configuration/icon"),
 		},
 	];
 
 	return (
 		<GenericPageContainer
 			title={"Configurações"}
-			banner={getAlbinaApiFullAddress("/banner/default/configuration")}
-			icon={getAlbinaApiFullAddress("/favicon/default/configuration")}
+			banner={getAlbinaApiFullAddress("/default/configuration/icon")}
+			icon={getAlbinaApiFullAddress("/default/configuration/banner")}
 			subTitle={<UIBasics.Text textColor="gray">{user.nickname}</UIBasics.Text>}
 			subTitle2={<UIBasics.Text textColor="darkGray">{user.id}</UIBasics.Text>}>
 			<SetBreadcrumbs breadcrumbs={breadcrumbs} />

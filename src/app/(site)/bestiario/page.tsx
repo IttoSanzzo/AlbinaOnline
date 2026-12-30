@@ -8,9 +8,9 @@ import { CreatureData } from "@/libs/stp@types";
 
 export const metadata: Metadata = assembleMetadata({
 	title: "Bestiário",
-	icon: getAlbinaApiFullAddress("/favicon/core-page/bestiary"),
+	icon: getAlbinaApiFullAddress("/data/bestiary/icon"),
 	ogImage: {
-		url: getAlbinaApiFullAddress("/banner/core-page/bestiary"),
+		url: getAlbinaApiFullAddress("/data/bestiary/banner"),
 	},
 	route: "/bestiario",
 });
@@ -26,8 +26,8 @@ export default async function BestiaryPage() {
 	return (
 		<GenericPageContainer
 			title="Bestiário"
-			icon={getAlbinaApiFullAddress("/favicon/core-page/bestiary")}
-			banner={getAlbinaApiFullAddress("/banner/core-page/bestiary")}>
+			icon={getAlbinaApiFullAddress("/data/bestiary/icon")}
+			banner={getAlbinaApiFullAddress("/data/bestiary/banner")}>
 			<SetAnchorNavigation anchors={anchorNavigationData} />
 			<PageView entities={entities} />
 		</GenericPageContainer>

@@ -158,7 +158,7 @@ export function EditRacePageContent({ race }: EditRacePageContentProps) {
 		{
 			href: "/racas",
 			name: "Raças",
-			icon: getAlbinaApiFullAddress(`/favicon/races`),
+			icon: getAlbinaApiFullAddress(`/data/races/icon`),
 		},
 		{
 			href: `/racas/${race.slug}`,
@@ -176,10 +176,10 @@ export function EditRacePageContent({ race }: EditRacePageContentProps) {
 		<GenericPageContainer
 			title="EDIT"
 			isEditable={true}
-			banner={race.bannerUrl}
 			icon={race.iconUrl}
-			iconChangeRoute={getAlbinaApiFullAddress(`/favicon/races/${race.slug}`)}
-			bannerChangeRoute={getAlbinaApiFullAddress(`/banner/races/${race.slug}`)}
+			banner={race.bannerUrl}
+			iconChangeRoute={race.iconUrl}
+			bannerChangeRoute={race.bannerUrl}
 			metadataTag={`race-${race.slug}`}
 			cacheTags={["/races"]}
 			cachePaths={["/racas"]}>

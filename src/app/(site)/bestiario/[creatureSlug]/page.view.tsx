@@ -87,7 +87,7 @@ export default async function CreaturePageView({
 					<StyledLink
 						title={CreatureSubTypeName[creatureData.subType]}
 						href={`/bestiario#${creatureData.subType}`}
-						icon={getAlbinaApiFullAddress("/favicon/core-page/bestiary")}
+						icon={getAlbinaApiFullAddress("/data/bestiary/icon")}
 					/>
 					{" _ "}
 					<StyledFalseLink

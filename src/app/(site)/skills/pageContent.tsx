@@ -26,8 +26,8 @@ export default async function SkillsPageContent() {
 	return (
 		<GenericPageContainer
 			title="Todas as Skills"
-			icon={getAlbinaApiFullAddress("/favicon/core-page/skills")}
-			banner={getAlbinaApiFullAddress("/banner/core-page/skills")}>
+			icon={getAlbinaApiFullAddress("/data/skills/icon")}
+			banner={getAlbinaApiFullAddress("/data/skills/banner")}>
 			<SetAnchorNavigation anchors={anchorNavigationData} />
 
 			<SkillTypeDisplay

@@ -8,9 +8,9 @@ import { PageContextMenu } from "./page.infra/PageContextMenu";
 
 export const metadata: Metadata = assembleMetadata({
 	title: "Campanhas",
-	icon: getAlbinaApiFullAddress("/favicon/campaigns"),
+	icon: getAlbinaApiFullAddress("/data/campaigns/icon"),
 	ogImage: {
-		url: getAlbinaApiFullAddress("/banner/campaigns"),
+		url: getAlbinaApiFullAddress("/data/campaigns/banner"),
 	},
 	route: "/campanhas",
 });
@@ -19,8 +19,8 @@ export default async function CampaignsPage() {
 	return (
 		<GenericPageContainer
 			title="Campanhas"
-			icon={getAlbinaApiFullAddress("/favicon/campaigns")}
-			banner={getAlbinaApiFullAddress("/banner/campaigns")}>
+			icon={getAlbinaApiFullAddress("/data/campaigns/icon")}
+			banner={getAlbinaApiFullAddress("/data/campaigns/banner")}>
 			<SetNavBarModules contextMenuButton={PageContextMenu} />
 			<PageView />
 		</GenericPageContainer>

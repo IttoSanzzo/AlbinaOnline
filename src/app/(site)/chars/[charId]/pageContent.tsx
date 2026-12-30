@@ -92,7 +92,7 @@ export default function CharPageContent({ characterId }: CharPageContentProps) {
 		{
 			href: "/chars",
 			name: "Chars",
-			icon: `${getAlbinaApiFullAddress()}/favicon/chars`,
+			icon: getAlbinaApiFullAddress("/data/chars/icon"),
 		},
 		{
 			href: "#",
@@ -117,12 +117,8 @@ export default function CharPageContent({ characterId }: CharPageContentProps) {
 					isEditable={accessLevel >= AccessLevel.Edit}
 				/>
 			}
-			bannerChangeRoute={getAlbinaApiFullAddress(
-				`/chars/${characterData.id}/banner`,
-			)}
-			iconChangeRoute={getAlbinaApiFullAddress(
-				`/chars/${characterData.id}/favicon`,
-			)}
+			iconChangeRoute={characterData.iconUrl}
+			bannerChangeRoute={characterData.bannerUrl}
 			titleChangeRoute={getAlbinaApiFullAddress(
 				`/chars/${characterData.id}/name`,
 			)}

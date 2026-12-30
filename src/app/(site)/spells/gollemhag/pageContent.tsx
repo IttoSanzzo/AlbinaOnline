@@ -38,8 +38,8 @@ export default async function GollemhagPageContent() {
 	return (
 		<GenericPageContainer
 			title="Domínio Gollemhag"
-			icon={getAlbinaApiFullAddress("/favicon/spells/gollemhag")}
-			banner={getAlbinaApiFullAddress("/banner/spells/gollemhag")}>
+			icon={getAlbinaApiFullAddress("/data/spells/gollemhag/icon")}
+			banner={getAlbinaApiFullAddress("/data/spells/gollemhag/banner")}>
 			<SetAnchorNavigation anchors={anchorNavigationData} />
 
 			<SpellTypeDisplay

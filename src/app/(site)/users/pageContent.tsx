@@ -111,7 +111,7 @@ export default function UsersPageContent() {
 										href={`/users/${user.username}`}
 										title={user.nickname}
 										artworkUrl={getAlbinaApiFullAddress(
-											`/users/${user.username}/favicon`,
+											`/data/users/${user.username}/icon`,
 										)}
 										layout="rectangle"
 										borderColor="red"
@@ -139,7 +139,7 @@ export default function UsersPageContent() {
 									href={`/users/${user.username}`}
 									title={user.nickname}
 									artworkUrl={getAlbinaApiFullAddress(
-										`/users/${user.username}/favicon`,
+										`/data/users/${user.username}/icon`,
 									)}
 									layout="rectangle"
 									borderColor={
@@ -180,7 +180,7 @@ export default function UsersPageContent() {
 										href={`/users/${user.username}`}
 										title={user.nickname}
 										artworkUrl={getAlbinaApiFullAddress(
-											`/users/${user.username}/favicon`,
+											`/data/users/${user.username}/icon`,
 										)}
 										layout="rectangle"
 										titleColor="yellow"

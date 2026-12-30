@@ -30,9 +30,9 @@ export async function generateMetadata({
 	if (!page)
 		return assembleMetadata({
 			title: capitalizeAll(path[path.length - 1]),
-			icon: getAlbinaApiFullAddress("/favicon/misc/codex"),
+			icon: getAlbinaApiFullAddress("/data/codex/icon"),
 			ogImage: {
-				url: getAlbinaApiFullAddress("/banner/misc/codex"),
+				url: getAlbinaApiFullAddress("/data/codex/banner"),
 			},
 			route: `/codex${fullPath}`,
 		});
@@ -40,11 +40,11 @@ export async function generateMetadata({
 		title: getPageName(page),
 		icon:
 			getNotionImage.Icon.PageObject(page) ??
-			getAlbinaApiFullAddress("/favicon/misc/codex"),
+			getAlbinaApiFullAddress("/data/codex/icon"),
 		ogImage: {
 			url:
 				getNotionImage.Cover.PageObject(page) ??
-				getAlbinaApiFullAddress("/banner/misc/codex"),
+				getAlbinaApiFullAddress("/data/codex/banner"),
 		},
 		route: `/codex${fullPath}`,
 	});

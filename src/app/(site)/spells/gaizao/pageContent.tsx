@@ -38,8 +38,8 @@ export default async function GaizaoPageContent() {
 	return (
 		<GenericPageContainer
 			title="Domínio Gaizao"
-			icon={getAlbinaApiFullAddress("/favicon/spells/gaizao")}
-			banner={getAlbinaApiFullAddress("/banner/spells/gaizao")}>
+			icon={getAlbinaApiFullAddress("/data/spells/gaizao/icon")}
+			banner={getAlbinaApiFullAddress("/data/spells/gaizao/banner")}>
 			<SetAnchorNavigation anchors={anchorNavigationData} />
 
 			<SpellTypeDisplay

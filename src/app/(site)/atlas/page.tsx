@@ -8,9 +8,9 @@ import { GridMapsModal } from "./page.components/GridMapsModal";
 
 export const metadata: Metadata = assembleMetadata({
 	title: "Atlas",
-	icon: getAlbinaApiFullAddress("/favicon/core-page/atlas"),
+	icon: getAlbinaApiFullAddress("/data/atlas/icon"),
 	ogImage: {
-		url: getAlbinaApiFullAddress("/banner/core-page/atlas"),
+		url: getAlbinaApiFullAddress("/data/atlas/banner"),
 	},
 	route: "/atlas",
 });
@@ -21,9 +21,8 @@ export default async function ItemsPageServerShell() {
 	return (
 		<GenericPageContainer
 			title="Todas as Localizações"
-			icon={getAlbinaApiFullAddress("/favicon/core-page/atlas")}
-			banner={getAlbinaApiFullAddress("/banner/core-page/atlas")}>
-			{/* <SetAnchorNavigation anchors={anchorNavigationData} /> */}
+			icon={getAlbinaApiFullAddress("/data/atlas/icon")}
+			banner={getAlbinaApiFullAddress("/data/atlas/banner")}>
 			<SetAnchorNavigation anchors={[]} />
 			<PageView />
 			<GridMapsModal isInVtt={false} />

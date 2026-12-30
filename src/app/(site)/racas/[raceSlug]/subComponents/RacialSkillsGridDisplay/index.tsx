@@ -13,14 +13,14 @@ export async function RacialSkillLink({ skillSlug }: RacialSkillLinkProps) {
 		{
 			method: "GET",
 			cache: getCacheMode(),
-		}
+		},
 	);
 	if (!response.ok) {
 		return (
 			<StyledLink
 				href={`/skills/${skillSlug}`}
 				title={`FAILED: ${skillSlug}`}
-				icon={getAlbinaApiFullAddress(`/favicon/not-found`)}
+				icon={getAlbinaApiFullAddress("/default/not-found/icon")}
 			/>
 		);
 	}

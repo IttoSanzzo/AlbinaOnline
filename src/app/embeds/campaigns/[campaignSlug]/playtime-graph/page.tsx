@@ -15,9 +15,9 @@ export async function generateMetadata({
 	return assembleMetadata({
 		title: "Playtime Graph",
 		description: `${campaignSlug}'s Playtime Graph`,
-		icon: getAlbinaApiFullAddress(`/favicon/campaigns/${campaignSlug}`),
+		icon: getAlbinaApiFullAddress(`/data/campaigns/${campaignSlug}/icon`),
 		ogImage: {
-			url: getAlbinaApiFullAddress(`/banner/campaigns/${campaignSlug}`),
+			url: getAlbinaApiFullAddress(`/data/campaigns/${campaignSlug}/banner`),
 		},
 		route: `/embeds/campaigns/${campaignSlug}/playtime-graph`,
 	});

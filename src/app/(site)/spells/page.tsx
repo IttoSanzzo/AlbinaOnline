@@ -11,9 +11,9 @@ import { normalizeDiacriticText } from "@/utils/StringUtils";
 
 export const metadata: Metadata = assembleMetadata({
 	title: "Spells",
-	icon: getAlbinaApiFullAddress("/favicon/core-page/spells"),
+	icon: getAlbinaApiFullAddress("/data/spells/icon"),
 	ogImage: {
-		url: getAlbinaApiFullAddress("/banner/core-page/spells"),
+		url: getAlbinaApiFullAddress("/data/spells/banner"),
 	},
 	route: "/spells",
 });
@@ -50,8 +50,8 @@ export default async function SpellsPageServerShell() {
 	return (
 		<GenericPageContainer
 			title="Todas os Spells"
-			icon={getAlbinaApiFullAddress("/favicon/core-page/spells")}
-			banner={getAlbinaApiFullAddress("/banner/core-page/spells")}>
+			icon={getAlbinaApiFullAddress("/data/spells/icon")}
+			banner={getAlbinaApiFullAddress("/data/spells/banner")}>
 			<SetAnchorNavigation anchors={anchorNavigationData} />
 			<PageContent spells={allSpells} />
 		</GenericPageContainer>

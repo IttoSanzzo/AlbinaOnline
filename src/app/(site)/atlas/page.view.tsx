@@ -16,7 +16,7 @@ export async function PageView() {
 				direction="row"
 				backgroundColor="darkGray">
 				<StyledLinkCard
-					artworkUrl={getAlbinaApiFullAddress("/favicon/atlas/orvanis")}
+					artworkUrl={getAlbinaApiFullAddress("/data/atlas/orvanis/icon")}
 					href="/atlas/orvanis"
 					title="Orvanis"
 					titleAlwaysOpen

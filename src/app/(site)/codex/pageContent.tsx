@@ -31,7 +31,7 @@ export default async function PageContent({
 			<NotionXRenderer.Default
 				recordMap={recordMap}
 				targetDatabase="codex"
-				targetRoot="/codex/from-id"
+				targetRoot="/codex/by-id"
 				plugins={{
 					Collection: false,
 				}}

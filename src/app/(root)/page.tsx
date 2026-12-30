@@ -44,14 +44,14 @@ export default function RootPage() {
 	return (
 		<GenericPageContainer
 			title="Albina Online"
-			icon={getAlbinaApiFullAddress("/favicon/home")}
-			banner={getAlbinaApiFullAddress("/banner/root")}>
+			icon={getAlbinaApiFullAddress("/data/home/icon")}
+			banner={getAlbinaApiFullAddress("/data/root/banner")}>
 			<UIBasics.Box
 				alignItems="center"
 				withoutBorder>
 				<StyledLinkCard
 					href={"/login"}
-					artworkUrl={getAlbinaApiFullAddress("/favicon/default/configuration")}
+					artworkUrl={getAlbinaApiFullAddress("/default/configuration/icon")}
 					size={200}
 					title="Login"
 					titleAlwaysOpen

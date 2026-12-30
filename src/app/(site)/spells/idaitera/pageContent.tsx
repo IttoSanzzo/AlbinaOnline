@@ -38,8 +38,8 @@ export default async function IdaiteraPageContent() {
 	return (
 		<GenericPageContainer
 			title="Domínio Idaitera"
-			icon={getAlbinaApiFullAddress("/favicon/spells/idaitera")}
-			banner={getAlbinaApiFullAddress("/banner/spells/idaitera")}>
+			icon={getAlbinaApiFullAddress("/data/spells/idaitera/icon")}
+			banner={getAlbinaApiFullAddress("/data/spells/idaitera/banner")}>
 			<SetAnchorNavigation anchors={anchorNavigationData} />
 
 			<SpellTypeDisplay

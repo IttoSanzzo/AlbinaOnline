@@ -13,14 +13,14 @@ export async function RacialTraitLink({ traitSlug }: RacialTraitLinkProps) {
 		{
 			method: "GET",
 			cache: getCacheMode(),
-		}
+		},
 	);
 	if (!response.ok) {
 		return (
 			<StyledLink
 				href={`/tracos/${traitSlug}`}
 				title={`FAILED: ${traitSlug}`}
-				icon={getAlbinaApiFullAddress(`/favicon/not-found`)}
+				icon={getAlbinaApiFullAddress("/default/not-found")}
 			/>
 		);
 	}

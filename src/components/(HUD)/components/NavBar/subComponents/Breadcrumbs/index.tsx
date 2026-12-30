@@ -9,6 +9,7 @@ import { useEffect, useMemo } from "react";
 import { newStyledElement } from "@setsu-tp/styled-components";
 import styles from "./styles.module.css";
 import { useNavigationHistory } from "@/libs/stp@hooks/hooks/useNavigationHistory";
+import { StyledFalseLink } from "@/components/(Design)/components/StyledFalseLink";
 
 const BreadcrumbContainer = newStyledElement.div(styles.breadcrumbContainer);
 const BreadcrumbSlash = newStyledElement.span(styles.breadcrumbSlash);
@@ -46,7 +47,7 @@ export function Breadcrumbs() {
 				name: capitalizeTitle(segments[i].replace(/[-]+/g, " ")),
 				href: allLinks[i],
 				icon: getAlbinaApiFullAddress(
-					`/favicon/${linkSegments.slice(0, i + 1).join("/")}`,
+					`/data/${linkSegments.slice(0, i + 1).join("/")}/icon`,
 				),
 			};
 		});
@@ -63,7 +64,7 @@ export function Breadcrumbs() {
 			const lastCrumb = crumbs[crumbs.length - 1];
 			addHistoryEntry({
 				name: lastCrumb.name,
-				icon: lastCrumb.icon ?? getAlbinaApiFullAddress("/favicon/home"),
+				icon: lastCrumb.icon ?? getAlbinaApiFullAddress("/data/home/icon"),
 				url: url,
 			});
 		} catch {
@@ -79,10 +80,8 @@ export function Breadcrumbs() {
 			{crumbs.map((breadcrumb, index) => (
 				<span key={breadcrumb.href}>
 					{index == crumbs.length - 1 ? (
-						<StyledLink
+						<StyledFalseLink
 							textMode
-							usePreview={false}
-							href="#"
 							title={breadcrumb.name}
 							icon={breadcrumb.icon}
 						/>

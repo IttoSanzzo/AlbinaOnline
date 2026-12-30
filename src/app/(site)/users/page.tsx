@@ -6,9 +6,9 @@ import { assembleMetadata } from "@/metadata/assembleMetadata";
 
 export const metadata: Metadata = assembleMetadata({
 	title: "Usuários",
-	icon: getAlbinaApiFullAddress("/favicon/core-page/users"),
+	icon: getAlbinaApiFullAddress("/data/users/icon"),
 	ogImage: {
-		url: getAlbinaApiFullAddress("/banner/core-page/users"),
+		url: getAlbinaApiFullAddress("/data/users/banner"),
 	},
 	route: "/users",
 });
@@ -17,8 +17,8 @@ export default function CharsPageServerShell() {
 	return (
 		<GenericPageContainer
 			title="Todos os Usuários"
-			icon={getAlbinaApiFullAddress("/favicon/core-page/users")}
-			banner={getAlbinaApiFullAddress("/banner/core-page/users")}>
+			icon={getAlbinaApiFullAddress("/data/users/icon")}
+			banner={getAlbinaApiFullAddress("/data/users/banner")}>
 			<UsersPageContent />
 		</GenericPageContainer>
 	);

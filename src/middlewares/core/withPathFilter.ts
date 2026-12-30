@@ -3,7 +3,7 @@ import { NextFetchEvent, NextRequest } from "next/server";
 
 export function applyIfPathMatches(
 	paths: string[] | ((pathname: string) => boolean),
-	middleware: MiddlewareFactory
+	middleware: MiddlewareFactory,
 ): MiddlewareFactory {
 	return (next) => {
 		const wrapped = middleware(next);
@@ -17,11 +17,11 @@ export function applyIfPathMatches(
 			if (
 				pathname.startsWith("/_next") ||
 				pathname.startsWith("/api") ||
-				pathname.startsWith("/favicon") ||
+				pathname.endsWith("/icon") ||
+				pathname.endsWith("/banner") ||
 				pathname.match(/\.(png|jpg|jpeg|gif|webp|svg|ico|woff|woff2|ttf|otf)$/)
-			) {
+			)
 				return next(req, event);
-			}
 
 			const matches =
 				!!pathname &&

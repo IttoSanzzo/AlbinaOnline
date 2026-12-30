@@ -281,7 +281,7 @@ export default function EditPageView({ creature }: EditPageViewProps) {
 		{
 			href: "/bestiario",
 			name: "Bestiario",
-			icon: getAlbinaApiFullAddress(`/favicon/bestiary`),
+			icon: getAlbinaApiFullAddress(`/data/bestiary/icon`),
 		},
 		{
 			href: `/bestiario/${creature.slug}`,
@@ -301,12 +301,8 @@ export default function EditPageView({ creature }: EditPageViewProps) {
 			isEditable={true}
 			banner={creature.bannerUrl}
 			icon={creature.iconUrl}
-			iconChangeRoute={getAlbinaApiFullAddress(
-				`/favicon/bestiary/${creature.slug}`,
-			)}
-			bannerChangeRoute={getAlbinaApiFullAddress(
-				`/banner/bestiary/${creature.slug}`,
-			)}
+			iconChangeRoute={getAlbinaApiFullAddress(creature.iconUrl)}
+			bannerChangeRoute={getAlbinaApiFullAddress(creature.bannerUrl)}
 			metadataTag={`bestiary-${creature.slug}`}
 			cacheTags={["/bestiary"]}
 			cachePaths={["/bestiary"]}

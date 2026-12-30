@@ -5,9 +5,9 @@ import { assembleMetadata } from "@/metadata/assembleMetadata";
 
 export const metadata: Metadata = assembleMetadata({
 	title: "Vitaeregio",
-	icon: getAlbinaApiFullAddress("/favicon/spells/vitaeregio"),
+	icon: getAlbinaApiFullAddress("/data/spells/vitaeregio/icon"),
 	ogImage: {
-		url: getAlbinaApiFullAddress("/banner/spells/vitaeregio"),
+		url: getAlbinaApiFullAddress("/data/spells/vitaeregio/banner"),
 	},
 	route: "/spells/vitaeregio",
 });

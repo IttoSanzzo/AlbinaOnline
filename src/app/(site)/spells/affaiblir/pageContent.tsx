@@ -38,8 +38,8 @@ export default async function AffaiblirPageContent() {
 	return (
 		<GenericPageContainer
 			title="Domínio Affaiblir"
-			icon={getAlbinaApiFullAddress("/favicon/spells/affaiblir")}
-			banner={getAlbinaApiFullAddress("/banner/spells/affaiblir")}>
+			icon={getAlbinaApiFullAddress("/data/spells/affaiblir/icon")}
+			banner={getAlbinaApiFullAddress("/data/spells/affaiblir/banner")}>
 			<SetAnchorNavigation anchors={anchorNavigationData} />
 
 			<SpellTypeDisplay

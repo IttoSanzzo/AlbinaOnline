@@ -74,7 +74,7 @@ export default function PageContent() {
 					options={createTypeProps.map((createType) => ({
 						name: createType.name,
 						value: createType.value,
-						icon: getAlbinaApiFullAddress(`/favicon/${createType.value}`),
+						icon: getAlbinaApiFullAddress(`/data/${createType.value}/icon`),
 					}))}
 				/>
 			</HookedForm.Form>

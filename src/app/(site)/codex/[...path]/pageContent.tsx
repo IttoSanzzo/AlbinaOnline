@@ -42,7 +42,7 @@ export default async function PageContent({
 					return {
 						href: `/codex${href}`,
 						name: capitalizeAll(pathSlug),
-						icon: getAlbinaApiFullAddress("/favicon/misc/codex"),
+						icon: getAlbinaApiFullAddress("/data/codex/icon"),
 					};
 				return {
 					href: `/codex${href}`,
@@ -55,7 +55,7 @@ export default async function PageContent({
 		{
 			href: "/codex",
 			name: "Codex",
-			icon: getAlbinaApiFullAddress("/favicon/core-page/codex"),
+			icon: getAlbinaApiFullAddress("/data/codex/icon"),
 		},
 		...fillerBreadcrumbs,
 		{
@@ -76,7 +76,7 @@ export default async function PageContent({
 			<NotionXRenderer.Default
 				recordMap={recordMap}
 				targetDatabase="codex"
-				targetRoot="/codex/from-id"
+				targetRoot="/codex/by-id"
 				plugins={{
 					Collection: false,
 				}}

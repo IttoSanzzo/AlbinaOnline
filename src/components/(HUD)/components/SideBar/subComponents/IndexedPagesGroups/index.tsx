@@ -35,48 +35,74 @@ const CoreHubPageGroup = (
 		groupName="Core Hub"
 		defaultOpenState={true}
 		indexedPages={[
-			{ name: "Chars", link: "/chars" },
-			{ name: "Items", link: "/items" },
+			{
+				name: "Chars",
+				link: "/chars",
+				image: getAlbinaApiFullAddress(`/data/chars/icon`),
+			},
+			{
+				name: "Items",
+				link: "/items",
+				image: getAlbinaApiFullAddress(`/data/items/icon`),
+			},
 			{
 				name: "Maestrias",
 				link: "/maestrias",
-				image: getAlbinaApiFullAddress(`/favicon/masteries`),
+				image: getAlbinaApiFullAddress(`/data/masteries/icon`),
 			},
-			{ name: "Skills", link: "/skills" },
-			{ name: "Spells", link: "/spells" },
+			{
+				name: "Skills",
+				link: "/skills",
+				image: getAlbinaApiFullAddress(`/data/skills/icon`),
+			},
+			{
+				name: "Spells",
+				link: "/spells",
+				image: getAlbinaApiFullAddress(`/data/spells/icon`),
+			},
 			{
 				name: "Traços",
 				link: "/tracos",
-				image: getAlbinaApiFullAddress(`/favicon/traits`),
+				image: getAlbinaApiFullAddress(`/data/traits/icon`),
 			},
 			{
 				name: "Raças",
 				link: "/racas",
-				image: getAlbinaApiFullAddress(`/favicon/races`),
+				image: getAlbinaApiFullAddress(`/data/races/icon`),
 			},
 			{
 				name: "Bestiário",
 				link: "/bestiario",
-				image: getAlbinaApiFullAddress(`/favicon/bestiary`),
+				image: getAlbinaApiFullAddress(`/data/bestiary/icon`),
 			},
 			{
 				name: "Atlas",
 				link: "/atlas",
-				image: getAlbinaApiFullAddress(`/favicon/atlas`),
+				image: getAlbinaApiFullAddress(`/data/atlas/icon`),
 			},
 			{
 				name: "Usuários",
 				link: "/users",
-				image: getAlbinaApiFullAddress(`/favicon/users`),
+				image: getAlbinaApiFullAddress(`/data/users/icon`),
 			},
 			{
 				name: "Campanhas",
 				link: "/campanhas",
-				image: getAlbinaApiFullAddress(`/favicon/campaigns`),
+				image: getAlbinaApiFullAddress(`/data/campaigns/icon`),
 			},
-			{ name: "Codex", link: "/codex" },
+			{
+				name: "Codex",
+				link: "/codex",
+				image: getAlbinaApiFullAddress(`/data/codex/icon`),
+			},
 			...(process.env.NODE_ENV === "development"
-				? [{ name: "Sandbox", link: "/sandbox" }]
+				? [
+						{
+							name: "Sandbox",
+							link: "/sandbox",
+							image: getAlbinaApiFullAddress(`/data/sandbox/icon`),
+						},
+					]
 				: []),
 		]}
 	/>

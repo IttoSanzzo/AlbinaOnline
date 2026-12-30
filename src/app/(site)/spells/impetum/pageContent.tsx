@@ -38,8 +38,8 @@ export default async function ImpetumPageContent() {
 	return (
 		<GenericPageContainer
 			title="Domínio Impetum"
-			icon={getAlbinaApiFullAddress("/favicon/spells/impetum")}
-			banner={getAlbinaApiFullAddress("/banner/spells/impetum")}>
+			icon={getAlbinaApiFullAddress("/data/spells/impetum/icon")}
+			banner={getAlbinaApiFullAddress("/data/spells/impetum/banner")}>
 			<SetAnchorNavigation anchors={anchorNavigationData} />
 
 			<SpellTypeDisplay

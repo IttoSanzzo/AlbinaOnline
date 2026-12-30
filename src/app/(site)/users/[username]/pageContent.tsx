@@ -86,7 +86,7 @@ export default function UserPageContent({ username }: UserPageContentProps) {
 		{
 			href: "/users",
 			name: "Users",
-			icon: getAlbinaApiFullAddress("/favicon/users"),
+			icon: getAlbinaApiFullAddress("/data/users/icon"),
 		},
 		{
 			href: "#",
@@ -105,10 +105,10 @@ export default function UserPageContent({ username }: UserPageContentProps) {
 				user.id === currentUser.user.id ||
 				RoleHierarchy[currentUser.user.role] >= RoleHierarchy.Admin
 			}
-			bannerChangeRoute={getAlbinaApiFullAddress(`/users/id/${user.id}/banner`)}
-			iconChangeRoute={getAlbinaApiFullAddress(`/users/id/${user.id}/favicon`)}
+			iconChangeRoute={user.iconUrl}
+			bannerChangeRoute={user.bannerUrl}
 			titleChangeRoute={getAlbinaApiFullAddress(
-				`/users/id/${user.id}/nickname`,
+				`/users/by-id/${user.id}/nickname`,
 			)}
 			titleChangeBodyPropName={"nickname"}>
 			<SetBreadcrumbs breadcrumbs={breadcrumbs} />
@@ -139,7 +139,7 @@ export default function UserPageContent({ username }: UserPageContentProps) {
 								href={`/chars/${char.id}`}
 								title={char.name}
 								artworkUrl={getAlbinaApiFullAddress(
-									`/favicon/chars/${char.id}`,
+									`/data/chars/${char.id}/icon`,
 								)}
 							/>
 						))}

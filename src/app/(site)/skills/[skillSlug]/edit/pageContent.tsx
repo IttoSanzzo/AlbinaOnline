@@ -147,7 +147,7 @@ export function EditSkillPageContent({ skill }: EditSkillPageContentProps) {
 		{
 			href: "/skills",
 			name: "Skills",
-			icon: getAlbinaApiFullAddress(`/favicon/skills`),
+			icon: getAlbinaApiFullAddress(`/data/skills/icon`),
 		},
 		{
 			href: `/skills/${skill.slug}`,
@@ -165,12 +165,10 @@ export function EditSkillPageContent({ skill }: EditSkillPageContentProps) {
 		<GenericPageContainer
 			title="EDIT"
 			isEditable={true}
-			banner={skill.bannerUrl}
 			icon={skill.iconUrl}
-			iconChangeRoute={getAlbinaApiFullAddress(`/favicon/skills/${skill.slug}`)}
-			bannerChangeRoute={getAlbinaApiFullAddress(
-				`/banner/skills/${skill.slug}`,
-			)}
+			banner={skill.bannerUrl}
+			iconChangeRoute={skill.iconUrl}
+			bannerChangeRoute={skill.bannerUrl}
 			metadataTag={`skill-${skill.slug}`}
 			cacheTags={["/skills"]}
 			cachePaths={["/skills"]}>

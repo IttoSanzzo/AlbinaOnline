@@ -8,9 +8,9 @@ import { assembleMetadata } from "@/metadata/assembleMetadata";
 
 export const metadata: Metadata = assembleMetadata({
 	title: "Chars",
-	icon: getAlbinaApiFullAddress("/favicon/core-page/chars"),
+	icon: getAlbinaApiFullAddress("/data/chars/icon"),
 	ogImage: {
-		url: getAlbinaApiFullAddress("/banner/core-page/chars"),
+		url: getAlbinaApiFullAddress("/data/chars/banner"),
 	},
 	route: "/chars",
 });
@@ -19,8 +19,8 @@ export default async function CharsPageServerShell() {
 	return (
 		<GenericPageContainer
 			title="Todos os Chars"
-			icon={getAlbinaApiFullAddress("/favicon/core-page/chars")}
-			banner={getAlbinaApiFullAddress("/banner/core-page/chars")}>
+			icon={getAlbinaApiFullAddress("/data/chars/icon")}
+			banner={getAlbinaApiFullAddress("/data/chars/banner")}>
 			<SetNavBarModules contextMenuButton={routeInfra.PageContextMenu} />
 
 			<CharsPageContent />

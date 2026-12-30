@@ -153,7 +153,7 @@ export function EditLocationPageView({ location }: EditLocationPageViewProps) {
 		{
 			href: "/atlas",
 			name: "Atlas",
-			icon: getAlbinaApiFullAddress(`/favicon/atlas`),
+			icon: getAlbinaApiFullAddress(`/data/atlas/icon`),
 		},
 		{
 			href: `/atlas/${location.slug}`,
@@ -173,12 +173,8 @@ export function EditLocationPageView({ location }: EditLocationPageViewProps) {
 			isEditable={true}
 			banner={location.bannerUrl}
 			icon={location.iconUrl}
-			iconChangeRoute={getAlbinaApiFullAddress(
-				`/favicon/atlas/${location.slug}`,
-			)}
-			bannerChangeRoute={getAlbinaApiFullAddress(
-				`/banner/atlas/${location.slug}`,
-			)}
+			iconChangeRoute={getAlbinaApiFullAddress(location.iconUrl)}
+			bannerChangeRoute={getAlbinaApiFullAddress(location.bannerUrl)}
 			metadataTag={`atlas-${location.slug}`}
 			cacheTags={["/atlas"]}
 			cachePaths={["/atlas"]}

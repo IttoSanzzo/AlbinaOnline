@@ -38,8 +38,8 @@ export default async function VerstandPageContent() {
 	return (
 		<GenericPageContainer
 			title="Domínio Verstand"
-			icon={getAlbinaApiFullAddress("/favicon/spells/verstand")}
-			banner={getAlbinaApiFullAddress("/banner/spells/verstand")}>
+			icon={getAlbinaApiFullAddress("/data/spells/verstand/icon")}
+			banner={getAlbinaApiFullAddress("/data/spells/verstand/banner")}>
 			<SetAnchorNavigation anchors={anchorNavigationData} />
 
 			<SpellTypeDisplay

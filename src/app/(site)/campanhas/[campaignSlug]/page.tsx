@@ -92,7 +92,7 @@ export default async function CampaignPage({ params }: CampaignPageProps) {
 				<StyledLink
 					title={"Acessar o VTT"}
 					style={{ height: "fit-content" }}
-					icon={getAlbinaApiFullAddress("/favicon/core-page/vtt")}
+					icon={getAlbinaApiFullAddress("/data/vtt/icon")}
 					href={`/campanhas/${data.slug}/vtt`}
 					usePreview={false}
 				/>

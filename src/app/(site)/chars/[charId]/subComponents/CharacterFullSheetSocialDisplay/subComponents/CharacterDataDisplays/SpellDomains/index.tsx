@@ -10,7 +10,7 @@ function FormSpellDomainTablePair(name: string, level: number) {
 		<StyledLink
 			title={name}
 			href={`/spells/${lowercaseName}`}
-			icon={getAlbinaApiFullAddress(`/favicon/spells/${lowercaseName}`)}
+			icon={getAlbinaApiFullAddress(`/data/spells/${lowercaseName}/icon`)}
 		/>,
 		<UIBasics.Text
 			display="block"

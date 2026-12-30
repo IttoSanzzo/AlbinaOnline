@@ -50,7 +50,7 @@ export async function LinkedCharacters({ endpoint }: LinkedCharactersProps) {
 								titleColor="gray"
 								href={`/chars/${characterId}`}
 								artworkUrl={getAlbinaApiFullAddress(
-									`/favicon/chars/${characterId}`,
+									`/data/chars/${characterId}/icon`,
 								)}
 							/>
 						))}

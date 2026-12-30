@@ -89,7 +89,8 @@ export function InviteEntry({
 						prefetch={false}>
 						<Image
 							src={
-								user?.iconUrl ?? getAlbinaApiFullAddress(`/favicon/not-found`)
+								user?.iconUrl ??
+								getAlbinaApiFullAddress("/default/not-found/icon")
 							}
 							alt=""
 							height={44}

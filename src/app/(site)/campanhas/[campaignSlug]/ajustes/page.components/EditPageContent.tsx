@@ -30,10 +30,10 @@ export function EditPageContent({ campaign, member }: EditPageContentProps) {
 			banner={campaign.bannerUrl}
 			isEditable
 			iconChangeRoute={getAlbinaApiFullAddress(
-				`/campaigns/${campaign.slug}/favicon`,
+				`/data/campaigns/${campaign.slug}/icon`,
 			)}
 			bannerChangeRoute={getAlbinaApiFullAddress(
-				`/campaigns/${campaign.slug}/banner`,
+				`/data/campaigns/${campaign.slug}/banner`,
 			)}
 			titleChangeRoute={getAlbinaApiFullAddress(
 				`/campaigns/${campaign.slug}/name`,

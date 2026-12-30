@@ -28,7 +28,7 @@ export function NavBar() {
 				<HomeLink>
 					<Link href={"/home"}>
 						<Image
-							src={getAlbinaApiFullAddress("/favicon/home")}
+							src={getAlbinaApiFullAddress("/data/home/icon")}
 							alt=""
 							width={25}
 							height={25}

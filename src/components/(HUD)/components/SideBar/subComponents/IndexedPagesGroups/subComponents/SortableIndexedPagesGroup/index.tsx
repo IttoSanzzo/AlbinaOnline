@@ -121,9 +121,7 @@ export default function SortableIndexedPagesGroup({
 										icon:
 											indexedPage.image != undefined
 												? indexedPage.image
-												: `${getAlbinaApiFullAddress()}/favicon/${
-														indexedPage.link
-													}`,
+												: getAlbinaApiFullAddress(`${indexedPage.link}/icon`),
 									}}
 								/>
 							))}

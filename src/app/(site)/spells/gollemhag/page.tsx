@@ -5,9 +5,9 @@ import { assembleMetadata } from "@/metadata/assembleMetadata";
 
 export const metadata: Metadata = assembleMetadata({
 	title: "Gollemhag",
-	icon: getAlbinaApiFullAddress("/favicon/spells/gollemhag"),
+	icon: getAlbinaApiFullAddress("/data/spells/gollemhag/icon"),
 	ogImage: {
-		url: getAlbinaApiFullAddress("/banner/spells/gollemhag"),
+		url: getAlbinaApiFullAddress("/data/spells/gollemhag/banner"),
 	},
 	route: "/spells/gollemhag",
 });
