@@ -103,7 +103,7 @@ export function EditLocationLinkModal({
 							iconType: formData.iconType,
 							displayData: body.displayData as LintIgnoredAny,
 							icon: getAlbinaApiFullAddress(
-								`/images/atlas/markers/${formData.iconType}?childLocationId=${locationLink.childLocationId}`,
+								`/data/misc/atlas/markers/${formData.iconType}/icon?childLocationId=${locationLink.childLocationId}`,
 							),
 						},
 			),
@@ -145,7 +145,7 @@ export function EditLocationLinkModal({
 								false,
 								(key: string) =>
 									getAlbinaApiFullAddress(
-										`/images/atlas/markers/${key}?childLocationId=${locationLink.childLocationId}`,
+										`/data/misc/atlas/markers/${key}/icon?childLocationId=${locationLink.childLocationId}`,
 									),
 							)}
 						/>

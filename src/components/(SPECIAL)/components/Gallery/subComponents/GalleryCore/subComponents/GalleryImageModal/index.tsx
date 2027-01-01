@@ -5,10 +5,11 @@ import Image from "next/image";
 import { newStyledElement } from "@setsu-tp/styled-components";
 import styles from "./styles.module.css";
 import { Dispatch, SetStateAction } from "react";
-import { GalleryData } from "@/libs/stp@types";
+import { Guid } from "@/libs/stp@types";
 import { authenticatedFetchAsync } from "@/utils/FetchClientTools";
 import { StpIcon } from "@/libs/stp@icons";
 import { revalidateTagByClientSide } from "@/utils/ServerActions";
+import { getAlbinaApiFullAddress } from "@/utils/AlbinaApi";
 
 const LateralButtonsContainer = newStyledElement.div(
 	styles.lateralButtonsContainer,
@@ -18,48 +19,56 @@ const ChangeImageButton = newStyledElement.button(styles.changeImageButton);
 
 interface GalleryImageModalProps {
 	url: string;
-	galleryData: GalleryData;
+	mediaFileIds: Guid[];
 	imageIndexState: [number, Dispatch<SetStateAction<number>>];
 	openState: [boolean, Dispatch<SetStateAction<boolean>>];
-	reloadGalleryData?: () => Promise<boolean>;
+	setMediaFileIds: Dispatch<SetStateAction<Guid[]>>;
 	moveImageCarousel?: (index: number) => void;
 	isEditable?: boolean;
 }
 export function GalleryImageModal({
 	url,
-	galleryData,
+	mediaFileIds,
 	imageIndexState,
 	openState,
-	reloadGalleryData,
+	setMediaFileIds,
 	moveImageCarousel,
 	isEditable = false,
 }: GalleryImageModalProps) {
-	if (galleryData.images.length == 0 || openState[0] == false) return null;
-	const activeImageData = galleryData.images[imageIndexState[0]];
+	if (mediaFileIds.length == 0 || openState[0] == false) return null;
+	const activeMediaFileId = mediaFileIds[imageIndexState[0]];
 
 	function moveToPreviousImage() {
 		let newIndex = imageIndexState[0] - 1;
-		if (newIndex < 0) newIndex = galleryData.images.length - 1;
+		if (newIndex < 0) newIndex = mediaFileIds.length - 1;
 		imageIndexState[1](newIndex);
 		if (moveImageCarousel) moveImageCarousel(newIndex);
 	}
 	function moveToNextImage() {
 		let newIndex = imageIndexState[0] + 1;
-		if (newIndex > galleryData.images.length - 1) newIndex = 0;
+		if (newIndex > mediaFileIds.length - 1) newIndex = 0;
 		imageIndexState[1](newIndex);
 		if (moveImageCarousel) moveImageCarousel(newIndex);
 	}
 	async function downloadImage() {
-		const response = await authenticatedFetchAsync(
-			`${url}/${activeImageData.id}`,
+		const dataResponse = await fetch(
+			getAlbinaApiFullAddress(`/media/${activeMediaFileId}`),
 			{ method: "GET" },
 		);
-		const blob = await response.blob();
+		if (!dataResponse.ok) return;
+		const fileResponse = await fetch(
+			getAlbinaApiFullAddress(`/media/${activeMediaFileId}/file`),
+			{ method: "GET" },
+		);
+		if (!fileResponse.ok) return;
+
+		const blob = await fileResponse.blob();
+		const data = await dataResponse.json();
 
 		const imageUrl = window.URL.createObjectURL(blob);
 		const link = document.createElement("a");
 		link.href = imageUrl;
-		link.download = activeImageData.fileName;
+		link.download = data.originalFileName;
 
 		document.body.appendChild(link);
 		link.click();
@@ -68,19 +77,18 @@ export function GalleryImageModal({
 		window.URL.revokeObjectURL(url);
 	}
 	async function deleteImage() {
-		if (!reloadGalleryData) return;
 		const response = await authenticatedFetchAsync(
-			`${url}/${activeImageData.id}`,
+			`${url}?mediaFileId=${activeMediaFileId}`,
 			{ method: "DELETE" },
 		);
 		if (!response.ok) return;
-		if (imageIndexState[0] == galleryData.images.length - 1) {
+		if (imageIndexState[0] == mediaFileIds.length - 1) {
 			imageIndexState[1](0);
 			if (moveImageCarousel) moveImageCarousel(0);
 		}
-		if (galleryData.images.length == 1) openState[1](false);
+		if (mediaFileIds.length == 1) openState[1](false);
 		await revalidateTagByClientSide(url);
-		await reloadGalleryData();
+		setMediaFileIds(await response.json());
 	}
 
 	return (
@@ -117,13 +125,13 @@ export function GalleryImageModal({
 						<Dialog.Title />
 						<Dialog.Description />
 						<Image
-							src={`${url}/${activeImageData.id}`}
-							alt={activeImageData.fileName}
+							src={getAlbinaApiFullAddress(`/media/${activeMediaFileId}/file`)}
+							alt={activeMediaFileId}
 							fill
 							sizes="100%"
 							loading="lazy"
 						/>
-						{galleryData.images.length > 1 && (
+						{mediaFileIds.length > 1 && (
 							<>
 								<ChangeImageButton
 									className={styles.previousImage}
@@ -145,14 +153,14 @@ export function GalleryImageModal({
 						)}
 
 						<LateralButtonsContainer>
-							<LateralButton onClick={async () => downloadImage()}>
+							<LateralButton onClick={downloadImage}>
 								<StpIcon
 									name="DownloadSimple"
 									style="regular"
 								/>
 							</LateralButton>
-							{reloadGalleryData && isEditable && (
-								<LateralButton onClick={async () => deleteImage()}>
+							{isEditable && (
+								<LateralButton onClick={deleteImage}>
 									<StpIcon
 										name="Trash"
 										style="regular"

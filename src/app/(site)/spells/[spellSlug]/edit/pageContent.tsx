@@ -324,7 +324,7 @@ export function EditSpellPageContent({ spell }: EditSpellPageContentProps) {
 			<UIBasics.Divisor />
 
 			<DynamicGallery
-				url={getAlbinaApiFullAddress(`/gallery/spells/${spell.slug}`)}
+				url={getAlbinaApiFullAddress(`/gallery/spells/${spell.id}`)}
 			/>
 			<EntityEffectsEditor
 				genericEffects={spell.effects}

@@ -653,7 +653,7 @@ export default function EditPageView({ creature }: EditPageViewProps) {
 
 			<UIBasics.Divisor />
 			<DynamicGallery
-				url={getAlbinaApiFullAddress(`/gallery/bestiary/${creature.slug}`)}
+				url={getAlbinaApiFullAddress(`/gallery/bestiary/${creature.id}`)}
 			/>
 			<UIBasics.Divisor />
 		</GenericPageContainer>

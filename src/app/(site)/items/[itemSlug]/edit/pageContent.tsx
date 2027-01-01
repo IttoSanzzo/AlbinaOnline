@@ -351,7 +351,7 @@ export function EditItemPageContent({ item }: EditItemPageContentProps) {
 			<UIBasics.Divisor />
 
 			<DynamicGallery
-				url={getAlbinaApiFullAddress(`/gallery/items/${item.slug}`)}
+				url={getAlbinaApiFullAddress(`/gallery/items/${item.id}`)}
 			/>
 			<EntityEffectsEditor
 				genericEffects={item.effects}

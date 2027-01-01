@@ -141,10 +141,6 @@ function createInitialSizingToolData(
 	imageSize: ImageSize,
 	imageRenderBounds: ImageRenderBounds,
 ): SizingToolData {
-	console.log(initialSizing);
-	console.log(imageSize);
-	console.log(imageRenderBounds);
-
 	const defaultData: SizingToolData = {
 		anchorPosition: {
 			x: 0,

@@ -74,7 +74,7 @@ export function MemberPageContent({
 			<UIBasics.Divisor />
 
 			<DynamicGallery
-				url={getAlbinaApiFullAddress(`/gallery/campaigns/${campaign.slug}`)}
+				url={getAlbinaApiFullAddress(`/gallery/campaigns/${campaign.id}`)}
 				hideIfEmpty
 			/>
 			<GenericInfoMultiColumn

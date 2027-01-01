@@ -41,7 +41,6 @@ export * from "./dataTypes/creature";
 export * from "./dataTypes/Character";
 export * from "./otherTypes";
 export * from "./misc";
-export * from "./dataTypes/galleryData";
 export * from "./utils/LocationLinkUtils";
 export * from "./dataTypes/campaign";
 export * from "./dataTypes/campaignMember";

@@ -3,15 +3,18 @@
 import { Dialog } from "@/libs/stp@radix";
 import styles from "./styles.module.css";
 import { Dispatch, SetStateAction, useEffect, useRef, useState } from "react";
-import { GalleryData } from "@/libs/stp@types";
-import { GalleryImageActionFunction } from "../ImageBox";
-import { AddImageButton, AddImageButtonHandle } from "../AddImageButton";
+import { GalleryImageActionFunction } from "../GalleryImageBox";
 import { SortableGalleryImageGrid } from "./subComponents/SortableGalleryImageGrid";
+import { Guid } from "@/libs/stp@types";
+import {
+	AddImageToGalleryButton,
+	AddImageToGalleryButtonHandle,
+} from "../AddImageToGalleryButton";
 
 interface GalleryFullViewModalProps {
 	url: string;
-	galleryData: GalleryData;
-	setGalleryData: Dispatch<SetStateAction<GalleryData>>;
+	mediaFileIds: Guid[];
+	setMediaFileIds: Dispatch<SetStateAction<Guid[]>>;
 	openState: [boolean, Dispatch<SetStateAction<boolean>>];
 	imageAction?: GalleryImageActionFunction;
 	reloadGalleryData?: () => Promise<boolean>;
@@ -19,22 +22,21 @@ interface GalleryFullViewModalProps {
 }
 export function GalleryFullViewModal({
 	url,
-	galleryData,
-	setGalleryData,
+	mediaFileIds,
+	setMediaFileIds,
 	openState,
 	imageAction,
 	reloadGalleryData,
 	isEditable,
 }: GalleryFullViewModalProps) {
 	const [isDragging, setIsDragging] = useState<boolean>(false);
-	const addButtonRef = useRef<AddImageButtonHandle | null>(null);
+	const addButtonRef = useRef<AddImageToGalleryButtonHandle | null>(null);
 
 	useEffect(() => {
-		if (openState[0] == true && galleryData.images.length == 0)
-			openState[1](false);
-	}, [galleryData, openState[1]]);
+		if (openState[0] == true && mediaFileIds.length == 0) openState[1](false);
+	}, [mediaFileIds, openState[1]]);
 
-	if (galleryData.images.length == 0 || openState[0] == false) return null;
+	if (mediaFileIds.length == 0 || openState[0] == false) return null;
 	return (
 		<Dialog.Root
 			open={openState[0]}
@@ -73,14 +75,14 @@ export function GalleryFullViewModal({
 						<Dialog.Title />
 						<Dialog.Description />
 						<SortableGalleryImageGrid
-							galleryData={galleryData}
-							setGalleryData={setGalleryData}
+							mediaFileIds={mediaFileIds}
+							setMediaFileIds={setMediaFileIds}
 							url={url}
 							imageAction={imageAction}
 							isEditable={isEditable}
 						/>
 						{isEditable && (
-							<AddImageButton
+							<AddImageToGalleryButton
 								ref={addButtonRef}
 								url={url}
 								reloadGalleryData={reloadGalleryData}

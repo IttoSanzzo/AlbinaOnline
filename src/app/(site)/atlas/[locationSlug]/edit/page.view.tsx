@@ -285,7 +285,7 @@ export function EditLocationPageView({ location }: EditLocationPageViewProps) {
 
 			<UIBasics.Divisor />
 			<DynamicGallery
-				url={getAlbinaApiFullAddress(`/gallery/atlas/${location.slug}`)}
+				url={getAlbinaApiFullAddress(`/gallery/atlas/${location.id}`)}
 			/>
 			<UIBasics.Divisor />
 

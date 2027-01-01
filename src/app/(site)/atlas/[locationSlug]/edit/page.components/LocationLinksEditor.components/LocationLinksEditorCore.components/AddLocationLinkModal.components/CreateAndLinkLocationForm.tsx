@@ -188,7 +188,7 @@ export function CreateAndLinkLocationForm({
 					false,
 					(key: string) =>
 						getAlbinaApiFullAddress(
-							`/images/atlas/markers/${key}?childLocationId=${locationData.id}`,
+							`/data/misc/atlas/markers/${key}/icon?childLocationId=${locationData.id}`,
 						),
 				)}
 			/>

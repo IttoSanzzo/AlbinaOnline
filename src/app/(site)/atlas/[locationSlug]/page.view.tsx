@@ -83,7 +83,7 @@ export default async function LocationPageView({
 						title={LocationTypeName[locationData.type]}
 						href={`/atlas`}
 						icon={getAlbinaApiFullAddress(
-							`/images/atlas/squares/${locationData.type}`,
+							`/data/misc/atlas/squares/${locationData.type}/icon`,
 						)}
 					/>
 					{" _ "}
@@ -91,7 +91,7 @@ export default async function LocationPageView({
 						title={LocationSubTypeName[locationData.subType]}
 						href={`/atlas`}
 						icon={getAlbinaApiFullAddress(
-							`/images/atlas/markers/${locationData.subType}?childLocationId=${locationData.id}`,
+							`/data/misc/atlas/markers/${locationData.subType}/icon?childLocationId=${locationData.id}`,
 						)}
 					/>
 				</div>
@@ -111,7 +111,7 @@ export default async function LocationPageView({
 			<LocationNavigation locationSlug={locationData.slug} />
 
 			<StaticGallery
-				url={getAlbinaApiFullAddress(`/gallery/atlas/${locationData.slug}`)}
+				url={getAlbinaApiFullAddress(`/gallery/atlas/${locationData.id}`)}
 				hideIfEmpty
 			/>
 

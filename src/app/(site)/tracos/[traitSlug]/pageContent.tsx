@@ -85,7 +85,7 @@ export default async function TraitPageContent({
 				/>
 			)}
 			<StaticGallery
-				url={getAlbinaApiFullAddress(`/gallery/traits/${traitData.slug}`)}
+				url={getAlbinaApiFullAddress(`/gallery/traits/${traitData.id}`)}
 				hideIfEmpty
 			/>
 			<GenericEffectsDisplay

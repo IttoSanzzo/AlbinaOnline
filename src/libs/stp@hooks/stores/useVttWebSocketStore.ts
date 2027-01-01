@@ -82,7 +82,6 @@ export const useVttWebSocketStore = create<VttWebSocketState>((set, get) => ({
 				socket.onclose = (event) => {
 					if (get().socket !== socket) return;
 					console.warn(`WebSocket closed. Code: ${event.code}`);
-					console.log(event.reason);
 					const closeMessage =
 						event.reason ||
 						`VTT WebSocket closed unexpectedly (${event.code}). Trying to reconnect in a second...`;

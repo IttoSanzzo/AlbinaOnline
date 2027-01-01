@@ -40,7 +40,7 @@ export async function LocationNavigationMap({
 					<StpMedia
 						ttlMs={1000 * 60 * 30}
 						src={getAlbinaApiFullAddress(
-							`/images/atlas/${locationData.slug}/location-map`,
+							`/data/atlas/${locationData.id}/location-map`,
 						)}
 						alt="Location Map"
 						sizes="100vw"

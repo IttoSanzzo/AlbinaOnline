@@ -1,50 +1,53 @@
 "use client";
 
 import { UIBasics } from "@/components/(UIBasics)";
-import { GalleryImageData } from "@/libs/stp@types";
-import Image from "next/image";
+import { Guid, LintIgnoredAny } from "@/libs/stp@types";
 import { LazyLoadWrapper } from "@/components/(UTILS)/components/LazyLoadWrapper";
 import styles from "./styles.module.css";
+import { getAlbinaApiFullAddress } from "@/utils/AlbinaApi";
+import { StpMedia } from "@/components/(Design)/components/StpMedia";
 
 export interface GalleryImageActionFunctionProps {
 	event: unknown;
+	mediaFileId: Guid;
 	url: string;
-	imageData: GalleryImageData;
 }
 export type GalleryImageActionFunction = (
 	data: GalleryImageActionFunctionProps,
 ) => void;
 
-export interface ImageBoxProps {
-	url: string;
-	imageData: GalleryImageData;
+export interface GalleryImageBoxProps {
+	mediaFileId: Guid;
 	clickAction?: GalleryImageActionFunction;
 	withoutMargin?: boolean;
 }
-export default function ImageBox({
-	url,
-	imageData,
+export function GalleryImageBox({
+	mediaFileId,
 	clickAction,
 	withoutMargin = false,
-}: ImageBoxProps) {
-	const src = `${url}/${imageData.id}`;
+}: GalleryImageBoxProps) {
+	const src = getAlbinaApiFullAddress(`/media/${mediaFileId}/file`);
 	return (
 		<LazyLoadWrapper>
 			<UIBasics.Box
-				key={imageData.id}
+				key={mediaFileId}
 				className={styles.galleryImageBox}
 				withoutBorder
 				withoutPadding
 				withoutMargin={withoutMargin}>
-				<Image
+				<StpMedia
 					onClick={
 						clickAction
-							? (event) =>
-									clickAction({ event: event, url: src, imageData: imageData })
+							? (event: LintIgnoredAny) =>
+									clickAction({
+										event: event,
+										mediaFileId: mediaFileId,
+										url: src,
+									})
 							: undefined
 					}
 					src={src}
-					alt={imageData.fileName}
+					alt={mediaFileId}
 					fill
 					sizes="100%"
 					loading="lazy"

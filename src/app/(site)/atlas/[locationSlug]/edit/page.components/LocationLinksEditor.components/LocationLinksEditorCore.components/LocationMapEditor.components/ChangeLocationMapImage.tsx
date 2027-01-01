@@ -40,9 +40,7 @@ export function ChangeLocationMapImage({
 		bodyData.append("file", formData.image);
 
 		const response = await authenticatedFetchAsync(
-			getAlbinaApiFullAddress(
-				`/images/atlas/${locationData.slug}/location-map`,
-			),
+			getAlbinaApiFullAddress(`/data/atlas/${locationData.id}/location-map`),
 			{ method: "PUT", body: bodyData },
 		);
 		if (!response.ok) {
@@ -52,7 +50,7 @@ export function ChangeLocationMapImage({
 		setIsOpen(false);
 		toast.success("Saved", { id: toastId });
 		await revalidateTagByClientSide(
-			`/images/atlas/${locationData.slug}/location-map`,
+			`/data/atlas/${locationData.id}/location-map`,
 		);
 		router.refresh();
 	}

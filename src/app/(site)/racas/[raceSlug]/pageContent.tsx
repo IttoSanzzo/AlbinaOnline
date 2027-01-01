@@ -312,7 +312,7 @@ export default async function RacePageContent({
 						/>
 					</UIBasics.Toggle>
 					<StaticGallery
-						url={getAlbinaApiFullAddress(`/gallery/races/${raceData.slug}`)}
+						url={getAlbinaApiFullAddress(`/gallery/races/${raceData.id}`)}
 						hideIfEmpty
 					/>
 				</UIBasics.Callout>

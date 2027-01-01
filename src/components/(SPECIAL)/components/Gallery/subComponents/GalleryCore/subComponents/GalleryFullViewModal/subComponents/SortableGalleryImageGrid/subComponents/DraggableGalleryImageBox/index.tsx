@@ -1,10 +1,13 @@
 import { newStyledElement } from "@setsu-tp/styled-components";
 import styles from "./styles.module.css";
-import ImageBox, { ImageBoxProps } from "../../../../../ImageBox";
 import { ImageContainer } from "../..";
 import { useRef } from "react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import {
+	GalleryImageBox,
+	GalleryImageBoxProps,
+} from "../../../../../GalleryImageBox";
 
 const SortableGalleryImageBoxContainer = newStyledElement.div(
 	styles.sortableGalleryImageBoxContainer,
@@ -12,12 +15,14 @@ const SortableGalleryImageBoxContainer = newStyledElement.div(
 const DragButton = newStyledElement.button(styles.dragButton);
 
 interface SortableGalleryImageBoxProps {
-	imageBoxProps: ImageBoxProps;
+	galleryImageBoxProps: GalleryImageBoxProps;
 }
 export function SortableGalleryImageBox({
-	imageBoxProps,
+	galleryImageBoxProps,
 }: SortableGalleryImageBoxProps) {
-	const stableIdRef = useRef(imageBoxProps.imageData.id ?? crypto.randomUUID());
+	const stableIdRef = useRef(
+		galleryImageBoxProps.mediaFileId ?? crypto.randomUUID(),
+	);
 	const id = stableIdRef.current;
 
 	const { attributes, listeners, setNodeRef, transform, transition } =
@@ -36,7 +41,7 @@ export function SortableGalleryImageBox({
 			style={style}
 			{...attributes}>
 			<ImageContainer>
-				<ImageBox {...imageBoxProps} />
+				<GalleryImageBox {...galleryImageBoxProps} />
 			</ImageContainer>
 			<DragButton {...listeners}>☰</DragButton>
 		</SortableGalleryImageBoxContainer>

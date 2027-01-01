@@ -236,7 +236,7 @@ export function EditTraitPageContent({ trait }: EditTraitPageContentProps) {
 			<UIBasics.Divisor />
 
 			<DynamicGallery
-				url={getAlbinaApiFullAddress(`/gallery/traits/${trait.slug}`)}
+				url={getAlbinaApiFullAddress(`/gallery/traits/${trait.id}`)}
 			/>
 			<EntityEffectsEditor
 				genericEffects={trait.effects}

@@ -291,7 +291,7 @@ export function EditSkillPageContent({ skill }: EditSkillPageContentProps) {
 			<UIBasics.Divisor />
 
 			<DynamicGallery
-				url={getAlbinaApiFullAddress(`/gallery/skills/${skill.slug}`)}
+				url={getAlbinaApiFullAddress(`/gallery/skills/${skill.id}`)}
 			/>
 			<EntityEffectsEditor
 				genericEffects={skill.effects}

@@ -67,7 +67,7 @@ export function EditPageContent({ campaign, member }: EditPageContentProps) {
 			<UIBasics.Divisor />
 
 			<DynamicGallery
-				url={getAlbinaApiFullAddress(`/gallery/campaigns/${campaign.slug}`)}
+				url={getAlbinaApiFullAddress(`/gallery/campaigns/${campaign.id}`)}
 				isEditable
 			/>
 			<CampaignInfoEditor campaign={campaign} />

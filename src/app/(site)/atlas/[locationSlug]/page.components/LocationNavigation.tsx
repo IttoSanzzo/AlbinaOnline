@@ -33,10 +33,10 @@ export async function LocationNavigation({
 	await loadRelatedLocationLinksFromLocationData(locationData);
 
 	const hasLocationMapResponse = await fetch(
-		getAlbinaApiFullAddress(`/images/atlas/${locationData.slug}/location-map`),
+		getAlbinaApiFullAddress(`/data/atlas/${locationData.id}/location-map`),
 		{
 			method: "HEAD",
-			next: { tags: [`/images/atlas/${locationData.slug}/location-map`] },
+			next: { tags: [`/data/atlas/${locationData.id}/location-map`] },
 		},
 	);
 	const hasLocationMap = hasLocationMapResponse.ok;

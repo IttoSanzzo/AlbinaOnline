@@ -1,8 +1,11 @@
 "use client";
 
 import { UIBasics } from "@/components/(UIBasics)";
-import { GalleryData } from "@/libs/stp@types";
-import ImageBox, { GalleryImageActionFunction } from "../ImageBox";
+import { Guid } from "@/libs/stp@types";
+import {
+	GalleryImageActionFunction,
+	GalleryImageBox,
+} from "../GalleryImageBox";
 import styles from "./styles.module.css";
 import React, {
 	CSSProperties,
@@ -14,14 +17,17 @@ import React, {
 import { CarouselHandle } from "@/components/(UIBasics)/components/Carousel";
 import { newStyledElement } from "@setsu-tp/styled-components";
 import { StpIcon } from "@/libs/stp@icons";
-import { AddImageButton, AddImageButtonHandle } from "../AddImageButton";
+import {
+	AddImageToGalleryButton,
+	AddImageToGalleryButtonHandle,
+} from "../AddImageToGalleryButton";
 
 const OpenFullViewButton = newStyledElement.button(styles.openFullViewButton);
 
 interface GalleryCarouselProps {
 	url: string;
 	withoutMargin?: boolean;
-	galleryData: GalleryData;
+	mediaFileIds: Guid[];
 	isEditable?: boolean;
 	reloadGalleryData?: () => Promise<boolean>;
 	imageAction?: GalleryImageActionFunction;
@@ -33,7 +39,7 @@ interface GalleryCarouselProps {
 export const GalleryCarousel = React.memo(
 	function GalleryCarousel({
 		url,
-		galleryData,
+		mediaFileIds,
 		imageAction,
 		isEditable,
 		reloadGalleryData,
@@ -44,7 +50,7 @@ export const GalleryCarousel = React.memo(
 		style,
 	}: GalleryCarouselProps) {
 		const [isDragging, setIsDragging] = useState<boolean>(false);
-		const addButtonRef = useRef<AddImageButtonHandle | null>(null);
+		const addButtonRef = useRef<AddImageToGalleryButtonHandle | null>(null);
 
 		return (
 			<UIBasics.Box
@@ -87,20 +93,19 @@ export const GalleryCarousel = React.memo(
 					className={styles.galleryCarouselInternalContainer}>
 					<UIBasics.Carousel
 						ref={carouselRef}
-						slidesOrigin={galleryData.images.length > 1 ? "center" : "auto"}
+						slidesOrigin={mediaFileIds.length > 1 ? "center" : "auto"}
 						minWidth={"200px"}
-						memoryId={galleryData.images.length > 1 ? url : undefined}
-						slideChilds={galleryData.images.map((imageData) => (
-							<ImageBox
-								url={url}
-								imageData={imageData}
+						memoryId={mediaFileIds.length > 1 ? url : undefined}
+						slideChilds={mediaFileIds.map((mediaFileId) => (
+							<GalleryImageBox
+								mediaFileId={mediaFileId}
 								clickAction={imageAction}
 							/>
 						))}
 					/>
 				</UIBasics.Box>
 				{isEditable && (
-					<AddImageButton
+					<AddImageToGalleryButton
 						ref={addButtonRef}
 						url={url}
 						reloadGalleryData={reloadGalleryData}
@@ -120,6 +125,6 @@ export const GalleryCarousel = React.memo(
 		);
 	},
 	(oldProps, newProps) => {
-		return oldProps.galleryData === newProps.galleryData;
+		return oldProps.mediaFileIds === newProps.mediaFileIds;
 	},
 );

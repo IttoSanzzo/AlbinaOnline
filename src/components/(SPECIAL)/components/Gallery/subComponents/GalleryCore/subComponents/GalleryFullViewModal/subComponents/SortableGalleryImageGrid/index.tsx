@@ -1,46 +1,35 @@
-import { GalleryData, GalleryImageData } from "@/libs/stp@types";
-import ImageBox, { GalleryImageActionFunction } from "../../../ImageBox";
+import { Guid } from "@/libs/stp@types";
+import {
+	GalleryImageActionFunction,
+	GalleryImageBox,
+} from "../../../GalleryImageBox";
 import { UIBasics } from "@/components/(UIBasics)";
 import styles from "./styles.module.css";
 import { newStyledElement } from "@setsu-tp/styled-components";
 import { closestCenter, DndContext, DragEndEvent } from "@dnd-kit/core";
 import { authenticatedFetchAsync } from "@/utils/FetchClientTools";
-import { rectSortingStrategy, SortableContext } from "@dnd-kit/sortable";
+import {
+	arrayMove,
+	rectSortingStrategy,
+	SortableContext,
+} from "@dnd-kit/sortable";
 import { SortableGalleryImageBox } from "./subComponents/DraggableGalleryImageBox";
 import { Dispatch, SetStateAction } from "react";
 import { revalidateTagByClientSide } from "@/utils/ServerActions";
 
 export const ImageContainer = newStyledElement.div(styles.imageContainer);
 
-function getNewImageDataArray(
-	images: GalleryImageData[],
-	oldIndex: number,
-	newIndex: number,
-): GalleryImageData[] {
-	const imageToMove = images[oldIndex];
-	const imagesWithoutImageToMove = images.filter(
-		(_, index) => index != oldIndex,
-	);
-	return [
-		...imagesWithoutImageToMove.slice(0, newIndex),
-		imageToMove,
-		...imagesWithoutImageToMove.slice(newIndex),
-	];
-}
-
 async function postReorderAsync(
 	url: string,
-	imageId: string,
-	newPosition: number,
+	newOrder: Guid[],
 ): Promise<boolean> {
-	const response = await authenticatedFetchAsync(`${url}/reorder`, {
+	const response = await authenticatedFetchAsync(url, {
 		method: "PATCH",
 		headers: {
 			"Content-Type": "application/json",
 		},
 		body: JSON.stringify({
-			id: imageId,
-			newPosition: newPosition,
+			newOrder: newOrder,
 		}),
 	});
 	return response.ok;
@@ -48,28 +37,27 @@ async function postReorderAsync(
 
 interface SortableGalleryImageGridProps {
 	url: string;
-	galleryData: GalleryData;
-	setGalleryData: Dispatch<SetStateAction<GalleryData>>;
+	mediaFileIds: Guid[];
+	setMediaFileIds: Dispatch<SetStateAction<Guid[]>>;
 	imageAction?: GalleryImageActionFunction;
 	isEditable?: boolean;
 }
 export function SortableGalleryImageGrid({
-	galleryData,
+	mediaFileIds,
+	setMediaFileIds,
 	url,
 	imageAction,
 	isEditable,
-	setGalleryData,
 }: SortableGalleryImageGridProps) {
 	if (!isEditable)
 		return (
 			<UIBasics.List.Grid
 				style={{ height: "100%", overflowY: "scroll" }}
 				direction="row"
-				children={galleryData.images.map((imageData) => (
-					<ImageContainer key={imageData.id}>
-						<ImageBox
-							url={url}
-							imageData={imageData}
+				children={mediaFileIds.map((mediaFileId) => (
+					<ImageContainer key={mediaFileId}>
+						<GalleryImageBox
+							mediaFileId={mediaFileId}
 							clickAction={imageAction}
 							withoutMargin
 						/>
@@ -82,18 +70,15 @@ export function SortableGalleryImageGrid({
 		const { active, over } = event;
 		if (!over || active.id === over.id) return;
 
-		const oldIndex = galleryData.images.findIndex(
-			(imageData) => imageData.id == active.id,
-		);
-		const newIndex = galleryData.images.findIndex(
-			(imageData) => imageData.id == over.id,
-		);
+		const oldIndex = mediaFileIds.findIndex((id) => id == active.id);
+		const newIndex = mediaFileIds.findIndex((id) => id == over.id);
 
-		setGalleryData({
-			updatedAt: galleryData.updatedAt,
-			images: getNewImageDataArray(galleryData.images, oldIndex, newIndex),
-		});
-		await postReorderAsync(url, galleryData.images[oldIndex].id, newIndex + 1);
+		if (oldIndex === -1 || newIndex === -1) return;
+
+		const newOrder = arrayMove(mediaFileIds, oldIndex, newIndex);
+
+		setMediaFileIds(newOrder);
+		if (!(await postReorderAsync(url, newOrder))) setMediaFileIds(mediaFileIds);
 		await revalidateTagByClientSide(url);
 	}
 
@@ -102,18 +87,17 @@ export function SortableGalleryImageGrid({
 			collisionDetection={closestCenter}
 			onDragEnd={handleDragEnd}>
 			<SortableContext
-				items={galleryData.images.map((imageData) => imageData.id)}
+				items={mediaFileIds.map((id) => id)}
 				strategy={rectSortingStrategy}>
 				<UIBasics.List.Grid
 					style={{ height: "100%", overflowY: "scroll" }}
 					direction="row"
-					children={galleryData.images.map((imageData) => (
+					children={mediaFileIds.map((mediaFileId) => (
 						<SortableGalleryImageBox
-							key={imageData.id}
-							imageBoxProps={{
-								url: url,
-								imageData: imageData,
+							key={mediaFileId}
+							galleryImageBoxProps={{
 								clickAction: imageAction,
+								mediaFileId: mediaFileId,
 								withoutMargin: true,
 							}}
 						/>

@@ -22,8 +22,8 @@ import { StateSwitch } from "@/components/(UTILS)";
 import { MediaInputHandle } from "@/libs/stp@forms/components/MediaInput";
 import { extractImageFromDrop } from "@/libs/stp@forms/components/MediaInput/utils";
 
-const AddImageButtonContainer = newStyledElement.div(
-	styles.addImageButtonContainer,
+const AddImageToGalleryButtonContainer = newStyledElement.div(
+	styles.addImageToGalleryButtonContainer,
 );
 const ButtonTrigger = newStyledElement.button(styles.buttonTrigger);
 
@@ -41,20 +41,20 @@ const schema = z.object({
 
 type FormData = z.infer<typeof schema>;
 
-export interface AddImageButtonHandle {
+export interface AddImageToGalleryButtonHandle {
 	openByDragEvent: (event: React.DragEvent) => Promise<void>;
 }
 
-interface AddImageButtonProps {
+interface AddImageToGalleryButtonProps {
 	url: string;
 	reloadGalleryData?: () => Promise<boolean>;
 	withoutMargin?: boolean;
 }
-export const AddImageButton = forwardRef<
-	AddImageButtonHandle,
-	AddImageButtonProps
->(function AddImageButton(
-	{ url, reloadGalleryData, withoutMargin }: AddImageButtonProps,
+export const AddImageToGalleryButton = forwardRef<
+	AddImageToGalleryButtonHandle,
+	AddImageToGalleryButtonProps
+>(function AddImageToGalleryButton(
+	{ url, reloadGalleryData, withoutMargin }: AddImageToGalleryButtonProps,
 	ref,
 ) {
 	const [pendingImage, setPendingImage] = useState<File | null>(null);
@@ -124,7 +124,7 @@ export const AddImageButton = forwardRef<
 	}
 
 	return (
-		<AddImageButtonContainer
+		<AddImageToGalleryButtonContainer
 			className={withoutMargin ? styles.withoutMargin : undefined}>
 			<Dialog.Root
 				open={open}
@@ -185,6 +185,6 @@ export const AddImageButton = forwardRef<
 					</Dialog.Content>
 				</Dialog.Portal>
 			</Dialog.Root>
-		</AddImageButtonContainer>
+		</AddImageToGalleryButtonContainer>
 	);
 });

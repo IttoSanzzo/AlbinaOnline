@@ -33,7 +33,7 @@ export function EditableLoactionMapViewport({
 					<MapImage>
 						<Image
 							src={getAlbinaApiFullAddress(
-								`/images/atlas/${locationData.slug}/location-map?${Date.now()}`,
+								`/data/atlas/${locationData.id}/location-map?${Date.now()}`,
 							)}
 							alt="Location Map"
 							sizes="100vw"

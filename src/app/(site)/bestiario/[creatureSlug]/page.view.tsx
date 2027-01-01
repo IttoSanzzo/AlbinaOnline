@@ -176,7 +176,7 @@ export default async function CreaturePageView({
 			)}
 
 			<StaticGallery
-				url={getAlbinaApiFullAddress(`/gallery/bestiary/${creatureData.slug}`)}
+				url={getAlbinaApiFullAddress(`/gallery/bestiary/${creatureData.id}`)}
 				hideIfEmpty
 			/>
 			{(creatureData.info.summary.length > 0 ||

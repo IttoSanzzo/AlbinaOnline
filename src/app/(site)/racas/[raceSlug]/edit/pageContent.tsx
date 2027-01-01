@@ -326,7 +326,7 @@ export function EditRacePageContent({ race }: EditRacePageContentProps) {
 
 			<UIBasics.Divisor />
 			<DynamicGallery
-				url={getAlbinaApiFullAddress(`/gallery/races/${race.slug}`)}
+				url={getAlbinaApiFullAddress(`/gallery/races/${race.id}`)}
 			/>
 			<UIBasics.Divisor />
 		</GenericPageContainer>

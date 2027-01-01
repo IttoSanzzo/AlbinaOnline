@@ -26,8 +26,6 @@ import {
 } from "@/utils/ServerActions";
 import toast from "react-hot-toast";
 import { MediaInputHandle } from "@/libs/stp@forms/components/MediaInput";
-import { getAlbinaApiFullAddress } from "@/utils/AlbinaApi";
-import { eventBus } from "@/libs/stp@hooks";
 import { extractImageFromDrop } from "@/libs/stp@forms/components/MediaInput/utils";
 
 const ChangeIconButtonContainer = newStyledElement.div(
@@ -102,11 +100,11 @@ export const ChangeIconButton = forwardRef<
 		setOpen(false);
 		setIcon(`${iconSrc}?t=${Date.now()}`);
 		toast.success("Salvo", { id: toastId });
-		const galleryEventKey = getAlbinaApiFullAddress(
-			`/images/${route.substring(getAlbinaApiFullAddress("/favicon/").length)}`,
-		);
-		await revalidateTagByClientSide(galleryEventKey);
-		eventBus.emitAsync(galleryEventKey, undefined);
+		// const galleryEventKey = getAlbinaApiFullAddress(
+		// 	`/images/${route.substring(getAlbinaApiFullAddress("/favicon/").length)}`,
+		// );
+		// await revalidateTagByClientSide(galleryEventKey);
+		// eventBus.emitAsync(galleryEventKey, undefined); TODO: Icon auto gallery input
 		if (metadataTag) revalidateMetadata(metadataTag);
 		if (cacheTags)
 			for (const tag of cacheTags) await revalidateTagByClientSide(tag);

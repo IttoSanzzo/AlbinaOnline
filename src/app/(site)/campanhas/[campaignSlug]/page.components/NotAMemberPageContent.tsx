@@ -119,7 +119,7 @@ export function NotAMemberPageContent({
 				)}
 			</UIBasics.Box>
 			<DynamicGallery
-				url={getAlbinaApiFullAddress(`/gallery/campaigns/${campaign.slug}`)}
+				url={getAlbinaApiFullAddress(`/gallery/campaigns/${campaign.id}`)}
 				hideIfEmpty
 			/>
 			<GenericInfoMultiColumn

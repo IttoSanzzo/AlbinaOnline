@@ -25,8 +25,6 @@ import {
 	revalidateTagByClientSide,
 } from "@/utils/ServerActions";
 import { MediaInputHandle } from "@/libs/stp@forms/components/MediaInput";
-import { eventBus } from "@/libs/stp@hooks";
-import { getAlbinaApiFullAddress } from "@/utils/AlbinaApi";
 import { extractImageFromDrop } from "@/libs/stp@forms/components/MediaInput/utils";
 
 const ChangeBannerButtonContainer = newStyledElement.div(
@@ -99,11 +97,11 @@ export const ChangeBannerButton = forwardRef<
 		setOpen(false);
 		setBanner(`${bannerSrc}?t=${Date.now()}`);
 		toast.success("Salvo", { id: toastId });
-		const galleryEventKey = getAlbinaApiFullAddress(
-			`/images/${route.substring(getAlbinaApiFullAddress("/banner/").length)}`,
-		);
-		await revalidateTagByClientSide(galleryEventKey);
-		eventBus.emitAsync(galleryEventKey, undefined);
+		// const galleryEventKey = getAlbinaApiFullAddress(
+		// 	`/data/${route.substring(getAlbinaApiFullAddress("").length)}`,
+		// ); TODO: Gallery Banner auto in
+		// await revalidateTagByClientSide(galleryEventKey);
+		// eventBus.emitAsync(galleryEventKey, undefined);
 		if (cacheTags)
 			for (const tag of cacheTags) await revalidateTagByClientSide(tag);
 		if (cachePaths)

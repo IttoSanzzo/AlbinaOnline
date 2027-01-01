@@ -1,20 +1,26 @@
 "use client";
 
-import { CSSProperties, useLayoutEffect, useRef, useState } from "react";
+import {
+	CSSProperties,
+	Dispatch,
+	SetStateAction,
+	useLayoutEffect,
+	useRef,
+	useState,
+} from "react";
 import { GalleryCarousel } from "./subComponents/GalleryCarousel";
-import { GalleryData } from "@/libs/stp@types";
+import { Guid } from "@/libs/stp@types";
 import { GalleryImageModal } from "./subComponents/GalleryImageModal";
-import { GalleryImageActionFunctionProps } from "./subComponents/ImageBox";
+import { GalleryImageActionFunctionProps } from "./subComponents/GalleryImageBox";
 import { CarouselHandle } from "@/components/(UIBasics)/components/Carousel";
 import { GalleryFullViewModal } from "./subComponents/GalleryFullViewModal";
-import { authenticatedFetchAsync } from "@/utils/FetchClientTools";
 import { useEventBusUpdated } from "@/libs/stp@hooks/hooks/useEventBusUpdated";
 
 interface GalleryCoreProps {
 	url: string;
 	withoutMargin?: boolean;
 	isEditable?: boolean;
-	galleryData?: GalleryData;
+	defaultMediaFileIds?: Guid[] | null;
 	hideIfEmpty?: boolean;
 	id?: string;
 	style?: CSSProperties;
@@ -26,13 +32,10 @@ export function GalleryCore({
 	hideIfEmpty = false,
 	id = "galeria",
 	style,
-	...rest
+	defaultMediaFileIds = null,
 }: GalleryCoreProps) {
-	const [galleryData, setGalleryData] = useState<GalleryData>(
-		rest.galleryData ?? {
-			images: [],
-			updatedAt: "",
-		},
+	const [mediaFileIds, setMediaFileIds] = useState<Guid[] | null>(
+		defaultMediaFileIds,
 	);
 	const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
 	const [imageModalOpenState, setImageModalOpenState] =
@@ -41,31 +44,29 @@ export function GalleryCore({
 	const carouselRef = useRef<CarouselHandle>(null);
 
 	async function reloadGalleryData(): Promise<boolean> {
-		const response = await authenticatedFetchAsync(url, {
+		const response = await fetch(url, {
 			method: "GET",
 			next: {
 				tags: [url],
 			},
 		});
-		if (response.ok) setGalleryData(await response.json());
+		if (response.ok) setMediaFileIds(await response.json());
 		return response.ok;
 	}
 	useEventBusUpdated(url, reloadGalleryData);
-
 	useLayoutEffect(() => {
-		if (galleryData.updatedAt != "") return;
-		reloadGalleryData();
-	}, []);
+		if (mediaFileIds == null) reloadGalleryData();
+	}, [mediaFileIds]);
 
 	function moveImageCarousel(index: number) {
 		if (carouselRef.current) carouselRef.current.moveTo(index);
 	}
 
 	function handleImageClickEvent({
-		imageData,
+		mediaFileId,
 	}: GalleryImageActionFunctionProps) {
-		const imageIndex = galleryData.images.findIndex(
-			(image) => image.id == imageData.id,
+		const imageIndex = (mediaFileIds ?? []).findIndex(
+			(id) => id == mediaFileId,
 		);
 		const newIndex = imageIndex != -1 ? imageIndex : 0;
 		setActiveImageIndex(newIndex);
@@ -73,13 +74,13 @@ export function GalleryCore({
 		if (carouselRef.current) carouselRef.current.moveTo(newIndex);
 	}
 
-	if (hideIfEmpty && galleryData.images.length == 0) return null;
+	if (hideIfEmpty && (mediaFileIds ?? []).length == 0) return null;
 	return (
 		<>
 			<GalleryCarousel
 				id={id}
 				style={style}
-				galleryData={galleryData}
+				mediaFileIds={mediaFileIds ?? []}
 				url={url}
 				imageAction={handleImageClickEvent}
 				isEditable={isEditable}
@@ -90,8 +91,8 @@ export function GalleryCore({
 			/>
 			<GalleryFullViewModal
 				url={url}
-				galleryData={galleryData}
-				setGalleryData={setGalleryData}
+				mediaFileIds={mediaFileIds ?? []}
+				setMediaFileIds={setMediaFileIds as Dispatch<SetStateAction<Guid[]>>}
 				openState={[fullViewOpenState, setFullViewOpenState]}
 				imageAction={handleImageClickEvent}
 				reloadGalleryData={reloadGalleryData}
@@ -99,10 +100,10 @@ export function GalleryCore({
 			/>
 			<GalleryImageModal
 				url={url}
-				galleryData={galleryData}
+				mediaFileIds={mediaFileIds ?? []}
+				setMediaFileIds={setMediaFileIds as Dispatch<SetStateAction<Guid[]>>}
 				openState={[imageModalOpenState, setImageModalOpenState]}
 				imageIndexState={[activeImageIndex, setActiveImageIndex]}
-				reloadGalleryData={reloadGalleryData}
 				moveImageCarousel={moveImageCarousel}
 				isEditable={isEditable}
 			/>

@@ -21,19 +21,17 @@ export function EditableLocationMapView({
 	useEffect(() => {
 		(async () => {
 			const response = await fetch(
-				getAlbinaApiFullAddress(
-					`/images/atlas/${locationData.slug}/location-map`,
-				),
+				getAlbinaApiFullAddress(`/data/atlas/${locationData.id}/location-map`),
 				{
 					method: "HEAD",
 					next: {
-						tags: [`/images/atlas/${locationData.slug}/location-map`],
+						tags: [`/data/atlas/${locationData.id}/location-map`],
 					},
 				},
 			);
 			setHasLocationMapImage(response.ok);
 		})();
-	}, [locationData.slug]);
+	}, [locationData.id]);
 
 	if (!hasLocationMapImage) return null;
 	return (

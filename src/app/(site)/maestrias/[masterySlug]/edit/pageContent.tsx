@@ -202,7 +202,7 @@ export function EditMasteryPageContent({
 			<UIBasics.Divisor />
 
 			<DynamicGallery
-				url={getAlbinaApiFullAddress(`/gallery/masteries/${mastery.slug}`)}
+				url={getAlbinaApiFullAddress(`/gallery/masteries/${mastery.id}`)}
 			/>
 			<EntityEffectsEditor
 				genericEffects={mastery.effects}

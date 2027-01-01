@@ -1,4 +1,4 @@
-import { GalleryData } from "@/libs/stp@types";
+import { Guid } from "@/libs/stp@types";
 import { GalleryCore } from "../subComponents/GalleryCore";
 
 interface StaticGalleryProps {
@@ -17,17 +17,15 @@ export default async function StaticGallery({
 			tags: [url],
 		},
 	});
-	const galleryData: GalleryData = response.ok
-		? await response.json()
-		: { images: [], updatedAt: "" };
+	const mediaFileIds: Guid[] = response.ok ? await response.json() : [];
 
-	if (hideIfEmpty && galleryData.images.length == 0) return null;
+	if (hideIfEmpty && mediaFileIds.length == 0) return null;
 	return (
 		<GalleryCore
 			url={url}
 			isEditable={false}
 			withoutMargin={withoutMargin}
-			galleryData={galleryData}
+			defaultMediaFileIds={mediaFileIds}
 		/>
 	);
 }
